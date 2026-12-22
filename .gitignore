@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.onbellek/
+_site/
+kayitlar.json
+sonuclar.json
+data/rapor/.kilit

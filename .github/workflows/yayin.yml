@@ -1,0 +1,51 @@
+name: Tara, işle ve yayımla
+on:
+  schedule:
+    - cron: "15 4 * * *"   # her gün 07.15 (İstanbul)
+  issues:
+    types: [opened, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tara: { description: "Yeni haberleri tara", type: boolean, default: true }
+permissions: { contents: write, issues: write, pages: write, id-token: write }
+concurrency: { group: yayin, cancel-in-progress: false }
+jobs:
+  yayin:
+    # Kayıt herkese açıktır; yalnız depo sahibi ve ortaklarınki iş başlatır
+    if: github.event_name != 'issues' || (startsWith(github.event.issue.title, 'Rapor güncellemesi') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: python -m unittest discover -s tests
+      - name: Açık kayıtları al
+        run: gh api "repos/$REPO/issues?state=open&per_page=100" > kayitlar.json
+      - name: Tara, işle, sayfayı üret
+        env: { TARA: "${{ (github.event_name == 'schedule' || inputs.tara) && '--tara' || '' }}" }
+        run: python -m bulten.calistir $TARA --kayitlar kayitlar.json --cikti _site
+      - name: Veriyi depoya yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -qm "Veri güncellemesi"; git pull -q --rebase -X theirs origin main; git push -q origin HEAD:main; }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - name: Kayıtları kapat
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          for s in json.load(open("sonuclar.json", encoding="utf-8")):
+              subprocess.run(["gh", "issue", "close", str(s["no"]), "--repo", os.environ["REPO"], "--comment", s["ileti"]], check=True)
+          PY

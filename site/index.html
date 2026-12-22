@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<title>Dünyadan: Yapay Zekâ Gündemi</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<nav>
+  <label>Dönem <select id="donem"></select></label>
+  <div id="sekme" role="tablist"><button data-s="sec" role="tab">Haber seç</button><button data-s="rapor" role="tab">Rapor</button></div>
+</nav>
+<main id="sayfa"><p class="soluk">Yükleniyor</p></main>
+<div id="cubuk" role="status" hidden></div>
+<script src="sayfa.js"></script>
+</body>
+</html>

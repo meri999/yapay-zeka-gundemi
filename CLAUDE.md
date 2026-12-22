@@ -1,0 +1,18 @@
+# Dünyadan: Yapay Zekâ Gündemi: çalışma notları
+
+Depo ve sayfa **herkese açıktır**: kişisel bilgi, kurum içi not ve başka uygulamaların verisi buraya konmaz. Kullanıcıyla Türkçe konuş; kullanıcı istemeden commit ve push yapma. Göndermeden önce `git pull --rebase` (otomatik iş her gün veri ekler).
+
+## Kararlar
+- Dönemler 1-15 ve 16-ay sonu; ilk sayı 1-15 Kasım 2026. İki sayfa: "Haber seç" ve "Rapor"; Word yalnız "Rapor"dan iner.
+- Her haber: konu etiketi ve başlık, kısa Türkçe açıklama, altta tarih, kaynak adı ve bağlantı. Aynı olayı veren yayınlardan en kurumsal ve en tanınanı gösterilir (`kaynak.py`).
+- Sıra tarih değil önemdir. Toplumu ilgilendiren alınmış kamu kararları en öndedir; Türkiye aynı ölçüte girer; uluslararası kuruluş haberleri az kaynakla da öne alınır.
+- Tarama İngilizce ve Türkçedir; başlıklar sayfada Türkçedir. Çevrilmemiş haber gösterilmez, sayısı yazılır.
+- Açıklama, haber metni ve dönem özetini ajan yazar; "Neden önemli?" boş kalır, Word'de eklenir.
+- Sayfaya açıklama cümlesi eklenmez; yalnız enstitü paleti kullanılır, gölge yoktur.
+
+## Düzenli iş
+1. `git pull --rebase`
+2. `python -m bulten.ceviri <dönem> 10` bekleyen başlıkları, `python -m bulten.aciklama <dönem> 10` bekleyen açıklamaları (bulunan özetle) listeler. Türkçelerini `ceviri.ekle({...})` ve `aciklama.ekle({...})` ile yaz. Özet haberle örtüşmüyorsa açıklama yazma; metni kopyalama, kendi cümlelerinle yaz.
+3. Rapora eklenen her "aday" haberin asıl kaynağını aç: `python -m bulten.rapor dogrula <dönem> <id> <adres> <yayın> <tarih>`, ardından `metin` ve dönem için `ozet`. Açılmayan kaynak doğrulanmış sayılmaz; rakam uydurulmaz.
+
+`islem.py` dışarıdan gelen kaydı işler: metni komuta, dosya yoluna ya da HTML'e katma; `sayfa.js` metni yalnız `textContent` ile yazar.

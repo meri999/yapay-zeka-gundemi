@@ -1,0 +1,252 @@
+"""15 günlük "Dünyadan: Yapay Zekâ Gündemi" raporu için haber seçimi (data/rapor/YYYY-AA-1.json ve YYYY-AA-2.json).
+
+Sayfa yalnız "aday" ekler. Asıl kaynak açılıp kontrol edilince durum şu komutla değişir:
+    python -m bulten.rapor dogrula <donem> <id> <asıl kaynak adresi> <yayının adı> <YYYY-AA-GG>
+    python -m bulten.rapor metin <donem> <id> "<haber metni>"
+    python -m bulten.rapor ozet <donem> "<dönem özeti>"
+"""
+import calendar
+import functools
+import hashlib
+import inspect
+import json
+import os
+import re
+import sqlite3
+import sys
+from contextlib import closing
+from datetime import date, datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .config import VERI
+from .ortak import tr_lower
+
+KLASOR = VERI / "rapor"
+
+ILK_DONEM = "2026-11-1"  # raporun ilk sayısı: 1-15 Kasım 2026 (kullanıcının 22 Aralık 2026 kararı)
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+GOSTERGELER = "Dünyadan göstergeler"  # 03, haber seçimiyle dolmaz
+_KISA = "Kısa Kısa Gelişmeler"
+BOLUMLER = {
+    "basliklar": {"no": "02", "ad": "Dönemin 4 başlığı", "alt": "", "hedef": 4},
+    "haberler": {"no": "04", "ad": "Dönemin haberleri", "alt": "", "hedef": 4},
+    "kisa_duzenleme": {"no": "05", "ad": _KISA, "alt": "Düzenleme ve hukuk", "hedef": None},
+    "kisa_toplum": {"no": "05", "ad": _KISA, "alt": "Toplum ve gündelik hayat", "hedef": None},
+    "kisa_sirketler": {"no": "05", "ad": _KISA, "alt": "Şirketler", "hedef": None},
+    "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilimde yapay zekâ", "hedef": None},
+    "modeller": {"no": "06", "ad": "Dönemin modelleri", "alt": "", "hedef": None},
+}
+
+# Bölüm önerisi: ilk eşleşen kazanır
+_ONERI = [(b, re.compile(r"(?<!\w)(?:" + d + ")")) for b, d in [
+    ("modeller", r"yeni (?:yapay zek[aâ] )?model|new (?:ai )?model|modelini (?:tanıt|duyur|yayım)|"
+                 r"(?:launch|release|unveil)\w* (?:\S+ ){0,3}model|"
+                 r"(?:launch|release|unveil|introduc)\w* (?:\S+ ){0,2}(?:gpt|gemini|claude|fable|opus|sonnet|qwen|llama|grok|"
+                 r"deepseek|mistral)\S*"),
+    ("kisa_bilim", r"scientist|researchers|protein|physic|mathemat|theorem|bilim insan|matemati|fizik|teorem|"
+                   r"discover|keşfe|nobel"),
+    ("kisa_duzenleme", r"regulat|laws?\b|lawmaker|legislat|copyright|ai act|court|lawsuit|sues?\b|bans?\b|senate|"
+                       r"yasa|düzenleme|yönetmelik|telif|mahkeme|dava|kanun|komisyon"),
+    ("kisa_sirketler", r"halka arz|ipo\b|shares|stocks?\b|revenue|valuation|earnings|investors?|funding|acqui|ceo\b|"
+                       r"hisse|gelir|yatırım|değerleme|borsa|nasdaq|milyar dolar"),
+]]
+_ANAHTAR = {"kural": "kisa_duzenleme", "modeller": "modeller", "bilim": "kisa_bilim", "duzenleme": "kisa_duzenleme"}
+
+
+class SecimDosyasiBozuk(Exception):
+    """Seçim dosyası okunamadı; üstüne yazılmaz."""
+
+
+def aralik(donem: str) -> tuple[date, date]:
+    """Dönemin ilk ve son günü: "2026-11-1" 1-15 Kasım, "2026-11-2" 16-30 Kasım."""
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-[12]", donem):
+        raise ValueError(f"Geçersiz dönem: {donem}")
+    yil, ay, yari = map(int, donem.split("-"))
+    if yari == 1:
+        return date(yil, ay, 1), date(yil, ay, 15)
+    return date(yil, ay, 16), date(yil, ay, calendar.monthrange(yil, ay)[1])
+
+
+def donem_adi(donem: str) -> str:
+    bas, bit = aralik(donem)
+    return f"{bas.day}-{bit.day} {AYLAR[bas.month - 1]} {bas.year}"
+
+
+def donemler(bugun: date, n: int = 1000) -> list[str]:
+    """İçinde bulunulan dönemden ilk sayıya kadar geriye dönemler."""
+    sira = (bugun.year * 12 + bugun.month - 1) * 2 + (bugun.day > 15)
+    L = [f"{s // 24}-{s % 24 // 2 + 1:02d}-{s % 2 + 1}" for s in range(sira, sira - n, -1)]
+    return [d for d in L if d >= ILK_DONEM]
+
+
+def bolum_oner(baslik: str, anahtar: str = "") -> str:
+    """Başlığa göre rapor bölümü önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
+    t = tr_lower(baslik)
+    for metin in (t, t.replace("ı", "i")):  # İngilizce başlıkta noktasız ı sorunu
+        for bolum, desen in _ONERI:
+            if desen.search(metin):
+                return bolum
+    return _ANAHTAR.get(anahtar, "kisa_toplum")
+
+
+def kimlik(link: str) -> str:
+    return hashlib.sha1(link.encode()).hexdigest()[:10]
+
+
+def _yol(donem: str, klasor) -> Path:
+    aralik(donem)  # biçimi denetler
+    return Path(klasor or KLASOR) / f"{donem}.json"
+
+
+def _adres(link: str) -> str:
+    link = (link or "").strip()
+    try:
+        p = urlsplit(link)
+    except ValueError:
+        p = None
+    if not p or p.scheme not in ("http", "https") or not p.netloc:
+        raise ValueError("Bağlantı http:// ya da https:// ile başlamalı.")
+    return link
+
+
+_ALANLAR = {"baslik", "kaynak", "tarih", "not", "durum"}
+
+
+def yukle(donem: str, klasor=None) -> dict:
+    yol = _yol(donem, klasor)
+    if not yol.exists():
+        return {"donem": donem, "maddeler": []}
+    try:
+        veri = json.loads(yol.read_text(encoding="utf-8"))
+        if not all(m["id"] and m["link"] and m["bolum"] in BOLUMLER and _ALANLAR <= m.keys() for m in veri["maddeler"]):
+            raise ValueError("eksik alan")
+    except (ValueError, KeyError, TypeError) as e:
+        raise SecimDosyasiBozuk(f"{yol.name} okunamadı") from e
+    return veri
+
+
+def _yaz(donem: str, veri: dict, klasor) -> None:
+    yol = _yol(donem, klasor)
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    gecici = yol.with_suffix(".tmp")
+    gecici.write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(gecici, yol)
+
+
+def _kilitli(f):
+    """Oku-değiştir-yaz işlemlerini sıraya koyar: aynı anda çalışan iki kişi birbirinin seçimini silmez.
+    Kilit SQLite'ındır; ayrı süreçlerde de geçerlidir."""
+    imza = inspect.signature(f)
+
+    @functools.wraps(f)
+    def ic(*a, **kw):
+        k = Path(imza.bind(*a, **kw).arguments.get("klasor") or KLASOR)
+        k.mkdir(parents=True, exist_ok=True)
+        try:
+            with closing(sqlite3.connect(k / ".kilit", timeout=15, isolation_level=None)) as con:
+                con.execute("BEGIN EXCLUSIVE")
+                return f(*a, **kw)
+        except sqlite3.Error as e:
+            raise OSError("Seçim dosyası şu an kullanılıyor, yeniden deneyin.") from e
+    return ic
+
+
+def _bul(veri: dict, id: str) -> dict:
+    for m in veri["maddeler"]:
+        if m["id"] == id:
+            return m
+    raise KeyError(id)
+
+
+@_kilitli
+def ekle(donem, baslik, link, kaynak, tarih, bolum, notu="", klasor=None, asil_baslik="", metin="") -> bool:
+    """Haberi aday olarak ekler. Aynı bağlantı zaten varsa False döner."""
+    baslik, link = " ".join((baslik or "").split()), _adres(link)
+    if not baslik:
+        raise ValueError("Başlık boş olamaz.")
+    if bolum not in BOLUMLER:
+        raise ValueError(f"Bilinmeyen bölüm: {bolum}")
+    veri = yukle(donem, klasor)
+    if any(m["link"] == link for m in veri["maddeler"]):
+        return False
+    veri["maddeler"].append({
+        "id": kimlik(link), "baslik": baslik, "link": link,
+        "kaynak": (kaynak or "").strip(), "tarih": str(tarih), "bolum": bolum, "not": (notu or "").strip(),
+        "durum": "aday", "asil_kaynak": "", "asil_baslik": (asil_baslik or "").strip(), "eklendi": datetime.now().isoformat(timespec="seconds"),
+        **({"metin": metin} if metin else {})})
+    _yaz(donem, veri, klasor)
+    return True
+
+
+@_kilitli
+def cikar(donem, id, klasor=None) -> None:
+    veri = yukle(donem, klasor)
+    veri["maddeler"].remove(_bul(veri, id))
+    _yaz(donem, veri, klasor)
+
+
+@_kilitli
+def tasi(donem, id, yon: int, klasor=None) -> None:
+    """Maddeyi kendi bölümü içinde bir sıra yukarı (-1) ya da aşağı (1) taşır; uçtaysa bir şey yapmaz."""
+    veri = yukle(donem, klasor)
+    L = veri["maddeler"]
+    m = _bul(veri, id)
+    ayni = [i for i, x in enumerate(L) if x["bolum"] == m["bolum"]]
+    s = ayni.index(L.index(m))
+    if 0 <= s + yon < len(ayni):
+        i, j = ayni[s], ayni[s + yon]
+        L[i], L[j] = L[j], L[i]
+        _yaz(donem, veri, klasor)
+
+
+@_kilitli
+def guncelle(donem, id, bolum=None, notu=None, klasor=None) -> None:
+    if bolum is not None and bolum not in BOLUMLER:
+        raise ValueError(f"Bilinmeyen bölüm: {bolum}")
+    veri = yukle(donem, klasor)
+    m = _bul(veri, id)
+    if bolum is not None:
+        m["bolum"] = bolum
+    if notu is not None:
+        m["not"] = notu.strip()
+    _yaz(donem, veri, klasor)
+
+
+@_kilitli
+def dogrula(donem, id, asil_kaynak: str, kaynak: str = "", tarih: str = "", klasor=None) -> None:
+    """Asıl kaynağı açılıp kontrol edilen maddeyi işaretler (sayfada düğmesi yoktur). Atıf açılan yayına verilir:
+    `kaynak` ve `tarih` onun adı ve tarihidir."""
+    veri = yukle(donem, klasor)
+    m = _bul(veri, id)
+    m["asil_kaynak"], m["durum"] = _adres(asil_kaynak), "doğrulandı"
+    if kaynak:
+        m["kaynak"], m["asil_baslik"] = kaynak.strip(), ""
+    if tarih:
+        m["tarih"] = date.fromisoformat(tarih).isoformat()
+    _yaz(donem, veri, klasor)
+
+
+@_kilitli
+def metin_yaz(donem, id, metin: str, klasor=None) -> None:
+    """Haberin kısa metni; kaynağı açıp okuyan ajan yazar."""
+    veri = yukle(donem, klasor)
+    _bul(veri, id)["metin"] = metin.strip()
+    _yaz(donem, veri, klasor)
+
+
+@_kilitli
+def ozet_yaz(donem, metin: str, klasor=None) -> None:
+    """01 "Bu dönem ne oldu?" özeti; paragraflar satır sonuyla ayrılır."""
+    veri = yukle(donem, klasor)
+    veri["ozet"] = metin.strip()
+    _yaz(donem, veri, klasor)
+
+
+if __name__ == "__main__":
+    islem = {"dogrula": (dogrula, 7), "metin": (metin_yaz, 5), "ozet": (ozet_yaz, 4)}.get(sys.argv[1] if len(sys.argv) > 1 else "")
+    if not islem or len(sys.argv) != islem[1]:
+        sys.exit(__doc__)
+    islem[0](*sys.argv[2:])
+    print("Kaydedildi:", *sys.argv[1:3 if islem[1] == 4 else 4])

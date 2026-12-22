@@ -1,0 +1,76 @@
+{
+ "donem": "2026-11-2",
+ "maddeler": [
+  {
+   "id": "21c8953872",
+   "baslik": "Yapay zeka yarışında güvenlik freni: Anthropic yeni modelleri erteledi",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQW52djEwaG1NY0J2aml3S1ZKbjh5RGl1MlNOMkxYeWFTanBlOXlfX3R3WWpOZU1KcVlpRDlKTkQ2Ync1UEU5bkNWVHZEbFlyOFR3SWt6MkcyYW1RQ0R1dHFubUFsZzRlekFkdzZFeE1uUE1BdFpIOHU4QVhPZmFCd1pRTEtMeExXcUdCdEthQmN2WlRQb0theVRxaVN0N1ltMDZtX2pvZlBmU3VXbnljYXpOWUNjeXpHU0kxdUpn?oc=5",
+   "kaynak": "GCN",
+   "tarih": "2026-11-30",
+   "bolum": "modeller",
+   "not": "",
+   "durum": "doğrulandı",
+   "asil_kaynak": "https://gcn.com/anthropic-delays-next-claude-model/23710/",
+   "eklendi": "2026-12-22T14:42:40",
+   "metin": "Anthropic, sıradaki modelinin ön eğitimini kasımdan ocağa, en az altı hafta erteledi. Bazı yeni modellerin genel kullanıma açılması da durduruldu. Şirket gerekçe olarak model ağırlıklarının güvenliğini ve modelin uyumunu güçlendirmeyi gösteriyor.",
+   "asil_baslik": ""
+  },
+  {
+   "id": "7d622bed90",
+   "baslik": "Güney Kore'de yapay zeka kopyası krizi: Eğitim Bakanı istifa etti",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaGRJV1o5ZnhhRmhLcGNacVVVLUoxMmxCbVpnVnUzajNnM2hmUWZIMVZJVTBvMWQ3SUtHeHdlaExnQ2dBZnB1eGFaNW1VTlBXeGNER2d3ZTM1X0dfckxJVHF2OWRaUWhWR3R1dnRTSGpOV3paXzVtemNLaUF2aG9RcjVTdVJpUWFqS05teGwwU0YzZGtUVzJNU3dKdEdyeWJHMEtxaEtqbklJRXhONE5GRWp4UHFnY3c2NmYzOTZR?oc=5",
+   "kaynak": "AFP / Cambodianess",
+   "tarih": "2026-11-23",
+   "bolum": "kisa_toplum",
+   "not": "",
+   "durum": "doğrulandı",
+   "asil_kaynak": "https://cambodianess.com/index.php/article/south-korea-education-chief-resigns-amid-ai-cheating-scandal",
+   "eklendi": "2026-12-22T14:42:50",
+   "metin": "Eğitim Bakanı Choi Kyo-jin 22 Kasım'da istifa etti. Bakan, üniversite giriş sınavından hemen önce yapay zekâyla kopyaya karşı getirilen son dakika değişikliklerinin sorumluluğunu üstlendi.",
+   "asil_baslik": ""
+  },
+  {
+   "id": "1f47d4a124",
+   "baslik": "Tidal, yapay zeka müziklerini yasakladı: 29 milyon şarkı silinecek",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNm0tZXR1UzgxQlNJeTNwU3NYWXJXbVh6VmVKTXFscGFFQ2xOaVlCdjc5QkJoMVR0cE1KM0l0UkctR1JlVV93Ui1aTkZUVWNqUkc3NXRvZU42OURLRkx2OGxweGdtU3RxdUNhOHdsQnU1TUdpc05CNDVZUWkxVndZS3otZ2k4ZnI5eEc5c1Z4N2ZGSjR3R2xwWl82RFdkc3BzYXZFX0tmR1dva1lxdlFR?oc=5",
+   "kaynak": "Engadget",
+   "tarih": "2026-11-24",
+   "bolum": "kisa_duzenleme",
+   "not": "",
+   "durum": "doğrulandı",
+   "asil_kaynak": "https://www.engadget.com/2326812/tidal-is-banning-ai-generated-music/",
+   "eklendi": "2026-12-22T14:43:06",
+   "metin": "Platform 9 Aralık'tan itibaren tamamen yapay zekâyla üretilmiş yaklaşık 29 milyon parçayı kaldıracak. Son 90 günde yüklenen parçaların %43'ü yapay zekâ üretimi olarak işaretlenmişti.",
+   "asil_baslik": ""
+  },
+  {
+   "id": "ba2cfd4b2b",
+   "baslik": "Türk Matematikçi Levent Alpöge’den 167 Yıllık Riemann Hipotezi İçin Yapay Zeka İddiası",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTDFYbWgzd3VDZHZwNTcybGpLZmdzVmlkMHVKWVhzajZKUE1wVjI5Zlh0a09jbzJoYWowOHA0UlViMDZjRm9SejJQMTlWWUV6cnI3ZTBCYlFWRWZVM1lVZTBydENjVFNPQkt4TUwxOUduRDRfVmVYc3pvQWlJOFR0X1c1RnJJcUVjUXJfQjZjQk41WjFpMFo1cTBPQjFZTDFob2RxNXR1ZkdqU0pmM2c?oc=5",
+   "kaynak": "Scientific American",
+   "tarih": "2026-11-20",
+   "bolum": "kisa_bilim",
+   "not": "",
+   "durum": "doğrulandı",
+   "asil_kaynak": "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/",
+   "eklendi": "2026-12-22T14:43:19",
+   "metin": "Matematikçi Levent Alpöge, Claude'la Genelleştirilmiş Riemann Hipotezi'nin yaklaşık 17 milyon satırlık bir Lean ispatını ürettiğini açıkladı. Lean FRO ve Mathlib ortak açıklamalarında ifadenin ve ispatın doğru olduğunu belirtti. İspatın insanlarca anlaşılması ise zaman alacak.",
+   "asil_baslik": ""
+  },
+  {
+   "id": "5ae9ce93f0",
+   "baslik": "Güney Kore, yapay zeka tarafından üretilen 111 kopya çekme skandalının ardından sınav sistemini \"A'dan Z'ye\" baştan aşağı yeniliyor.",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNb3QycTZhY1JLZDRlNTZzNDlLUVFxUko4LW1oMEZfWkFJMDRJYVM3WW94b0FWdUFPd1poQ2RCT0doOUpaWU80UlNYZkNvX29PMzBhS0ZjN0dQRGVrckZ4XzFVUjlNNHpmSEhub2ZmS0dVenRVR3JOa3FrNUlWbVgwaHc2aU1Kd0NMemoyNm90aFE?oc=5",
+   "kaynak": "The Korea Herald / Asia News Network",
+   "tarih": "2026-11-23",
+   "bolum": "kisa_toplum",
+   "not": "",
+   "durum": "doğrulandı",
+   "asil_kaynak": "https://asianews.network/?p=316398",
+   "eklendi": "2026-12-22T14:43:21",
+   "metin": "19 Kasım'daki sınavda 111 aday elektronik cihaz bulundurduğu ya da kullandığı için tespit edildi. Hükûmet ve iktidar partisi, yapay zekâyla kopyaya verilen sınav yasağının 10 yıla çıkarılmasını önerdi.",
+   "asil_baslik": ""
+  }
+ ],
+ "ozet": "Kasım ayının ikinci yarısında yapay zekâ gündemi sınav güvenliği ve kültür üretimi çevresinde şekillendi. Güney Kore'de üniversite giriş sınavı öncesinde kopyaya karşı alınan önlemler tartışma yarattı ve Eğitim Bakanı istifa etti. Müzik platformu Tidal, tamamen yapay zekâyla üretilmiş yaklaşık 29 milyon parçayı kaldıracağını duyurdu.\nDönemin ikinci başlığı, yapay zekânın gelişme hızı. Genelleştirilmiş Riemann Hipotezi için Claude'la üretilen ispat bağımsız kuruluşlarca doğru bulundu. Anthropic ise güvenlik çalışmalarını güçlendirmek için sıradaki modelinin ön eğitimini en az altı hafta erteledi."
+}
