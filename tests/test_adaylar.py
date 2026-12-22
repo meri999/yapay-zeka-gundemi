@@ -111,13 +111,6 @@ class Adaylar(unittest.TestCase):
                      ("AB yeni yasayı kabul etti", "Düzenleme")):
             self.assertEqual(adaylar.onem.konu(b, "kisa_duzenleme"), k)
 
-    def test_basliktaki_rakam(self):
-        for t, r in (("AI child abuse reports have jumped 8,400% in two years", "8,400%"),
-                     ("Tidal 29 milyon şarkıyı siliyor", "29 milyon"), ("AB'den 500 milyar avroluk hamle", "500 milyar"),
-                     ("Öğrencilerin yüzde 40'ı kullanıyor", "yüzde 40"), ("Fed models $2.5 trillion AI boom", "$2.5 trillion"),
-                     ("GPT-6 arrives in 2026", ""), ("111 Students Under Investigation", "")):
-            self.assertEqual(adaylar.onem.rakam(t), r)
-
     def test_yayinlar_haber_listesinde_etiketli_yer_alir(self):
         s = self.dunya([("Parents reject AI bedtime stories", "2026-12-14", k, "cocuk") for k in "ABC"],
                        yayin=[("Giving workers more power to bargain over AI", "Roosevelt Institute"),

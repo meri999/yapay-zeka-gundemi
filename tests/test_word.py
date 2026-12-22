@@ -34,7 +34,7 @@ class Word(unittest.TestCase):
     def test_ornek_raporun_yapisi(self):
         t, _ = metin(word.docx_uret("2026-11-1", [madde(1, "basliklar"), madde(2, "haberler"), madde(3, "kisa_toplum")]))
         for x in ("Dönemin başlıkları, göstergeleri ve haberleri", "03  Dünyadan göstergeler",
-                  "Dönemin toplum açısından en önemli dört gelişmesi.", "Dönemin öteki gelişmeleri, konulara göre.",
+                  "Dönemin toplum açısından önemli gelişmeleri.", "Dönemin öteki gelişmeleri, konulara göre.",
                   "[ETİKET]", "[Rakam]", "[KONU]", "[Ülke]", "[ÜLKE]", "Neden önemli?", "Kaynak: Reuters"):
             self.assertIn(x, t)
         self.assertEqual(t.count("[Gösterge]"), 5)

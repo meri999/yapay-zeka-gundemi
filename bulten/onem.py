@@ -61,9 +61,6 @@ _ONERI = re.compile(
 _YEREL = re.compile(
     r"\b(belediye\w*|kaymakam\w*|il müdür\w*|ilçe\w*|atölye\w*|seminer\w*|söyleşi\w*|çalıştay\w*|konferans\w*|kurs\w*|fuar\w*|"
     r"workshop|open day|training (?:for|programme|program))\b|['’][dt][ea]\w* .*(?:eğitimi|semineri|zirvesi)", re.I)
-_RAKAM = re.compile(
-    r"%\s?\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*\s?%|yüzde \d+(?:[.,]\d+)*|"
-    r"[$€£]?\d+(?:[.,]\d+)*\s(?:million|billion|trillion|milyon|milyar|trilyon|milh[õo]es|bilh[õo]es|millones|Millionen|Milliarden|milioni|miliardi)\b", re.I)
 
 
 def toplum(b: str) -> bool:
@@ -83,12 +80,6 @@ def karar(b: str) -> int:
 
 def yerel(b: str) -> bool:
     return bool(_YEREL.search(b)) and karar(b) < 2
-
-
-def rakam(b: str) -> str:
-    """Başlıkta geçen yüzde ya da büyük sayı, başlıktaki yazımıyla."""
-    m = _RAKAM.search(b)
-    return m.group(0) if m else ""
 
 
 _KONULAR = [(ad, re.compile(d, re.I)) for ad, d in (

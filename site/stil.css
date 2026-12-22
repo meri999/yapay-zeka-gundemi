@@ -41,9 +41,7 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .kareler { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .kare { background: var(--zemin); padding: .9rem 1rem; min-height: 200px; display: flex; flex-direction: column; }
 .kare .tur { color: var(--kirmizi); font-size: .8rem; font-weight: 700; }
-.kare .rakam { color: var(--bordo); font-size: 2.1rem; font-weight: 700; line-height: 1.2; margin-top: .2rem; }
 .kare .ad { font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin: .4rem 0 .5rem; }
-.kare .dugmeler { margin-top: auto; padding-top: .8rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .gostergeler { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
 .gostergeler > div { background: var(--zemin); padding: .7rem .6rem; }
 .deger { color: var(--bordo); font-size: 1.2rem; font-weight: 700; }

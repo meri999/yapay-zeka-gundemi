@@ -212,7 +212,7 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "") -> bytes:
         _yaz(_p(h, satir=1.0), "[dönem · önceki değer]", BASLIK_F, 8.5, renk=GRI)
         _yaz(_p(h, satir=1.0), "[kaynak]", BASLIK_F, 8.5, True, renk=GRI)
 
-    bolum("04", BOLUMLER["haberler"]["ad"], "Dönemin toplum açısından en önemli dört gelişmesi.")
+    bolum("04", BOLUMLER["haberler"]["ad"], "Dönemin toplum açısından önemli gelişmeleri.")
     L = sec("haberler")
     for i, m in enumerate(L):
         p = _p(doc, 14 if i else 4, 3, bagli=True)
