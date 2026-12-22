@@ -102,6 +102,30 @@
   "tarih": "2026-11-16T18:55:44+00:00"
  },
  {
+  "kurum": "IMF",
+  "baslik": "14th IMF Statistical Forum: Measuring the Economy in the Era of Big Data and AI",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPV3NOYllMSkNRbmhwYk03bFFGVGRBa1ZjTWVZaV9qUXRFbUw1b3pFUElNQzZLOTdLZFBKaDhzbXZCeDJNZ0JKV0dnMU9KMVFCcl8zcmN5V3dYaTBuQURJT3NIaDNHRzFuZzNlWDMzRkNhNktCc2VxUlpobFJHZ2JBM0RPQkFFNm1WeUpmUTRFdw?oc=5",
+  "tarih": "2026-11-18T08:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "The evidence AI leaves behind: Why search matters as much as answers",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdnBpMnhDWkMxeHFPZ25wblY4TGhXdmJha09Cd1dzamliM2x1SVA0OGljalBuZFh3ZkctYmViZU9FeWF2NEI1b250c2ZaM2RTcVJ3azY3MDdTTExLdTBNVnNQbXRPTHhyenVsYk8yYkxTY19sS0VTNnhXVkd3d0MtSUlvSzBPRjdONE0tLTVCREVFTnZUVnpndy11QWtnQndaUmJoc2ptVQ?oc=5",
+  "tarih": "2026-11-18T08:00:00+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI Diffusion, Implementation Capacity, and Firm Performance",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZzFxaG1SMDgyQnZydlFDUXVDMWo4TE05V1g5LVFXZWt6RkFJOC12OXdaQkM1UVZwa2VmQmhqS2V1SkdiTVpLT3VNRmJIcGJFalpyX2QtR0dMampCdFlReGlRQVdEc3pBbDF5SllJZXltMXc4Q3RhWkpOTERLMG1VaF9LOEkzbDB5UjlROHJkeE1SY1p6MVNPY3JIMEFXQ0JnNkZKbnE1amx0eTVpYUVDdV9QdjZYaFlid0VhTWhn?oc=5",
+  "tarih": "2026-11-19T08:00:00+00:00"
+ },
+ {
+  "kurum": "Pew Research Center",
+  "baslik": "Can AI Stand In for Human Survey-Takers?",
+  "link": "https://www.pewresearch.org/newsletter/methods-and-innovation/methods-innovation-newsletter-nov-2026/",
+  "tarih": "2026-11-19T17:00:00+00:00"
+ },
+ {
   "kurum": "AEI",
   "baslik": "Does the Federal Tax Code Single Out AI for Special Treatment?",
   "link": "https://www.aei.org/economics/does-the-federal-tax-code-single-out-ai-for-special-treatment/",
@@ -138,6 +162,12 @@
   "tarih": "2026-11-23T00:00:00+00:00"
  },
  {
+  "kurum": "Dünya Bankası",
+  "baslik": "Digital and AI Skills for Jobs in the Middle East, North Africa, Afghanistan, and Pakistan : Assessing Demand for and Supply of Digital and AI Skills with Country Insights from Saudi Arabia, Egypt, and Lebanon",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMlRURDRtMEc3dDV0NmhMTmpua1VTdVNlZnV4aUlLYTA2bXBaZ3VpWWJsNWJISDIzOWJ1QnlVN1NkMG9jTzQ5bU5JbjRzY0tMRFVFbXNpQmdZel9sLThLc1llMm90QkNmVkhmTWJXckxieTZVTFNibkFRSTR5VmNKWFFWcFBDM01IYzNlMjE4M2RNUVFLaDNFTjlGdkw4YU0?oc=5",
+  "tarih": "2026-11-23T04:48:37+00:00"
+ },
+ {
   "kurum": "Washington Center for Equitable Growth",
   "baslik": "Five policy planks to prepare U.S. workers for dislocation caused by artificial intelligence",
   "link": "https://equitablegrowth.org/research-paper/five-policy-planks-to-prepare-u-s-workers-for-dislocation-caused-by-artificial-intelligence/",
@@ -156,16 +186,34 @@
   "tarih": "2026-11-23T21:09:50+00:00"
  },
  {
+  "kurum": "Dünya Bankası",
+  "baslik": "Why AI needs better benchmarks for development",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUTNJcXBHVnRuZWlDMXZlVGtGYVE4cF9LdHdLMEFyV1JXYUZXOU11NDZ3Zi1MUFNpSkZJNjZnOWc3dU5WSUdMaTl0SURaSUZISk9oLWFHT055VHkwQ2pxNVNuVHpGNXdJMmhRWHczYkUxSzR3bTFrZzdSdVlLVHpaYWMwU2pHVE9IUU5hOUo0VQ?oc=5",
+  "tarih": "2026-11-24T10:53:32+00:00"
+ },
+ {
   "kurum": "AEI",
   "baslik": "Why Give Away a Billion-Dollar AI Model?",
   "link": "https://www.aei.org/domestic-policy/why-give-away-a-billion-dollar-ai-model/",
   "tarih": "2026-11-24T10:55:00+00:00"
  },
  {
+  "kurum": "Pew Research Center",
+  "baslik": "Can AI Research Tools Help Code Data About Restrictions on Religion?",
+  "link": "https://www.pewresearch.org/decoded/2026/11/24/can-ai-research-tools-help-code-data-about-restrictions-on-religion/",
+  "tarih": "2026-11-24T16:57:04+00:00"
+ },
+ {
   "kurum": "CEPR (VoxEU)",
   "baslik": "The demographics of technology adoption and productivity growth",
   "link": "https://cepr.org/voxeu/columns/demographics-technology-adoption-and-productivity-growth",
   "tarih": "2026-11-26T00:00:00+00:00"
+ },
+ {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "How labour demand is changing as AI improves",
+  "link": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
+  "tarih": "2026-11-29T00:00:00+00:00"
  },
  {
   "kurum": "Deloitte",
@@ -178,6 +226,12 @@
   "baslik": "Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSzJkY3RDeDZnNjRZc21YMDVET3lCb01Xb0o2RkJ2d1hZa2tsWEpINEFrcjBhOUZ3STctMVVfT3UyYlNlNGFhWllFS25IOU1JcHNxcFplam1aeTFQV2s0RUVSbEJ6VTNYcGZQSE1XNjhDdGxzc054NEtSSWpucmNMbV82aUw2OHV1ZkE?oc=5",
   "tarih": "2026-12-01T04:12:01+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Global trade growth in 2026: the role of AI and trade policy",
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYXViYmdDektBLWxvcXJzU0ZuNFRWWUxaNWh6NDZNOEQwY0pLTmxkUEVENHVtRmNpa1hUdk9LSF9uTVlBdGlPWlFKLUxhdktQWXRaUnVMWGV3ZG1WVTZRNlcyaHpVeFBYNEVYQ3NrWmtqMjdJbUNrWDRaYnFXZUNBQjhXM1VFQQ?oc=5",
+  "tarih": "2026-12-01T08:00:00+00:00"
  },
  {
   "kurum": "Deloitte",
@@ -204,10 +258,40 @@
   "tarih": "2026-12-01T23:45:40+00:00"
  },
  {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "Updating our picture of work in the age of AI",
+  "link": "https://cepr.org/voxeu/columns/updating-our-picture-work-age-ai",
+  "tarih": "2026-12-02T00:00:00+00:00"
+ },
+ {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "Emerging markets in the AI economy: The gains lie downstream",
+  "link": "https://cepr.org/voxeu/columns/emerging-markets-ai-economy-gains-lie-downstream",
+  "tarih": "2026-12-03T00:00:00+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI and its Implications for Monetary Policy and Financial Stability",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU21Rd19pcHpjeW1vWWZfWkJqQ1NtazUzUlo2TlQzYWhLeWJIVmNobkx5SmpoODJqX0hGeFJYOTRJSERaU2RDekJCWWFPZjJXVG05YnZ5VVhBdDJVRXduRW54dmFvVzRtVy0tNW8tQnl4bFZLSFVibHF5bkFuMWdnNW5PeGtld1d4R2Q1Nm1pWlR1RUxQeENoSjFTSlVqa2w5TzljT2VITTNqTDlKRnpyX2J5TDlhbHRaV3Y1enU0TkNMdw?oc=5",
+  "tarih": "2026-12-03T08:00:00+00:00"
+ },
+ {
+  "kurum": "Deloitte",
+  "baslik": "Enterprise AI Enters an ROI Reckoning: More Use, Uneven Value, Reveals Deloitte Survey",
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQT0I2VUNLWnQ5NTNfUHJRaWZWU2dKR1VYLWhBeTVSVHRrWXV2UV9UMC00LWtRNlhZOGhZbmRudzdheHVJZkxHTVN6VGtHQnUxRWU1NnZnNC1uYWNRRE9BRzNtOW5kUjc4RlZ3MmF5WGhpc3Q4RTFpeUVXTkdWdUdlUy1wbUFvdjNMRjEta0xn?oc=5",
+  "tarih": "2026-12-03T08:00:00+00:00"
+ },
+ {
   "kurum": "Roosevelt Institute",
   "baslik": "Policy Experts Discuss Anthropic and the Generative-AI Economy’s Financing Web",
   "link": "https://rooseveltinstitute.org/blog/policy-experts-discuss-anthropic-and-the-generative-ai-economys-financing-web/",
   "tarih": "2026-12-03T14:00:00+00:00"
+ },
+ {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "Is AI a Climate Problem or a Climate Solution?",
+  "link": "https://cepr.org/multimedia/ai-climate-problem-or-climate-solution",
+  "tarih": "2026-12-04T00:00:00+00:00"
  },
  {
   "kurum": "Deloitte",
@@ -234,6 +318,30 @@
   "tarih": "2026-12-05T20:29:13+00:00"
  },
  {
+  "kurum": "Our World in Data",
+  "baslik": "AI leaders say they want transparency — here’s one metric they could start with",
+  "link": "https://ourworldindata.org/ai-leaders-say-they-want-transparency-heres-one-metric-they-could-start-with",
+  "tarih": "2026-12-07T00:00:00+00:00"
+ },
+ {
+  "kurum": "Pew Research Center",
+  "baslik": "The Share of Americans Who Get News From AI Chatbots Has Ticked Up Since 2025",
+  "link": "https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/",
+  "tarih": "2026-12-07T17:52:31+00:00"
+ },
+ {
+  "kurum": "Pew Research Center",
+  "baslik": "Americans Increasingly Say They See AI Summaries in Search Results",
+  "link": "https://www.pewresearch.org/short-reads/2026/12/07/americans-increasingly-say-they-see-ai-summaries-in-search-results/",
+  "tarih": "2026-12-07T17:53:07+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Decoding Green Justice : An AI-Assisted Exploration of Indian Environmental Court Rulings over Five Decades",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORnQ4T3BTM1VVbmNBSkRFWE5rbnhvYzZ0aC1IWGRWeXVDNUZBT1ZBcDRDcVdQZjRIc0N6cy1hVHlrd1owYmFxdFFjcjJXdkdiVnc0NjJ6ZlpwcVktT3RtZjI5SmIxSFcxYnFYVU9ncHQtNWU0ZzFYa05Ma05GekZ6UmlsNmFwemVhNXJMQTVwWmtnb2xuZzlaUFJvaloxMlU?oc=5",
+  "tarih": "2026-12-08T08:00:00+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Deloitte study: European CFOs are increasingly interested in adopting artificial intelligence, although measuring return on investment remains a challenge",
   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOR000LVZfTUFtVkpWbV9fWWhxeFZuZmxfTEFsaGlRUUtxNEt0aFctUVB5cXNZcjJmc1Y1OGxIcHVRdmVkWHpKaEhUSTNjaFNHdmpCMHBVWW12dWpiWmx6N1N3WDJpTkQwMUxhRVlBQ0lTVzJiQWUzUkMyUUxWZkNPaE5HNDQwOHI4TXkxWEtWRlJJOTlaZVIxMHV6VENsa2lXRUFacW1FWFJvUWhZbUxKc2Z5OUlSYUR6eE9oZ2FlNk5BV0ZRbXVaTy1FSXBFYUtsQkt4cFNtbmFXSjVpWGZmR3o4TQ?oc=5",
@@ -246,10 +354,46 @@
   "tarih": "2026-12-09T00:00:00+00:00"
  },
  {
+  "kurum": "Pew Research Center",
+  "baslik": "Americans’ Views of AI Turned More Negative in 2026",
+  "link": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+  "tarih": "2026-12-09T14:59:46+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Redefining Banking Through Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNUjFRVEVZdXFpM3JsNTVDaVI2cHNpUTNldVZvckloaTBUYW1DV1ZacFRBRkc4RmVuSHhzREp3V2ZjWE9aZ25pZFd2OEhmUlE5UGdiSzZZb1czdGpGbUM0cUgtY2xCeENKQm5WUmJsYlF2b25lNW5SWjMwQ2FQeVpxaU9qUnFSY2FBSXJ6NjVzdUVhNkxaNDE4c00wbnFwWlp1bEpzSHkwQVFXQ0txZWNF?oc=5",
   "tarih": "2026-12-10T07:36:05+00:00"
+ },
+ {
+  "kurum": "Deloitte",
+  "baslik": "How AI Could Reshape Tax Work in an Ageing Switzerland",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWVhFRDlLY292NkdoUGFSdHNyRFd5MGFOaEJlVTNUOTVhd0lYWGx6TTFiWkQwZmExWTR2WTI3MGtNazhjTWIwdjRaRzJ2MVFQdjkwUzl4Q1RiMW54bDhMRWhycUpNcTc1RnJHLVlQb3h5Y0dhWHp2QzUzNU56WEFRNklaVHZuRk9tWV9YVlFuemZINXBZR1lMOHRZYndEZHhXdC1PZndQYw?oc=5",
+  "tarih": "2026-12-10T08:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "From data to decisions: Meet Debt Mate, the World Bank's AI assistant for international debt statistics",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQ1RTOW50R2xGVVhRbmt0d2pVcXMwSEo5eWNWbjJmZkMxQTd5elEzQk5GYnpnTWUxdUdFMkJYZVNvY0ZiUDlGTGx5ekh4SVpiS1l5Y2lfNkw3MzdQcTAxSGxVTzU2dkoyME9zcF8wV3ZtN21jU3ROcVVoclpYU1JNcHB6ajIzMU4tZlFnT0hJVXVZdDhIWlNDRm01VUo3dGhBNTBORUVTRQ?oc=5",
+  "tarih": "2026-12-10T21:21:36+00:00"
+ },
+ {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "The AI capability gap: Why national readiness is not enough",
+  "link": "https://cepr.org/voxeu/columns/ai-capability-gap-why-national-readiness-not-enough",
+  "tarih": "2026-12-11T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "The tradeoffs of small AI for development",
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNelU3bGstbm9BRS03bmpsMVNSenZPS0dPdTNTX1dkWXNmWTlsYzN0cUZka2U5RS1mZVdKclNSeVlTVnBxbU1yeG15WjJMNXdnSWV1QlBfc21XMzhEcTlHSGVwRHJKRmU2dGgtX2VUTmEyYXFXS1lHRnJSczU4Tm8zUHRZRVFpQkVY?oc=5",
+  "tarih": "2026-12-11T20:11:21+00:00"
+ },
+ {
+  "kurum": "AEI",
+  "baslik": "On the Hunt for AI Return on Investment",
+  "link": "https://www.aei.org/economics/on-the-hunt-for-ai-return-on-investment/",
+  "tarih": "2026-12-14T19:02:18+00:00"
  },
  {
   "kurum": "Deloitte",
@@ -288,6 +432,12 @@
   "tarih": "2026-12-15T07:01:02+00:00"
  },
  {
+  "kurum": "Dünya Bankası",
+  "baslik": "AI Preparedness Index (AIPI)",
+  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWk4xekVZdk8yWUtyb2FTdEFuN2QzR1RBT0tfSHZCRXNLWWFjUGJ5N2Jtb3g0aWZ6NzVQeHR0UFVXWDBfVlBnTzZIN0FKZExEcURNQXU4aFBrUEFGdU4zMlBLS3gxU2gtNFlfTzFTb1FHNEt3ZXBoSGdsVXpGd1VIMmp6VXJOTGZZeEE?oc=5",
+  "tarih": "2026-12-15T08:00:00+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Transforming the contact center experience with Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTFRlWVo3NkdxWGNyUTU4WlVUajVqYnZ4ZUJzdDJXMmhSb0Q1RWFJRXd2VWEyS0pON1VtMjlQaEpfTXM1VWh5dUVSMzdnMU5uU3pNS1lBbkVuVXhpUVVublVpeTB2dWN3R1JYQTNtTG4wa1ZaX2UtdDBTbFdwRkktUXRxdUFxOW9OZHVCdi1WWWRZTGVhMTBkS0Q1MmYzOXJiR3czQkhSaE10X2xzT0NGRGtKNVRtc1NWelpodUxXZi16aV9BS3p4UWtGbFNyMmt4cVBaUzlCM043QQ?oc=5",
@@ -300,16 +450,76 @@
   "tarih": "2026-12-15T10:51:43+00:00"
  },
  {
+  "kurum": "Deloitte",
+  "baslik": "The State of AI in the Enterprise – 2026 AI report",
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE92UHB4MXZFMjlvZ1h1V1o5OWl1LXZtWU5MOWJ1X2ZoZ0NPMU1vNjBtdjJVY1YwX1U4d29aQUVJd0JrRy0zZU15U0Y4ZFp6dUg2OUN0TGEyM3BSVWlUbTBFdGlBaXlQVHlTNGtBVXRNT3VJMUhuSUIyMWdOUlM?oc=5",
+  "tarih": "2026-12-15T18:59:02+00:00"
+ },
+ {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "AI and climate change: Opportunities and challenges",
+  "link": "https://cepr.org/voxeu/columns/ai-and-climate-change-opportunities-and-challenges",
+  "tarih": "2026-12-16T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Trade and Capabilities : How Firms Learn, Upgrade, and Adapt in a Fragmented, AI-Driven Global Economy (English)",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQd1lVVHVZczJaVVBtTER0VTZUcGFWZHBpZDdWQld6Mk81a1cxUHdnaDdiY2tmeFhsemVSdnRHTEd2Tk5SRGp5N2V5OEM3Y3NtNW1FWDJYSjZ0dGZGUHBBVVNmSXo3VTZ0MHVNa3NlQzRicmgxaS16YWhOQldrTWFPZk94bXZpcFBWLThIN185T2lGZWxlSXRoZjVQM1R4cEE?oc=5",
+  "tarih": "2026-12-16T08:00:00+00:00"
+ },
+ {
+  "kurum": "Deloitte",
+  "baslik": "AI, workforce, and the use of newly created capacity: LSHC Market Pulse",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcDFiS0htUmI0OU91NXFDMlNNTkVHblhlMnZtVDF2WUVWdHBLRHU1T3JKUmZZRjJLMElINzlFZ2pELXcwRlV3Z09yT3BvLTgyZHQzZmZCYkpBc0g1OHVHVDRJbHY4VEpKNUpJSGkzVDY1NEswZDRJZHVGeFZQUkFTYnJaU2RZc0hqRjJZc1RqYVNGMXczbUdNQlI5WldHSm9hZGNJTm03WllYWDJGU05zNHV2S1lNU3BjWjN5RWRSSTIzM0dnVzZTNA?oc=5",
+  "tarih": "2026-12-16T08:00:00+00:00"
+ },
+ {
   "kurum": "IMF",
   "baslik": "Pricing Artificial Intelligence: Evidence from U.S. and European Equity Markets",
   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQb1hjcG13SnpmNHRGVjh1VzZ6UjVyN21QTzByV3BnQlp0QWF2Y0lVNUdTb3BGTHRHRU5IQjhxQ2RmT1oxWkJaQjhSWFJ4NGZfeUZNNGpmZWhsRTJTVTRIaHN4ZjlhWFBJSkxMWDhtUDhpcXRHeTdDVnZuYTN5Vmtqa2F5VUtGb2hFV1VHSzYwT3FiSHNTaFdwWFZ5Q2U0Z1FuVVpYR1drREV6THFWclNpLVMycw?oc=5",
   "tarih": "2026-12-17T08:00:00+00:00"
  },
  {
+  "kurum": "IMF",
+  "baslik": "Powering AI: Electricity and Data Center Investment in Europe",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRC12eUZzVTNwTkxXRTFDbXp4QWwzd2dxQy1YV1JlUzZZTThIX09pbjJWNF9WZUNLQk9qZ1pKY3l2eTNVVk5ycDVteVNyeC1BVC1yZzJvcDVfVmo4aDJVTjFENUFvX0dLRk5hM2lKZnFKVnFvOVI4TWw4YUl3cy1vMkNmZkd2QjMwOFpXTmdheTNRM1RBWnhNdU8xZk5uZmpXcF9leUN5MkJ4MUxfMDVLMEhjYTJqenhqektsZzY4YzNtdw?oc=5",
+  "tarih": "2026-12-17T08:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Teaching AI Chichewa: how a language data trust unlocked 13,000 hours of audio data in Malawi",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVm0weDBSRFhfRmhRTktBcEx4QTdTS3hMdzdsSElSclBoT1J0eHlZdkh1SS0za3RJOWNydTVkYXhPdnVpTm9MNmR0VWVoZndxUVZfSHpZRmxBNTA0X0RXOXdfY3pVdGZoZm11eTUtMG43VldhY3o5dDZ3M1BrNDBlaC1ZaU1MUVFlYXd5eTg2b1NXbXRrWjl2dU9PVU5OLTZaQlg5elJLcw?oc=5",
+  "tarih": "2026-12-18T02:08:10+00:00"
+ },
+ {
+  "kurum": "Pew Research Center",
+  "baslik": "What We Learned About AI in 2026",
+  "link": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
+  "tarih": "2026-12-18T15:01:38+00:00"
+ },
+ {
+  "kurum": "Pew Research Center",
+  "baslik": "Americans’ views of AI turned more negative in 2026",
+  "link": "https://www.pewresearch.org/newsletter/internet-science-and-tech/americans-views-of-ai-turned-more-negative-in-2026/",
+  "tarih": "2026-12-18T17:00:00+00:00"
+ },
+ {
   "kurum": "Dünya Bankası",
   "baslik": "Artificial Intelligence Interventions to Support Frontline health care Workers in Low-Resource Settings : A Review",
   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5iYldTclpxLXdESlNLbDItVTVsV2FxcVVwVUhKQXFkVldKaTJVdi10eTBENVhkV1JjbXkzVEZwbFFTbHR4Um4zd0F4ZEs2alh4azlJT2Q2NkFCQ2dGSkhnREk0eDV1NnBmYXhSVkRBbW8tOHhn?oc=5",
   "tarih": "2026-12-19T00:36:36+00:00"
+ },
+ {
+  "kurum": "Pew Research Center",
+  "baslik": "🤖 What we learned about AI this year",
+  "link": "https://www.pewresearch.org/newsletter/weekly-roundup/weekly-12-19-26/",
+  "tarih": "2026-12-19T12:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Artificial Intelligence Interventions to Support Frontline health care Workers in Low-Resource Settings : A Review",
+  "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB1VU1tWjE1MzdjUmktWWliY2Y0SDgxRDdlMHNRekQwbXAydnNfRVNHY2xYLVdoTV9ONkViVURUUVB1NVQ2T1hMQUEwVVl2RlhlV3FtbXpwbmIzcDU4V3ZITlVDcFlLbGYxZk9jRVpB?oc=5",
+  "tarih": "2026-12-19T16:21:26+00:00"
  },
  {
   "kurum": "IMF",
@@ -322,5 +532,29 @@
   "baslik": "Who owns growth: Household portfolios and political support for AI",
   "link": "https://cepr.org/voxeu/columns/who-owns-growth-household-portfolios-and-political-support-ai",
   "tarih": "2026-12-22T00:00:00+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI Preparedness Index (AIPI) - Innovation and Economic Integration",
+  "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5OY25Tam9tdkIyWHlKaFV6WEtoVl9RTDVkbkdUZGFYQndiR1F0MFZRNjd1VXB5MG92WDVGRmtPbjROYzVBRG5jSTNPc3BwbUtFbU04Y1hsUno2QnptWEE2Qmdn?oc=5",
+  "tarih": "2026-12-22T01:38:41+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI Preparedness Index (AIPI) - Regulation and Ethics",
+  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9HSTFTbmpUUXRfa2hmU3VybjZCcFFuUGZOZGNwRmU3NHJRSG5pUGtmZVlTdHpuc1ZHSUFmOTVrZVpORXBjVW9XTVZWWHFZZGVuRVFINHJOaDkxeWlGb1dFMg?oc=5",
+  "tarih": "2026-12-22T03:43:51+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI Preparedness Index (AIPI) - Digital Infrastructure",
+  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SUkxsa3NsQkVSMVZZNWQ1aDNadTVqZmpFOUM0Q1dGdHlBejlIeWVmeGN2WTViTVdhaDhkOE1mQjFaSlJ1R3FpSUl2NVZZT3lPMnlvMm05NGxobm5jakJMeg?oc=5",
+  "tarih": "2026-12-22T04:08:30+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI Preparedness Index (AIPI) - AI Preparedness Index",
+  "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9zOEIzWXQwMk1wV2F5TkluLVVONTVVYmJsY3Q3X2lzUC1UX2pZZG0tb0xFc3Blb0NfeVFFQzZqSjl5UFF1MFZnUFhWMTg1M0hmOFczeko5RzJXaXF5cVBYYlJqbUo?oc=5",
+  "tarih": "2026-12-22T09:29:19+00:00"
  }
 ]
