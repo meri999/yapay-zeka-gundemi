@@ -104,10 +104,9 @@ const kare = m => d("kare", d("tur", durum(m), m.konu + (m.yayin ? " · Yayın" 
   d("ad", m.baslik), metin(m), notu(m), kunye(m));
 const haber = m => d("haber", durum(m), d("kunye", chip(m), tarih(m.tarih)), d("ad", m.baslik), metin(m) || d("metin", bos("Haber metni yazılacak")),
   d("neden", e("b", {}, "Neden önemli?"), bos("Yazılacak")), notu(m), d("kunye", `Kaynak: ${m.kaynak}, ${tarih(m.tarih)}. `, bag(m, "Bağlantı")));
-const model = m => d("model", d("", tarih(m.tarih)), d("", d("ad", m.baslik), metin(m)), d("", durum(m), m.kaynak + " · ", bag(m, "Kaynak"), notu(m)));
 const bolum = (no, ad, alt) => [e("h2", {}, e("span", { sinif: "no" }, no), ad), alt ? d("alt", alt) : null];
 const BASLIK = { basliklar: () => bolum("02", A.bolumler.basliklar.ad), haberler: () => bolum("04", A.bolumler.haberler.ad, "Dönemin toplum açısından önemli gelişmeleri."),
-  kisa: () => bolum("05", A.bolumler.kisa_toplum.ad, "Dönemin öteki gelişmeleri, konulara göre."), modeller: () => bolum("06", A.bolumler.modeller.ad, "Bu dönemde duyurulan başlıca yapay zekâ modelleri.") };
+  kisa: () => bolum("05", A.bolumler.kisa_toplum.ad, "Dönemin öteki gelişmeleri, konulara göre.") };
 const kapak = () => d("kapak", d("ust", "ENSTİTÜ SOSYAL · 15 GÜNLÜK BÜLTEN"), e("h1", {}, "Dünyadan: Yapay Zekâ Gündemi"), d("ay", V.ad + " · Dönemin başlıkları, göstergeleri ve haberleri"));
 
 /* ---------- Haber seç */
@@ -192,8 +191,7 @@ function raporSayfasi(U) {
     BASLIK.basliklar(), yazBolum("basliklar", kare, "kareler"),
     bolum("03", "Dünyadan göstergeler"), d("gostergeler", Array.from({ length: 5 }, () => d("", d("deger", "[Değer]"), bos("Gösterge"), d("kunye", "[dönem · önceki değer]", e("br"), e("b", {}, "[kaynak]"))))),
     BASLIK.haberler(), yazBolum("haberler", haber), BASLIK.kisa(),
-    Object.entries(A.bolumler).filter(([b, x]) => x.alt && U.maddeler.some(m => m.bolum === b)).map(([b, x]) => [d("serit", x.alt), yazBolum(b, kisa)]),
-    BASLIK.modeller(), d("model bas", d("", "Tarih"), d("", "Model (şirket)"), d("", "Kaynak")), yazBolum("modeller", model)];
+    Object.entries(A.bolumler).filter(([b, x]) => x.alt && U.maddeler.some(m => m.bolum === b)).map(([b, x]) => [d("serit", x.alt), yazBolum(b, kisa)])];
 }
 
 /* ---------- akış */

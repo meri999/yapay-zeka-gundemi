@@ -4,7 +4,8 @@ Depo ve sayfa **herkese açıktır**: kişisel bilgi, kurum içi not ve başka u
 
 ## Kararlar
 - Dönemler 1-15 ve 16-ay sonu; ilk sayı 1-15 Kasım 2026. İki sayfa: "Haber seç" ve "Rapor"; Word yalnız "Rapor"dan iner.
-- 02 "Dönemin 4 başlığı" önerileri "Haber seç"te liste, "Rapor"da ve Word'de kare kutudur; sayfadaki kutuda başlıktan çekilmiş büyük rakam yer almaz. 04'te haber sayısı sınırı yoktur.
+- 02 "Dönemin başlıkları" önerileri "Haber seç"te liste, "Rapor"da ve Word'de kare kutudur; sayfadaki kutuda başlıktan çekilmiş büyük rakam yer almaz. 04'te haber sayısı sınırı yoktur.
+- "Dönemin modelleri" bölümü yoktur; model duyuruları 05'te Şirketler altındadır ve 02 ile 04'e önerilmez.
 - Her haber: konu etiketi ve başlık, kısa Türkçe açıklama, altta tarih, kaynak adı ve bağlantı. Aynı olayı veren yayınlardan en kurumsal ve en tanınanı gösterilir (`kaynak.py`).
 - Sıra tarih değil önemdir. Toplumu ilgilendiren alınmış kamu kararları en öndedir; Türkiye aynı ölçüte girer; uluslararası kuruluş haberleri az kaynakla da öne alınır.
 - Tarama İngilizce ve Türkçedir; başlıklar sayfada Türkçedir. Çevrilmemiş haber gösterilmez, sayısı yazılır.

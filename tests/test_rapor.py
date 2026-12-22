@@ -49,7 +49,7 @@ class YzRaporTest(unittest.TestCase):
 
     def test_model_duyurusu_sirket_haberi_sayilmaz(self):
         for b in ("Anthropic launches Fable 5.2 and Mythos 5.2 ahead of IPO", "OpenAI releases GPT-6.2 to all users"):
-            self.assertEqual(yr.bolum_oner(b, "isgucu"), "modeller")
+            self.assertTrue(yr.model_haberi(b, "isgucu"))
 
     def test_donem_adi(self):
         self.assertEqual(yr.donem_adi("2026-11-1"), "1-15 Kasım 2026")
@@ -83,14 +83,20 @@ class YzRaporTest(unittest.TestCase):
             self.assertEqual((self.k / f"{DONEM}.json").read_text(encoding="utf-8"), icerik)
 
     def test_tasi_bolum_icinde(self):
-        self.ekle(1); self.ekle(2, bolum="modeller"); self.ekle(3)
+        self.ekle(1); self.ekle(2, bolum="kisa_sirketler"); self.ekle(3)
         ids = {m["baslik"]: m["id"] for m in self.maddeler()}
         yr.tasi(DONEM, ids["Haber 3"], -1, self.k)
         sira = lambda b: [m["baslik"] for m in self.maddeler() if m["bolum"] == b]
         self.assertEqual(sira("haberler"), ["Haber 3", "Haber 1"])
-        self.assertEqual(sira("modeller"), ["Haber 2"])
+        self.assertEqual(sira("kisa_sirketler"), ["Haber 2"])
         yr.tasi(DONEM, ids["Haber 3"], -1, self.k)
         self.assertEqual(sira("haberler"), ["Haber 3", "Haber 1"])
+
+    def test_kaldirilan_bolumun_haberi_kaybolmaz(self):
+        self.ekle(1, bolum="kisa_sirketler")
+        yol = next(Path(self.k).glob("*.json"))
+        yol.write_text(yol.read_text(encoding="utf-8").replace("kisa_sirketler", "modeller"), encoding="utf-8")
+        self.assertEqual([m["bolum"] for m in yr.yukle(yol.stem, self.k)["maddeler"]], ["kisa_sirketler"])
 
     def test_guncelle_ve_cikar(self):
         self.ekle(1); self.ekle(2)
@@ -112,7 +118,7 @@ class YzRaporTest(unittest.TestCase):
             ("Brazil's education ministry limits AI by age", "kisa_toplum"),
             ("11 EU countries urge copyright rules", "kisa_duzenleme"),
             ("Anthropic halka arzda 81 milyar dolar topladı", "kisa_sirketler"),
-            ("OpenAI yeni modelini tanıttı", "modeller"),
+            ("OpenAI yeni modelini tanıttı", "kisa_sirketler"),
             ("Scientists use AI to design proteins", "kisa_bilim"),
             ("Bambaşka bir şey", "kisa_toplum"),
         ]:

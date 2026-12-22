@@ -254,29 +254,6 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "") -> bytes:
     if not kisa:
         _bos(_p(doc), "Haber seçilmedi")
 
-    bolum("06", BOLUMLER["modeller"]["ad"], "Bu dönemde duyurulan başlıca yapay zekâ modelleri.")
-    L = sec("modeller")
-    if L:
-        t = _tablo(doc, 1 + len(L), 3, dikey=False, renk=ACIK, kalinlik=6)
-        enler = [int(en * o) for o in (0.17, 0.41, 0.42)]
-        for j, b in enumerate(("Tarih", "Model (şirket)", "Öne çıkan")):
-            t.cell(0, j).width = enler[j]
-            _yaz(_hucre(t.cell(0, j), 70, 110, BORDO), b, BASLIK_F, 10, True, renk="FFFFFF")
-        for i, m in enumerate(L, 1):
-            h = [t.cell(i, j) for j in range(3)]
-            pp = [_hucre(x, 70, 110, None if i % 2 else ZEMIN) for x in h]
-            for x, e in zip(h, enler):
-                x.width = e
-            _yaz(pp[0], _tarih(m["tarih"]), BASLIK_F, 10)
-            _durum(pp[1], m)
-            _yaz(pp[1], _temiz(m["baslik"]), BASLIK_F, 10, True)
-            _metin(pp[2], m.get("metin"), "Yazılacak", 11)
-            _not(h[2], m)
-            _yaz(pp[2], " ", GOVDE_F, 11)
-            _baglanti(pp[2], m["asil_kaynak"] or m["link"], "Kaynak")
-    else:
-        _bos(_p(doc), "Model seçilmedi")
-
     ham = io.BytesIO()
     doc.save(ham)
     return ham.getvalue()

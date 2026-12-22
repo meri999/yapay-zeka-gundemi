@@ -77,10 +77,10 @@ class Kayit(unittest.TestCase):
         oku = lambda: {h["link"]: h.get("bolum") or "" for h in yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)}
         self.assertEqual(oku(), {"https://e.org": ""})
         with mock.patch.object(yb, "getir", lambda u: SAYFA):
-            yb.ekle("https://x.org/a", "", "2026-11-1", self.yol, bolum="modeller")
+            yb.ekle("https://x.org/a", "", "2026-11-1", self.yol, bolum="kisa_sirketler")
             with self.assertRaises(ValueError):
                 yb.ekle("https://x.org/b", "", "2026-11-1", self.yol, bolum="yok")
-        self.assertEqual(oku(), {"https://e.org": "", "https://x.org/a": "modeller"})
+        self.assertEqual(oku(), {"https://e.org": "", "https://x.org/a": "kisa_sirketler"})
 
     def test_ayni_haber_izleme_ekleriyle_bir_kez(self):
         self.ekle("https://x.org/a?id=5&utm_source=wa#ust")

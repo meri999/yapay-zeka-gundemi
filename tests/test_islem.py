@@ -68,13 +68,13 @@ class Islem(unittest.TestCase):
                 islem.isle(m, lambda d: [])
 
     def test_baglanti_ekle_tamamla_rapora_ekle_ve_sil(self):
-        self.isle({"i": "baglanti", "u": "https://y.org/z", "b": "modeller", "e": "Deneme"})
+        self.isle({"i": "baglanti", "u": "https://y.org/z", "b": "kisa_sirketler", "e": "Deneme"})
         k = rapor.kimlik("https://y.org/z")
-        self.assertIn("eksik", self.isle({"i": "ekle", "h": k, "b": "modeller"}, paket="p00002"))
-        self.isle({"i": "tamamla", "h": k, "baslik": "Elle yazılan yapay zekâ başlığı", "tarih": GUN}, {"i": "ekle", "h": k, "b": "modeller"}, paket="p00003")
+        self.assertIn("eksik", self.isle({"i": "ekle", "h": k, "b": "kisa_sirketler"}, paket="p00002"))
+        self.isle({"i": "tamamla", "h": k, "baslik": "Elle yazılan yapay zekâ başlığı", "tarih": GUN}, {"i": "ekle", "h": k, "b": "kisa_sirketler"}, paket="p00003")
         self.assertEqual(rapor.yukle(D)["maddeler"][0]["baslik"], "Elle yazılan yapay zekâ başlığı")
         b, = sayfa.baglantilar(D, {k: k})
-        self.assertEqual((b["ekleyen"], b["bolum"], b["madde"], b["bekliyor"]), ("Deneme", "modeller", k, False))
+        self.assertEqual((b["ekleyen"], b["bolum"], b["madde"], b["bekliyor"]), ("Deneme", "kisa_sirketler", k, False))
         self.isle({"i": "baglanti_sil", "h": k}, paket="p00004")
         self.assertEqual(sayfa.baglantilar(D, {}), [])
 

@@ -116,7 +116,7 @@ def _etiket(h: dict) -> str:
 
 
 def _toplumdan(h: dict) -> bool:
-    return _toplum(h) and h["bolum"] not in ("modeller", "kisa_sirketler")
+    return _toplum(h) and h["bolum"] != "kisa_sirketler"
 
 
 def _kurulus(h: dict) -> bool:
@@ -185,14 +185,14 @@ def _ayni_olay(a: dict, b: dict) -> bool:
 
 def _bolumle(liste: list[dict]) -> list[dict]:
     """Haberleri rapor sırasıyla bölümlere dağıtır; her bölümün içi önem sırasıdır. Bir haber tek bölümde görünür.
-    02 dönemin en önemlileri (ilk dördü kapaktır), 04 toplum açısından en önemli gelişmeler, gerisi 05 ve 06."""
+    02 dönemin en önemlileri (ilk dördü kapaktır), 04 toplum açısından en önemli gelişmeler, gerisi 05."""
     L = []
     for h in liste:
         # Kural aramasından gelen ama karar anlatmayan başlık düzenleme sayılmaz
         anahtar = "" if h["anahtar"] == "kural" and not _karar(h) else h["anahtar"]
-        L.append({**h, "bolum": rapor.bolum_oner(h["baslik"], anahtar)})
+        L.append({**h, "bolum": rapor.bolum_oner(h["baslik"], anahtar), "model": rapor.model_haberi(h["baslik"], anahtar)})
     L.sort(key=_onem, reverse=True)
-    haber = lambda h: h["bolum"] != "modeller" and not h.get("yayin")
+    haber = lambda h: not h["model"] and not h.get("yayin")
     kapak = _sec(L, KAPAK, haber, KAPAK // 2, 1, [])
     for h in kapak:
         h["kapak"] = True

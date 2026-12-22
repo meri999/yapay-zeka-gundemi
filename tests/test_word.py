@@ -24,8 +24,9 @@ class Word(unittest.TestCase):
         L = [madde(i, b) for i, b in enumerate(yr.BOLUMLER)]
         t, adres = metin(word.docx_uret("2026-11-1", L))
         self.assertIn("1-15 Kasım 2026", t)
-        yerler = [t.index(x) for x in ("01  Bu dönem", "02  Dönemin 4", "03  Dünya", "04  Dönemin h", "05  Kısa", "06  Dönemin m")]
+        yerler = [t.index(x) for x in ("01  Bu dönem", "02  Dönemin başlıkları", "03  Dünya", "04  Dönemin h", "05  Kısa")]
         self.assertEqual(yerler, sorted(yerler))
+        self.assertNotIn("Dönemin modelleri", t)
         for m in L:
             self.assertEqual(t.count(m["baslik"]), 1)
             self.assertIn(m["link"], adres)
@@ -48,7 +49,7 @@ class Word(unittest.TestCase):
 
     def test_bos_taslak_ve_bozuk_karakter(self):
         metin(word.docx_uret("2026-11-1", []))
-        t, _ = metin(word.docx_uret("2026-11-1", [madde(1, "modeller", baslik="A\x00\x0b <b> & B", tarih="")]))
+        t, _ = metin(word.docx_uret("2026-11-1", [madde(1, "kisa_sirketler", baslik="A\x00\x0b <b> & B", tarih="")]))
         self.assertIn("A <b> & B", t)
 
 

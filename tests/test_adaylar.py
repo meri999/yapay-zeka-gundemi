@@ -156,7 +156,7 @@ class Adaylar(unittest.TestCase):
                         ("Ministry limits classroom chatbots", "2026-12-02", "A", "egitim"),
                         ("Chipmaker shares slump after weak guidance", "2026-12-03", "A", "isgucu")])
         self.assertEqual([(h["bolum"], h["baslik"].split()[0]) for h in s],
-                         [("basliklar", "Ministry"), ("basliklar", "Researchers"), ("basliklar", "Chipmaker"), ("modeller", "OpenAI")])
+                         [("basliklar", "Ministry"), ("basliklar", "Researchers"), ("basliklar", "Chipmaker"), ("kisa_sirketler", "OpenAI")])
 
     def test_bolum_icinde_tarih_degil_onem_belirler(self):
         s = self.dunya([("Parents worry over chatbot toys", "2026-12-14", "A", "cocuk"),

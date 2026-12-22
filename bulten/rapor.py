@@ -30,13 +30,12 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 GOSTERGELER = "Dünyadan göstergeler"  # 03, haber seçimiyle dolmaz
 _KISA = "Kısa Kısa Gelişmeler"
 BOLUMLER = {
-    "basliklar": {"no": "02", "ad": "Dönemin 4 başlığı", "alt": "", "hedef": 4},
+    "basliklar": {"no": "02", "ad": "Dönemin başlıkları", "alt": "", "hedef": 4},
     "haberler": {"no": "04", "ad": "Dönemin haberleri", "alt": "", "hedef": 4},
     "kisa_duzenleme": {"no": "05", "ad": _KISA, "alt": "Düzenleme ve hukuk", "hedef": None},
     "kisa_toplum": {"no": "05", "ad": _KISA, "alt": "Toplum ve gündelik hayat", "hedef": None},
     "kisa_sirketler": {"no": "05", "ad": _KISA, "alt": "Şirketler", "hedef": None},
     "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilimde yapay zekâ", "hedef": None},
-    "modeller": {"no": "06", "ad": "Dönemin modelleri", "alt": "", "hedef": None},
 }
 
 # Bölüm önerisi: ilk eşleşen kazanır
@@ -81,14 +80,24 @@ def donemler(bugun: date, n: int = 1000) -> list[str]:
     return [d for d in L if d >= ILK_DONEM]
 
 
-def bolum_oner(baslik: str, anahtar: str = "") -> str:
-    """Başlığa göre rapor bölümü önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
+def _oner(baslik: str, anahtar: str) -> str:
     t = tr_lower(baslik)
     for metin in (t, t.replace("ı", "i")):  # İngilizce başlıkta noktasız ı sorunu
         for bolum, desen in _ONERI:
             if desen.search(metin):
                 return bolum
     return _ANAHTAR.get(anahtar, "kisa_toplum")
+
+
+def model_haberi(baslik: str, anahtar: str = "") -> bool:
+    """Model duyurusu mu? Raporda ayrı bölümü yoktur (kullanıcının 22 Aralık 2026 kararı); Şirketler bölümünde durur."""
+    return _oner(baslik, anahtar) == "modeller"
+
+
+def bolum_oner(baslik: str, anahtar: str = "") -> str:
+    """Başlığa göre rapor bölümü önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
+    b = _oner(baslik, anahtar)
+    return "kisa_sirketler" if b == "modeller" else b
 
 
 def kimlik(link: str) -> str:
@@ -120,6 +129,9 @@ def yukle(donem: str, klasor=None) -> dict:
         return {"donem": donem, "maddeler": []}
     try:
         veri = json.loads(yol.read_text(encoding="utf-8"))
+        for m in veri["maddeler"]:
+            if m["bolum"] == "modeller":  # kaldırılan bölümün haberi kaybolmaz
+                m["bolum"] = "kisa_sirketler"
         if not all(m["id"] and m["link"] and m["bolum"] in BOLUMLER and _ALANLAR <= m.keys() for m in veri["maddeler"]):
             raise ValueError("eksik alan")
     except (ValueError, KeyError, TypeError) as e:

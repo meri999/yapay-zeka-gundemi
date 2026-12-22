@@ -16,7 +16,7 @@ def _haber(h: dict, raporda: dict) -> dict:
     baslik = h["baslik"]
     return {"id": rapor.kimlik(h["link"]), "baslik": baslik, "link": h["link"], "kaynak": h["kaynak"],
             "tarih": adaylar._gun(h["tarih"]).isoformat() if h["tarih"] else "", "bolum": h["bolum"],
-            "konu": onem.konu(baslik, h["bolum"]), "yayin": bool(h.get("yayin")),
+            "konu": onem.konu(baslik, "modeller" if h.get("model") else h["bolum"]), "yayin": bool(h.get("yayin")),
             "metin": h.get("aciklama", ""), "asil_baslik": h.get("asil_baslik", ""),
             "madde": next((raporda[k] for k in map(rapor.kimlik, h["linkler"]) if k in raporda), "")}
 
@@ -28,7 +28,7 @@ def baglantilar(donem: str, raporda: dict) -> list[dict]:
     for b in baglanti.yukle(*rapor.aralik(donem), donem):
         asil = b["baslik"] if b["baslik"] in ceviriler else ""
         h = {**b, "baslik": ceviriler.get(b["baslik"], b["baslik"]), "asil_baslik": asil, "linkler": [b["link"]],
-             "bolum": b["bolum"] or rapor.bolum_oner(b["baslik"], ""), "aciklama": aciklamalar.get(b["baslik"], "")}
+             "bolum": b["bolum"] if b["bolum"] in rapor.BOLUMLER else rapor.bolum_oner(b["baslik"], ""), "aciklama": aciklamalar.get(b["baslik"], "")}
         out.append({**_haber(h, raporda), "ekleyen": b["ekleyen"] or "",
                     "bekliyor": bool(b["baslik"]) and not asil and not adaylar._TURKCE.search(b["baslik"])})
     return out
@@ -36,7 +36,7 @@ def baglantilar(donem: str, raporda: dict) -> list[dict]:
 
 def donem_verisi(donem: str, haberler: list[dict]) -> dict:
     veri = rapor.yukle(donem)
-    maddeler = [{**m, "kaynak": re.sub(r" ve \d+ kaynak daha$", "", m["kaynak"]), "konu": onem.konu(m["baslik"], m["bolum"])} for m in veri["maddeler"]]
+    maddeler = [{**m, "kaynak": re.sub(r" ve \d+ kaynak daha$", "", m["kaynak"]), "konu": onem.konu(m["baslik"], "modeller" if m["bolum"] == "kisa_sirketler" and rapor.model_haberi(m["baslik"]) else m["bolum"])} for m in veri["maddeler"]]
     raporda = {rapor.kimlik(m["link"]): m["id"] for m in maddeler}
     say, liste = {}, []
     for h in haberler:
