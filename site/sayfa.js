@@ -222,8 +222,17 @@ async function yokla() {
   ileti = biten.map(p => yeni.islenen[p.paket]).join(" ");
   await ac(donem);
 }
+/* Saklanan eski sayfa yeni veriyle açılırsa bir kez yenilenir */
+const SURUM = document.currentScript.src.split("?")[1] || "";
+function eskiyse() {
+  if (!SURUM || !A.surum || A.surum === SURUM) return false;
+  try { if (sessionStorage.getItem("yz_surum") === A.surum) return false; sessionStorage.setItem("yz_surum", A.surum); } catch { return false; }
+  location.reload();
+  return true;
+}
 async function basla() {
   A = await getir("index");
+  if (eskiyse()) return;
   const [d0, g0] = location.hash.slice(1).split("/");
   if (g0 === "rapor") gorunum = "rapor";
   donem = A.donemler.some(x => x.id === d0) ? d0 : A.donemler[0].id;

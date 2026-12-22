@@ -95,6 +95,10 @@ class Islem(unittest.TestCase):
         depo.ac()
         self.isle({"i": "ekle", "h": rapor.kimlik(LINK), "b": "haberler"})
         sayfa.uret(self.k / "site", date.today(), lambda d: [H])
+        surum = json.loads((self.k / "site/veri/index.json").read_text(encoding="utf-8"))["surum"]
+        html = (self.k / "site/index.html").read_text(encoding="utf-8")
+        self.assertIn(f'src="sayfa.js?{surum}"', html)
+        self.assertIn(f'href="stil.css?{surum}"', html)
         v = json.loads((self.k / "site/veri" / f"{D}.json").read_text(encoding="utf-8"))
         self.assertEqual((v["haberler"][0]["madde"], v["haberler"][0]["metin"], len(v["maddeler"])), (rapor.kimlik(LINK), "Kısa.", 1))
         self.assertIn("abc123", json.loads((self.k / "site/veri/index.json").read_text(encoding="utf-8"))["islenen"])

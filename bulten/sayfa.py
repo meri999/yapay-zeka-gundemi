@@ -1,4 +1,5 @@
 """Yayımlanacak site: `site/` dosyaları, dönem verileri (veri/*.json) ve Word taslakları (word/*.docx)."""
+import hashlib
 import json
 import re
 import shutil
@@ -53,6 +54,11 @@ def uret(cikti: Path, bugun: date | None = None, aday=None) -> None:
     if cikti.exists():
         shutil.rmtree(cikti)
     shutil.copytree(KOK / "site", cikti)
+    surum = hashlib.sha1((KOK / "site" / "sayfa.js").read_bytes() + (KOK / "site" / "stil.css").read_bytes()).hexdigest()[:10]
+    html = (cikti / "index.html").read_text(encoding="utf-8")
+    for ad in ("sayfa.js", "stil.css"):  # tarayıcının sakladığı eski kod yeni veriyle çalışmasın
+        html = html.replace(f'"{ad}"', f'"{ad}?{surum}"')
+    (cikti / "index.html").write_text(html, encoding="utf-8")
     (cikti / "veri").mkdir()
     (cikti / "word").mkdir()
     donemler = rapor.donemler(bugun or date.today())
@@ -61,6 +67,6 @@ def uret(cikti: Path, bugun: date | None = None, aday=None) -> None:
         v = donem_verisi(d, aday(d))
         yaz(f"{d}.json", v)
         (cikti / "word" / f"{d}_yapay-zeka-gundemi_taslak.docx").write_bytes(word.docx_uret(d, v["maddeler"], v["ozet"]))
-    yaz("index.json", {"depo": DEPO, "uretildi": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    yaz("index.json", {"depo": DEPO, "surum": surum, "uretildi": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                        "donemler": [{"id": d, "ad": rapor.donem_adi(d)} for d in donemler], "bolumler": rapor.BOLUMLER,
                        "islenen": json.loads(ISLENEN.read_text(encoding="utf-8")) if ISLENEN.exists() else {}})
