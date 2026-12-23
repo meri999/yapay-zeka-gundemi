@@ -6,10 +6,9 @@ import shutil
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aciklama, adaylar, baglanti, ceviri, onem, rapor, word
+from . import aciklama, adaylar, baglanti, ceviri, onem, rapor, secim, word
 from .config import DEPO, KOK, VERI
 
-BOLUM_BASINA = 150  # tarayıcıya gönderilen en çok haber; önem sırasıyla
 ISLENEN = VERI / "islenen.json"  # işlenen değişiklik paketleri: {paket: ileti}
 
 
@@ -39,13 +38,9 @@ def donem_verisi(donem: str, haberler: list[dict]) -> dict:
     veri = rapor.yukle(donem)
     maddeler = [{**m, "kaynak": re.sub(r" ve \d+ kaynak daha$", "", m["kaynak"]), "konu": onem.konu(m["baslik"], "modeller" if m["bolum"] == "kisa_sirketler" and rapor.model_haberi(m["baslik"]) else m["bolum"])} for m in veri["maddeler"]]
     raporda = {rapor.kimlik(m["link"]): m["id"] for m in maddeler}
-    say, liste = {}, []
-    for h in haberler:
-        if h["cevrildi"] and say.get(h["bolum"], 0) < BOLUM_BASINA:
-            say[h["bolum"]] = say.get(h["bolum"], 0) + 1
-            liste.append(_haber(h, raporda))
+    liste = [_haber(h, raporda) for h in secim.gorunen(haberler)]
     return {"donem": donem, "ad": rapor.donem_adi(donem), "ozet": veri.get("ozet", ""), "gostergeler": veri.get("gostergeler") or [{} for _ in range(5)], "maddeler": maddeler,
-            "baglantilar": baglantilar(donem, raporda), "haberler": liste, "ceviri_bekleyen": sum(not h["cevrildi"] for h in haberler)}
+            "baglantilar": baglantilar(donem, raporda), "haberler": liste, "ceviri_bekleyen": sum(not h["cevrildi"] for h in secim.secilen(haberler))}
 
 
 def uret(cikti: Path, bugun: date | None = None, aday=None) -> None:

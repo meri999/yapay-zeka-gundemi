@@ -127,11 +127,11 @@ def metinleri_al(haberler: list[dict]) -> dict[str, str]:
 
 
 if __name__ == "__main__":
-    from . import adaylar, depo
+    from . import adaylar, depo, secim
     depo.ac()
     if sys.argv[1] == "denetle":
         M, sorun = _metinler(), 0
-        for h in adaylar.adaylar(sys.argv[2]):
+        for h in secim.gorunen(adaylar.adaylar(sys.argv[2])):
             if h["cevrildi"] and h["aciklama"]:
                 s = denetle(h["aciklama"], h["bolum"], M.get(h["asil_baslik"] or h["baslik"], ""))
                 sorun += bool(s)
@@ -140,7 +140,7 @@ if __name__ == "__main__":
         print(f"Sorunlu özet: {sorun}")
     else:
         kac, sayi, bekleyen = int(sys.argv[2]) if len(sys.argv) > 2 else 10, {}, []
-        for h in adaylar.adaylar(sys.argv[1]):
+        for h in secim.gorunen(adaylar.adaylar(sys.argv[1])):
             if not h["cevrildi"]:
                 continue
             sayi[h["bolum"]] = sayi.get(h["bolum"], 0) + 1

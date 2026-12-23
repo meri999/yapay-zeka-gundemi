@@ -26,10 +26,11 @@ def ekle(yeni: dict[str, str], yol=None) -> int:
 
 
 if __name__ == "__main__":
-    from . import adaylar, baglanti, depo, rapor
+    from . import adaylar, baglanti, depo, rapor, secim
     depo.ac()
     sayi = {}
-    for h in adaylar.adaylar(sys.argv[1]):
+    L = adaylar.adaylar(sys.argv[1])
+    for h in secim.secilen(L) or L:  # seçim yapıldıysa yalnız seçilenler
         sayi[h["bolum"]] = sayi.get(h["bolum"], 0) + 1
         if not h["cevrildi"] and sayi[h["bolum"]] <= (int(sys.argv[2]) if len(sys.argv) > 2 else 15):
             print(h["bolum"], h["baslik"], sep="\t")

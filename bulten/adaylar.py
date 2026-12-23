@@ -5,7 +5,7 @@ from datetime import date
 
 import pandas as pd
 
-from . import aciklama, ceviri, dunya, kaynak, onem, rapor, yayin
+from . import aciklama, ceviri, dunya, kaynak, onem, rapor, secim, yayin
 from .ortak import olaylar, tr_lower
 
 ONE_CIKAN = 10  # 02 ve 04 için gösterilen aday (raporda 4'er haber var)
@@ -262,6 +262,8 @@ def adaylar(donem: str) -> list[dict]:
         _cevir(h, ceviriler, uye)
         h["kaynak"] = h["kaynaklar"][0]
         basliklar = [h["asil_baslik"] or h["baslik"], *(uye[l].title for l in h["linkler"] if l in uye)]
+        h["basliklar"] = basliklar
         h["aciklama"] = next((aciklamalar[b] for b in basliklar if b in aciklamalar), "")
         _kaynak_sec(h, uye)
+    secim.isaretle(liste, secim.yukle().get(donem, []))
     return liste
