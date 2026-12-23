@@ -83,10 +83,10 @@ _KURUM = re.compile(
 # Uluslararası kuruluş, AB kurumu ve bağımsız düzenleyici: az kaynakta çıksa da öne alınır (kullanıcının 22 Aralık 2026 kararı).
 # Kısaltmalar büyük harfle aranır: "Who is..." WHO değildir.
 _KURULUS = re.compile(
-    r"\b(EU|UN|UNESCO|UNICEF|ILO|OECD|WHO|IMF|WTO|WIPO|BIS|ECB|BoE|G7|G20|FTC|NIST|ICO|CNIL|AEPD|NCMEC|BM|AB(?! \d)|OSCE|"
+    r"\b(EU|UN|WEF|UNESCO|UNICEF|ILO|OECD|WHO|IMF|WTO|WIPO|BIS|ECB|BoE|G7|G20|FTC|NIST|ICO|CNIL|AEPD|NCMEC|BM|AB(?! \d)|OSCE|"
     r"(?i:european (union|commission|parliament|council|central bank)|council of europe|united nations|world bank|"
     r"world health organi[sz]ation|international labou?r organi[sz]ation|bank of england|federal reserve|ofcom|childlight|"
-    r"digital fairness act|member states|eu countries|"
+    r"digital fairness act|world economic forum|dünya ekonomik forumu|member states|eu countries|"
     r"avrupa (birliği|komisyonu|parlamentosu|konseyi)|birleşmiş milletler|dünya bankası|dünya sağlık örgütü))\b")
 # Kurumun adını anan ama haber olmayan yorum ve rehber yazıları
 _YORUM = re.compile(r"\bby .*(esq|\| )|podcast|webinar|what .* requires?|what .* means|key (lessons|takeaways|compliance)|checklist|"
@@ -121,10 +121,11 @@ def _toplumdan(h: dict) -> bool:
 
 def _kurulus(h: dict) -> bool:
     """Haberin konusu ya da yayımlayanı uluslararası kuruluş ya da düzenleyici mi, yoksa kendisi bir yayın mı?
-    Deloitte kayıtlarının çoğu tanıtım sayfasıdır: yalnız araştırma ve rapor olanlar sayılır."""
+    Deloitte kayıtlarının çoğu tanıtım sayfası, Dünya Ekonomik Forumu kayıtlarının çoğu görüş yazısıdır: yalnız araştırma ve rapor olanlar sayılır."""
     if h.get("yayin") and (h["kaynak"] != "Deloitte" or _ARASTIRMA.search(h["baslik"])):
         return True
-    return (not _YORUM.search(h["baslik"]) and bool(_KURULUS.search(h["baslik"]))) or any(map(_KURULUS.fullmatch, h["kaynaklar"]))
+    return (not _YORUM.search(h["baslik"]) and bool(_KURULUS.search(h["baslik"]))) or any(
+        _KURULUS.fullmatch(k) and (k != "World Economic Forum" or _ARASTIRMA.search(h["baslik"])) for k in h["kaynaklar"])
 
 
 def _onem(h: dict) -> tuple:
@@ -137,7 +138,7 @@ def _onem(h: dict) -> tuple:
     karar = 0 if yorum else KARAR_PUANI if k == 2 and t else 2 if k == 2 or k and t else 0
     return (min(math.log2(max(len(h["kaynaklar"]), 1)), KAYNAK_TAVANI) + karar - 2 * yorum + bool(_KURUM.search(b))
             + KURULUS_PUANI * _kurulus(h) + bool(_VERI.search(b) or h.get("yayin"))
-            + t - 3 * (not (_YZ.search(b) or onem.yapay_zeka(b))) - 3 * onem.yerel(b) - 4 * bool(_DERLEME.search(b)), len(h["linkler"]), h["tarih"])
+            + t - 3 * (not (h.get("yayin") or _YZ.search(b) or onem.yapay_zeka(b))) - 3 * onem.yerel(b) - 4 * bool(_DERLEME.search(b)), len(h["linkler"]), h["tarih"])
 
 
 def _sec(liste: list[dict], n: int, uygun, kurum: int, dil: int, secilen: list[dict], tema: int | None = None) -> list[dict]:

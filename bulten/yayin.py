@@ -1,6 +1,6 @@
 """Think-tank ve uluslararası kuruluşların yapay zekâ konulu yayınları (data/yayin.json).
 
-ILO'nun yayın sayfası ayrıştırılır; IMF, Dünya Bankası ve Deloitte'un açık beslemesi olmadığı için Google Haberler'de `site:` aranır."""
+ILO'nun yayın sayfası ayrıştırılır; IMF, Dünya Bankası, Deloitte ve Dünya Ekonomik Forumu'nun açık beslemesi olmadığı için Google Haberler'de `site:` aranır."""
 import html
 import json
 import re
@@ -39,7 +39,16 @@ THINKTANKLER = [
     ("Aspen Institute", "https://www.aspeninstitute.org/feed/"),
 ]
 
-KURULUSLAR = [("IMF", "imf.org"), ("Dünya Bankası", "worldbank.org"), ("Deloitte", "deloitte.com")]
+KURULUSLAR = [("IMF", "imf.org"), ("Dünya Bankası", "worldbank.org"), ("Deloitte", "deloitte.com"), ("Dünya Ekonomik Forumu", "weforum.org"),
+              ("OECD", "oecd.org"), ("UNESCO", "unesco.org"), ("UNICEF", "unicef.org"), ("Dünya Sağlık Örgütü", "who.int"),
+              ("Eurofound", "eurofound.europa.eu"), ("Stanford HAI", "hai.stanford.edu"), ("Brookings", "brookings.edu"),
+              ("RAND", "rand.org"), ("McKinsey", "mckinsey.com"), ("Ada Lovelace Institute", "adalovelaceinstitute.org")]
+# Sitelerinde rapor dışında çok içerik var: başlığı rapor ya da araştırma olanlar alınır
+YALNIZ_RAPOR = {ad for ad, _ in KURULUSLAR[3:]}
+BOLUM_SAYFASI = re.compile(r"^(\d+\.|conclusion|annex|preface|contributors|endnotes|introduction|executive summary)|launch|workshop|\bevent\b", re.I)
+RAPOR = re.compile(r"\b(report|study|survey|index|outlook|findings|evidence)\b", re.I)
+# Adında yapay zekâ geçmese de konusu olan ana raporlar
+ANA_RAPOR = re.compile(r"future of jobs report", re.I)
 TARAMA_GUN = 35
 DELOITTE_DAHIL = re.compile(r"survey|report|trends|outlook|study|index|research|human capital|workforce|gen z|millennial|"
                             r"impact|future of|insights|AI|generative|artificial|talent|skills|ageing|aging|trade|tariff", re.I)
@@ -68,7 +77,7 @@ def yukle(yol=None) -> list[dict]:
 
 
 def _uygun(baslik: str) -> bool:
-    return bool(_YZ_BASLIK.search(baslik)) and not DISLA.search(baslik) and not GURULTU.search(baslik)
+    return bool(_YZ_BASLIK.search(baslik) or ANA_RAPOR.search(baslik)) and not DISLA.search(baslik) and not GURULTU.search(baslik)
 
 
 def _besleme(kurum: str, url: str) -> list[tuple]:
@@ -87,6 +96,8 @@ def _google(kurum: str, alan: str) -> list[tuple]:
     for e in feedparser.parse(r.content).entries:
         b = html.unescape((e.get("title") or "").strip()).removesuffix(" - " + (e.get("source") or {}).get("title", "")).strip()
         if kurum == "Deloitte" and (DELOITTE_DISLA.search(b) or not DELOITTE_DAHIL.search(b)):
+            continue
+        if kurum in YALNIZ_RAPOR and (not RAPOR.search(b) or BOLUM_SAYFASI.search(b)):
             continue
         if ESKI_YIL.search(b) and str(datetime.now().year) not in b:
             continue  # eski arşiv sayfası, yeni tarihle dizine girmiş

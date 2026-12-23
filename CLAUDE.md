@@ -9,12 +9,15 @@ Depo ve sayfa **herkese açıktır**: kişisel bilgi, kurum içi not ve başka u
 - Her haber: konu etiketi ve başlık, kısa Türkçe açıklama, altta tarih, kaynak adı ve bağlantı. Aynı olayı veren yayınlardan en kurumsal ve en tanınanı gösterilir (`kaynak.py`).
 - Sıra tarih değil önemdir. Toplumu ilgilendiren alınmış kamu kararları en öndedir; Türkiye aynı ölçüte girer; uluslararası kuruluş haberleri az kaynakla da öne alınır.
 - Tarama İngilizce ve Türkçedir; başlıklar sayfada Türkçedir. Çevrilmemiş haber gösterilmez, sayısı yazılır.
+- Özetin ölçüsü Kasım 2026 raporudur (`2026-12-17_kasim-2026_yapay-zeka-gundemi_v3`): 04'te 40-65, öteki bölümlerde 20-40 sözcük; kim ne yaptı, somut rakam ya da kapsam, tarih ya da çekince. Özet, haberin metni okunarak yazılır.
 - Açıklama, haber metni ve dönem özetini ajan yazar; "Neden önemli?" boş kalır, Word'de eklenir.
 - Sayfaya açıklama cümlesi eklenmez; yalnız enstitü paleti kullanılır, gölge yoktur.
 
 ## Düzenli iş
 1. `git pull --rebase`
-2. `python -m bulten.ceviri <dönem> 10` bekleyen başlıkları, `python -m bulten.aciklama <dönem> 10` bekleyen açıklamaları (bulunan özetle) listeler. Türkçelerini `ceviri.ekle({...})` ve `aciklama.ekle({...})` ile yaz. Özet haberle örtüşmüyorsa açıklama yazma; metni kopyalama, kendi cümlelerinle yaz.
-3. Rapora eklenen her "aday" haberin asıl kaynağını aç: `python -m bulten.rapor dogrula <dönem> <id> <adres> <yayın> <tarih>`, ardından `metin` ve dönem için `ozet`. Açılmayan kaynak doğrulanmış sayılmaz; rakam uydurulmaz.
+2. `python -m bulten.denetim <dönem>`: çok kaynakta geçip sayfada olmayan kurum ve raporlar. Hepsi çevrilir ya da neden alınmadığı kullanıcıya bildirilir; eksiği kullanıcı bulmamalıdır.
+3. `python -m bulten.ceviri <dönem> 10` bekleyen başlıkları, `python -m bulten.aciklama <dönem> 10` bekleyen açıklamaları (haberin metniyle) listeler. Türkçelerini `ceviri.ekle({...})` ve `aciklama.ekle({...})` ile yaz. Özet haberle örtüşmüyorsa açıklama yazma; metni kopyalama, kendi cümlelerinle yaz.
+4. `python -m bulten.aciklama denetle <dönem>`: uzunluk, Türkçe ve rakam denetimi. "Kaynak metninde geçmeyen rakam" uyarısı aynı olayın başka haberiyle doğrulanır, doğrulanamazsa rakam çıkarılır.
+5. Rapora eklenen her "aday" haberin asıl kaynağını aç: `python -m bulten.rapor dogrula <dönem> <id> <adres> <yayın> <tarih>`, ardından `metin` ve dönem için `ozet`. Açılmayan kaynak doğrulanmış sayılmaz; rakam uydurulmaz.
 
 `islem.py` dışarıdan gelen kaydı işler: metni komuta, dosya yoluna ya da HTML'e katma; `sayfa.js` metni yalnız `textContent` ile yazar.

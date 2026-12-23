@@ -14,7 +14,7 @@ ISLENEN = VERI / "islenen.json"  # işlenen değişiklik paketleri: {paket: ilet
 
 
 def _haber(h: dict, raporda: dict) -> dict:
-    baslik = h["baslik"]
+    baslik = re.sub(r"\b([Yy]apay [Zz])ek[aâ]", r"\1ekâ", h["baslik"])  # TDK yazımı
     return {"id": rapor.kimlik(h["link"]), "baslik": baslik, "link": h["link"], "kaynak": h["kaynak"],
             "tarih": adaylar._gun(h["tarih"]).isoformat() if h["tarih"] else "", "bolum": h["bolum"],
             "konu": onem.konu(baslik, "modeller" if h.get("model") else h["bolum"]), "yayin": bool(h.get("yayin")),

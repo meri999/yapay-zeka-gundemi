@@ -119,6 +119,14 @@ class Adaylar(unittest.TestCase):
         self.assertEqual([(h["baslik"].split()[0], bool(h.get("yayin"))) for h in s],
                          [("Parents", False), ("Giving", True), ("Transforming", True)])
 
+    def test_dunya_ekonomik_forumu_raporu_kurum_sayilir(self):
+        h = lambda b, k, **x: {"baslik": b, "kaynak": k, "kaynaklar": [k], "linkler": [""], "tarih": "", **x}
+        self.assertTrue(adaylar._kurulus(h("AI to create millions of jobs, WEF says", "Bloomberg.com")))
+        self.assertTrue(adaylar._kurulus(h("The Future of Jobs Report 2027", "World Economic Forum")))
+        self.assertFalse(adaylar._kurulus(h("Your employees are ready for AI", "World Economic Forum")))
+        self.assertTrue(adaylar.yayin._uygun("The Future of Jobs Report 2027"))
+        self.assertEqual(adaylar._onem(h("The Future of Jobs Report 2027", "Dünya Ekonomik Forumu", yayin=True))[0], adaylar.KURULUS_PUANI + 2)
+
     def test_deloitte_ilani_one_gecmez_yayin_rapor_sayilir(self):
         h = lambda b, k: {"baslik": b, "kaynak": k, "kaynaklar": [k], "linkler": [""], "tarih": "", "yayin": True}
         self.assertFalse(adaylar._kurulus(h("Data Platform Architect - AI & Data", "Deloitte")))
