@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from . import kaynak
 from .config import ONBELLEK
 from .rapor import BOLUMLER, ILK_DONEM, aralik, donem_adi
 
@@ -163,7 +164,7 @@ def coz(sayfa: str, url: str) -> dict:
     adaylar = [p.meta.get(k, "") for k in ("article:published_time", "datepublished", "date", "pubdate", "dc.date")]
     baslik = p.meta.get("og:title") or p.title
     return {"baslik": " ".join(html.unescape(baslik).split()),
-            "kaynak": " ".join((p.meta.get("og:site_name") or urlsplit(url).hostname.removeprefix("www.")).split()),
+            "kaynak": " ".join((p.meta.get("og:site_name") or kaynak.alandan(urlsplit(url).hostname)).split()),
             "tarih": next((g for g in map(_gun, [_adres_tarihi(url), adaylar[0], ld, *adaylar[1:], p.zaman]) if g), "")}
 
 

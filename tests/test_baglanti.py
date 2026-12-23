@@ -20,7 +20,7 @@ class Coz(unittest.TestCase):
     def test_json_ld_ve_yedekler(self):
         h = ('<title>Baslik</title><script type="application/ld+json">{"@graph":[{"@type":"NewsArticle",'
              '"datePublished":"2026-11-04"}]}</script>')
-        self.assertEqual(yb.coz(h, "https://www.ilo.org/a"), {"baslik": "Baslik", "kaynak": "ilo.org", "tarih": "2026-11-04"})
+        self.assertEqual(yb.coz(h, "https://www.ilo.org/a"), {"baslik": "Baslik", "kaynak": "ILO", "tarih": "2026-11-04"})
 
     def test_adresteki_tarih_once_gelir(self):
         self.assertEqual(yb.coz(SAYFA, "https://x.org/2026/11/16/haber/")["tarih"], "2026-11-16")

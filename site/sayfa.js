@@ -24,6 +24,20 @@ const kucuk = s => s.toLocaleLowerCase("tr").replaceAll("ı", "i").replaceAll("�
 const bos = s => e("span", { sinif: "bos" }, `[${s}]`);
 const bag = (m, ad) => { const u = m.asil_kaynak || m.link; return /^https?:\/\//.test(u) ? e("a", { href: u, target: "_blank", rel: "noopener", title: m.asil_baslik || null }, ad) : ad; };
 const bolumAdi = b => { const x = A.bolumler[b]; return x.alt ? `${x.no} Kısa kısa: ${x.alt}` : `${x.no} ${x.ad}`; };
+/* Sayfası henüz okunmamış bağlantının başlığı, kaynağı ve tarihi adresinden çıkarılır */
+function adresten(u) {
+  let p;
+  try { p = new URL(/^https?:/i.test(u) ? u : "https://" + u); } catch { return { baslik: "", kaynak: "", tarih: "", link: u }; }
+  const alan = p.hostname.replace(/^www\./, ""), ad = Object.keys(A.yayinlar || {}).find(k => alan === k || alan.endsWith("." + k));
+  let yol = p.pathname;
+  try { yol = decodeURIComponent(yol); } catch { /* bozuk kodlama */ }
+  const sozcukler = yol.split("/").map(s => s.replace(/\.\w{2,5}$/, "").replace(/-20\d{2}-\d\d-\d\d$/, "").split(/[-_]+/).filter(x => x && !/^(\d{5,}|(?=.*\d)[0-9a-f]{8,})$/i.test(x)));
+  const s = sozcukler.sort((a, b) => b.length - a.length)[0].join(" ");
+  const t = /\/(20\d{2})[/-](\d{1,2})[/-](\d{1,2})(?=[/-]|$)/.exec(p.pathname);
+  return { baslik: /\p{L}+ .*\p{L}+ .*\p{L}/u.test(s) ? s[0].toLocaleUpperCase("tr") + s.slice(1) : "", kaynak: ad ? A.yayinlar[ad] : alan,
+    tarih: t && t[2] >= 1 && t[2] <= 12 ? `${t[1]}-${t[2].padStart(2, "0")}-${t[3].padStart(2, "0")}` : "", link: p.href };
+}
+const baslikYaz = m => m.baslik || adresten(m.link).baslik || bos("Başlık bekleniyor");
 const oku = (k, y) => { try { return JSON.parse(localStorage.getItem(k)) ?? y; } catch { return y; } };
 const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* gizli pencere */ } };
 const yeniKimlik = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, "0")).join("");
@@ -111,7 +125,7 @@ const durum = m => m.durum ? e("span", { sinif: "durum" + (m.durum === "doğrula
 const metin = m => m.metin ? d("metin", m.metin) : null;
 const notu = m => m.not ? d("notu", "Not: " + m.not) : null;
 const kunye = m => d("kunye", [tarih(m.tarih), m.kaynak].filter(Boolean).flatMap(x => [x, " · "]), bag(m, "Kaynak"));
-const kisa = m => d("kisa", durum(m), chip(m), e("span", { sinif: "ad" }, m.baslik || m.link), metin(m), notu(m), kunye(m));
+const kisa = m => d("kisa", durum(m), chip(m), e("span", { sinif: "ad" }, baslikYaz(m)), metin(m), notu(m), kunye(m));
 const kare = m => d("kare", d("tur", durum(m), m.konu + (m.yayin ? " · Yayın" : "")),
   d("ad", m.baslik || m.link), metin(m), notu(m), kunye(m));
 const haber = m => d("haber", durum(m), d("kunye", chip(m), tarih(m.tarih)), d("ad", m.baslik || m.link), metin(m) || d("metin", bos("Haber metni yazılacak")),
@@ -147,8 +161,13 @@ function baglantiAlani(U) {
     d("form", alan, e("label", {}, "Kategori", kat), e("label", {}, "Ekleyen", kim), e("button", { sinif: "dolu", onclick: ekle }, "Bağlantıyı ekle")),
     adlar.length ? d("serit", `Eklenen bağlantılar (${U.baglantilar.length + U.yeni.length})`) : null,
     adlar.map(ad => [e("h3", {}, `Ekleyen: ${ad || "adı yazılmamış"} (${gruplar[ad].length})`), gruplar[ad].map(b => b.i
-      ? d("kisa", e("span", { sinif: "chip" }, "Okunacak"), b.u)
+      ? okunacak(b)
       : [satir(b, b.bolum, U, e("button", { onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
+}
+/* İşlenmeyi bekleyen bağlantı, öteki haberlerin düzeninde görünür; henüz gönderilmemişse silinebilir */
+function okunacak(b) {
+  return d("satir", kisa({ ...adresten(b.u), konu: "Okunacak" }), d("yan", e("button", { disabled: true }, "Rapora ekle"),
+    bekleyen.includes(b) ? e("button", { onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
 }
 function eksik(b) {
   if (b.baslik && b.tarih) return null;

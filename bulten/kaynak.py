@@ -24,6 +24,29 @@ _SIRA = [re.compile(r"(?:" + d + r")$", re.I) for d in (
 _AKTARAN = re.compile(r"(?:.*yahoo.*|msn.*|aol.*|newsbreak.*|vietnam\.vn|biggo.*|instagram|facebook|linkedin|medium|digg|tradingview|newswav|"
                       r"oecd ai policy observatory|reddit|x\.com|youtube|haberler|son dakika|benzinga|beincrypto|crypto.*|coin.*|.*token.*)$", re.I)
 
+# Sayfası kendi adını vermeyen ya da açılmayan yayınların adı, alan adına göre
+ALAN_ADI = {
+    "aa.com.tr": "Anadolu Ajansı", "trthaber.com": "TRT Haber", "trtworld.com": "TRT World", "hurriyet.com.tr": "Hürriyet",
+    "milliyet.com.tr": "Milliyet", "haberturk.com": "Habertürk", "ntv.com.tr": "NTV", "cnnturk.com": "CNN Türk",
+    "cumhuriyet.com.tr": "Cumhuriyet", "sabah.com.tr": "Sabah", "dunya.com": "Dünya", "bloomberght.com": "Bloomberg HT",
+    "ekonomim.com": "Ekonomim", "yenisafak.com": "Yeni Şafak", "karar.com": "Karar", "t24.com.tr": "T24", "sozcu.com.tr": "Sözcü",
+    "dha.com.tr": "DHA", "iha.com.tr": "İHA", "indyturk.com": "Independent Türkçe", "gazeteoksijen.com": "Gazete Oksijen",
+    "webrazzi.com": "Webrazzi", "resmigazete.gov.tr": "Resmî Gazete", "tuik.gov.tr": "TÜİK", "reuters.com": "Reuters",
+    "apnews.com": "AP News", "bbc.com": "BBC", "bbc.co.uk": "BBC", "nytimes.com": "The New York Times", "theguardian.com": "The Guardian",
+    "ft.com": "Financial Times", "wsj.com": "The Wall Street Journal", "washingtonpost.com": "The Washington Post",
+    "bloomberg.com": "Bloomberg", "economist.com": "The Economist", "cnn.com": "CNN", "cnbc.com": "CNBC", "euronews.com": "Euronews",
+    "dw.com": "DW", "politico.eu": "Politico", "politico.com": "Politico", "axios.com": "Axios", "theverge.com": "The Verge",
+    "techcrunch.com": "TechCrunch", "wired.com": "Wired", "technologyreview.com": "MIT Technology Review", "nature.com": "Nature",
+    "oecd.org": "OECD", "unesco.org": "UNESCO", "unicef.org": "UNICEF", "ilo.org": "ILO", "who.int": "WHO",
+    "worldbank.org": "World Bank", "imf.org": "IMF", "ec.europa.eu": "European Commission",
+}
+
+
+def alandan(alan: str) -> str:
+    """Alan adının yayın adı; tanınmıyorsa www'siz alan adı."""
+    alan = alan.lower().removeprefix("www.")
+    return next((ad for a, ad in ALAN_ADI.items() if alan == a or alan.endswith("." + a)), alan)
+
 
 def sira(ad: str) -> int:
     """0 en öncelikli; tanınmayan yayın 3, aktaran site 4."""

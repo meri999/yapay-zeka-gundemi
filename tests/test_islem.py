@@ -95,6 +95,10 @@ class Islem(unittest.TestCase):
         self.isle({"i": "baglanti_sil", "h": k}, paket="p00004")
         self.assertEqual(sayfa.baglantilar(D, {}), [])
 
+    def test_acilmayan_sayfanin_kaynagi_yayin_adiyla_yazilir(self):
+        self.isle({"i": "baglanti", "u": "https://www.reuters.com/world/ai-rule", "e": "A"}, {"i": "baglanti", "u": "https://y.org/z", "e": "A"})
+        self.assertEqual({b["kaynak"] for b in sayfa.baglantilar(D, {})}, {"Reuters", "y.org"})
+
     def test_depo_gidis_donus(self):
         depo.ac()
         dunya.kaydet([{"title": "AI at school - Reuters", "link": "https://r/1", "source": {"title": "Reuters"},

@@ -6,7 +6,7 @@ import shutil
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aciklama, adaylar, baglanti, ceviri, onem, rapor, secim, word
+from . import aciklama, adaylar, baglanti, ceviri, kaynak, onem, rapor, secim, word
 from .config import DEPO, KOK, VERI
 
 ISLENEN = VERI / "islenen.json"  # işlenen değişiklik paketleri: {paket: ileti}
@@ -63,5 +63,5 @@ def uret(cikti: Path, bugun: date | None = None, aday=None) -> None:
         yaz(f"{d}.json", v)
         (cikti / "word" / f"{d}_yapay-zeka-gundemi_taslak.docx").write_bytes(word.docx_uret(d, v["maddeler"], v["ozet"], v["gostergeler"]))
     yaz("index.json", {"depo": DEPO, "surum": surum, "uretildi": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                       "donemler": [{"id": d, "ad": rapor.donem_adi(d)} for d in donemler], "bolumler": rapor.BOLUMLER,
+                       "donemler": [{"id": d, "ad": rapor.donem_adi(d)} for d in donemler], "bolumler": rapor.BOLUMLER, "yayinlar": kaynak.ALAN_ADI,
                        "islenen": json.loads(ISLENEN.read_text(encoding="utf-8")) if ISLENEN.exists() else {}})
