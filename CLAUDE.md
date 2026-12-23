@@ -4,7 +4,7 @@ Depo ve sayfa **herkese açıktır**: kişisel bilgi, kurum içi not ve başka u
 
 ## Kararlar
 - Dönemler 1-15 ve 16-ay sonu; sayfadaki ilk dönem 1-15 Aralık 2026 (Kasım 23 Aralık 2026'da kaldırıldı, verisi `data/` içinde durur). İki sayfa: "Haber seç" ve "Rapor"; Word yalnız "Rapor"dan iner.
-- 02 "Önemli başlıklar" (eski adı "Dönemin başlıkları") önerileri "Haber seç"te liste, "Rapor"da ve Word'de kare kutudur; sayfadaki kutuda başlıktan çekilmiş büyük rakam yer almaz. 04'te haber sayısı sınırı yoktur. Öteki bölümlerin haberlerinde "Önemli başlıklara ekle" düğmesi vardır; haber rapordaysa 02'ye taşınır.
+- 02 "Önemli başlıklar" (eski adı "Dönemin başlıkları") önerileri "Haber seç"te liste, "Rapor"da ve Word'de kare kutudur; sayfadaki kutuda başlıktan çekilmiş büyük rakam yer almaz. 04'te haber sayısı sınırı yoktur. "Rapor"da 04 ve 05'teki her haberin yanında "Önemli başlıklara taşı" düğmesi vardır; haber 02'ye geçer. "Haber seç"te bu düğme yoktur.
 - 05'in alt başlıkları: Düzenleme ve hukuk, Toplum ve gündelik hayat, Eğitim, Şirketler, Bilimde yapay zekâ. Konu etiketi "Eğitim" olan haber Eğitim'e önerilir.
 - "Dönemin modelleri" bölümü yoktur; model duyuruları 05'te Şirketler altındadır ve 02 ile 04'e önerilmez.
 - Her haber: konu etiketi ve başlık, kısa Türkçe açıklama, altta tarih, kaynak adı ve bağlantı. Aynı olayı veren yayınlardan en kurumsal ve en tanınanı gösterilir (`kaynak.py`).

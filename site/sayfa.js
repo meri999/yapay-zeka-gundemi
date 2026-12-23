@@ -143,13 +143,7 @@ function ekleDugmesi(h, b, U) {
   const var_ = U.ids.has(h.id) || (h.madde && U.ids.has(h.madde));
   return e("button", { disabled: !!var_ || !h.baslik || !h.tarih, onclick: () => degis({ i: "ekle", d: donem, h: h.id, b }) }, var_ ? "Raporda" : "Rapora ekle");
 }
-/* Öteki bölümlerin haberini 02'ye koyar: raporda yoksa ekler, varsa taşır */
-function onemliDugmesi(h, b, U) {
-  const m = U.maddeler.find(x => x.id === h.id || (h.madde && x.id === h.madde));
-  if (m ? m.bolum === "basliklar" : b === "basliklar") return null;
-  return e("button", { disabled: !m && (!h.baslik || !h.tarih), onclick: () => degis(m ? { i: "bolum", d: donem, h: m.id, b: "basliklar" } : { i: "ekle", d: donem, h: h.id, b: "basliklar" }) }, "Önemli başlıklara ekle");
-}
-const satir = (h, b, U, ...yan) => d("satir", kisa(h), d("yan", ekleDugmesi(h, b, U), onemliDugmesi(h, b, U), ...yan));
+const satir = (h, b, U, ...yan) => d("satir", kisa(h), d("yan", ekleDugmesi(h, b, U), ...yan));
 
 function baglantiAlani(U) {
   const alan = e("textarea", { id: "bag", "aria-label": "Haber bağlantısı", placeholder: "https://… (birden çok bağlantı yapıştırılabilir)" });
@@ -210,12 +204,14 @@ function duzen(m, L, n) {
     g("↑", { i: "tasi", y: -1 }, n === 0, "Yukarı taşı"), g("↓", { i: "tasi", y: 1 }, n === L.length - 1, "Aşağı taşı"), g("Çıkar", { i: "cikar" }),
     e("input", { value: m.not, maxLength: 1000, placeholder: "Not", "aria-label": "Not", onchange: o => degis({ i: "not", d: donem, h: m.id, n: o.target.value }) }));
 }
+const tasiDugmesi = m => e("button", { onclick: () => degis({ i: "bolum", d: donem, h: m.id, b: "basliklar" }) }, "Önemli başlıklara taşı");
 function raporSayfasi(U) {
   const yazBolum = (b, f, sar) => {
     const L = U.maddeler.filter(m => m.bolum === b);
     if (!L.length) return d("metin", bos("Haber seçilmedi"));
+    if (b !== "basliklar") return L.map((m, n) => [d("satir", f(m), d("yan", tasiDugmesi(m))), duzenle ? duzen(m, L, n) : null]);
     if (duzenle) return L.map((m, n) => [f(m), duzen(m, L, n)]);
-    return sar ? d(sar, L.map(m => f(m))) : L.map(m => f(m));
+    return d(sar, L.map(m => f(m)));
   };
   const p = U.ozet.split("\n").filter(x => x.trim());
   const islenmemis = [...giden.flatMap(x => x.islemler), ...bekleyen].filter(i => i.d === donem).length;
