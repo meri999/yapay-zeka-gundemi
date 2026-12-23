@@ -35,6 +35,9 @@ class Kayit(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.yol = Path(tmp.name) / "b.db"
+        p = mock.patch.object(yb, "ILK_DONEM", "2026-11-1")  # örnek sayfa Kasım tarihli
+        p.start()
+        self.addCleanup(p.stop)
 
     def ekle(self, metin, donem="2026-11-1", getir=None, ekleyen="Asistan"):
         with mock.patch.object(yb, "getir", getir or (lambda u: SAYFA)):
@@ -46,6 +49,12 @@ class Kayit(unittest.TestCase):
         h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)[0]
         self.assertEqual((h["baslik"], h["kaynak"], h["tarih"], h["ekleyen"]),
                          ("Brezilya & okulda yapay zekâ", "Agência Brasil", "2026-11-11", "Asistan"))
+
+    def test_ilk_donemden_eski_haber_acik_doneme_tarihsiz_yazilir(self):
+        with mock.patch.object(yb, "ILK_DONEM", "2026-12-1"):
+            s = self.ekle("https://x.org/a", donem="2026-12-2")
+        self.assertEqual((s["eklendi"], s["eksik"], s["baska_donem"]), (1, 1, []))
+        self.assertEqual(len(yb.yukle(date(2026, 12, 16), date(2026, 12, 31), "2026-12-2", self.yol)), 1)
 
     def test_metin_icindeki_birden_cok_baglanti(self):
         s = self.ekle("bakınız: https://x.org/a, https://x.org/b\nhttps://x.org/c.")

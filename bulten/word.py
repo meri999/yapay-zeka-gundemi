@@ -147,7 +147,7 @@ def _metin(p, metin: str, yer: str, boy: float):
         _bos(p, yer, boy)
 
 
-def docx_uret(donem: str, maddeler: list[dict], ozet: str = "") -> bytes:
+def docx_uret(donem: str, maddeler: list[dict], ozet: str = "", gostergeler: list[dict] = ()) -> bytes:
     ad = donem_adi(donem)
     doc = Document()
     s = doc.sections[0]
@@ -176,7 +176,7 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "") -> bytes:
     kapak = _tablo(doc, 1, 1, renk=BORDO, kalinlik=4).cell(0, 0)
     _yaz(_hucre(kapak, 300, 340, BORDO), "ENSTİTÜ SOSYAL · 15 GÜNLÜK BÜLTEN", BASLIK_F, 9, True, renk=ZEMIN)
     _yaz(_p(kapak, 8, 2), "Dünyadan: Yapay Zekâ Gündemi", BASLIK_F, 26, True, renk="FFFFFF")
-    _yaz(_p(kapak), f"{ad}  ·  Dönemin başlıkları, göstergeleri ve haberleri", BASLIK_F, 11.5, renk=ZEMIN)
+    _yaz(_p(kapak), f"{ad}  ·  Önemli başlıklar, göstergeler ve haberler", BASLIK_F, 11.5, renk=ZEMIN)
 
     bolum("01", "Bu dönem ne oldu?")
     for par in [x for x in ozet.split("\n") if x.strip()] or [""]:
@@ -205,12 +205,12 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "") -> bytes:
 
     bolum("03", GOSTERGELER)
     t = _tablo(doc, 1, 5, kalinlik=36)
-    for h in t.rows[0].cells:
+    for h, g in zip(t.rows[0].cells, [*gostergeler, {}, {}, {}, {}, {}]):
         h.width = int(en / 5)
-        _yaz(_hucre(h, 120, 110, ZEMIN), "[Değer]", BASLIK_F, 14, True, renk=BORDO)
-        _bos(_p(h, 3, 4, 1.05), "Gösterge", 10)
-        _yaz(_p(h, satir=1.0), "[dönem · önceki değer]", BASLIK_F, 8.5, renk=GRI)
-        _yaz(_p(h, satir=1.0), "[kaynak]", BASLIK_F, 8.5, True, renk=GRI)
+        _yaz(_hucre(h, 120, 110, ZEMIN), _temiz(g.get("deger") or "[Değer]"), BASLIK_F, 14, True, renk=BORDO)
+        _metin(_p(h, 3, 4, 1.05), g.get("ad"), "Gösterge", 10)
+        _yaz(_p(h, satir=1.0), _temiz(g.get("donem") or "[dönem · önceki değer]"), BASLIK_F, 8.5, renk=GRI)
+        _yaz(_p(h, satir=1.0), _temiz(g.get("kaynak") or "[kaynak]"), BASLIK_F, 8.5, True, renk=GRI)
 
     bolum("04", BOLUMLER["haberler"]["ad"], "Dönemin toplum açısından önemli gelişmeleri.")
     L = sec("haberler")
@@ -224,7 +224,7 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "") -> bytes:
         p = _p(doc, satir=1.3, bagli=True)
         _kutu(p, KIRMIZI)
         _yaz(p, "Neden önemli?  ", BASLIK_F, 10.5, True, renk=BORDO)
-        _bos(p, "Yazılacak")
+        _metin(p, m.get("neden"), "Yazılacak", 11)
         _not(doc, m)
         p = _p(doc, 5, satir=1.05)
         asil = f'"{_temiz(m["asil_baslik"])}", ' if m.get("asil_baslik") else ""

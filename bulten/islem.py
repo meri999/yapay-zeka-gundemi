@@ -62,6 +62,8 @@ def _uygula(i: dict, aday) -> str:
         rapor.guncelle(donem, m("h"), bolum=m("b"))
     elif ad == "not":
         rapor.guncelle(donem, m("h"), notu=m("n", 1000))
+    elif ad == "yaz":
+        rapor.yaz(donem, m("h"), m("a"), m("n", 5000), ek=i.get("ek") is True)
     elif ad == "baglanti":
         s = baglanti.ekle(m("u", 8000), m("e", 60), donem, bolum=m("b"))
         L = [f"{s['vardi']} bağlantı daha önce eklenmiş." if s["vardi"] else "",

@@ -3,7 +3,7 @@
 15 günlük yapay zekâ bülteninin haber seçme ve taslak sayfası: https://meri999.github.io/yapay-zeka-gundemi/
 
 - **Haber seç:** haber bağlantısı ekleme alanı, ardından rapor bölümlerine göre ve önem sırasıyla taranan haberler.
-- **Rapor:** seçilen haberler Word raporunun düzeninde; Word taslağı buradan iner.
+- **Rapor:** seçilen haberler Word raporunun düzeninde; Word taslağı buradan iner. "Düzenle" açıkken metinler sayfanın üstünde değiştirilir.
 
 ## Değişiklik kaydetme
 "Rapora ekle", "Bağlantıyı ekle" ve düzenleme düğmeleri değişiklikleri önce tarayıcıda biriktirir. Alttaki **GitHub'a gönder** düğmesi hazır doldurulmuş bir kayıt açar; **Create** düğmesine basınca kayıt birkaç dakikada işlenir ve sayfa kendini yeniler. Yalnız depo sahibinin ve depoya ortak (collaborator) eklenen hesapların kayıtları işlenir. Sayfa, kayıtlar ve "Ekleyen" adları herkese açıktır.

@@ -3,14 +3,16 @@
 Depo ve sayfa **herkese açıktır**: kişisel bilgi, kurum içi not ve başka uygulamaların verisi buraya konmaz. Kullanıcıyla Türkçe konuş; kullanıcı istemeden commit ve push yapma. Göndermeden önce `git pull --rebase` (otomatik iş her gün veri ekler).
 
 ## Kararlar
-- Dönemler 1-15 ve 16-ay sonu; ilk sayı 1-15 Kasım 2026. İki sayfa: "Haber seç" ve "Rapor"; Word yalnız "Rapor"dan iner.
-- 02 "Dönemin başlıkları" önerileri "Haber seç"te liste, "Rapor"da ve Word'de kare kutudur; sayfadaki kutuda başlıktan çekilmiş büyük rakam yer almaz. 04'te haber sayısı sınırı yoktur.
+- Dönemler 1-15 ve 16-ay sonu; sayfadaki ilk dönem 1-15 Aralık 2026 (Kasım 23 Aralık 2026'da kaldırıldı, verisi `data/` içinde durur). İki sayfa: "Haber seç" ve "Rapor"; Word yalnız "Rapor"dan iner.
+- 02 "Önemli başlıklar" (eski adı "Dönemin başlıkları") önerileri "Haber seç"te liste, "Rapor"da ve Word'de kare kutudur; sayfadaki kutuda başlıktan çekilmiş büyük rakam yer almaz. 04'te haber sayısı sınırı yoktur. Öteki bölümlerin haberlerinde "Önemli başlıklara ekle" düğmesi vardır; haber rapordaysa 02'ye taşınır.
+- 05'in alt başlıkları: Düzenleme ve hukuk, Toplum ve gündelik hayat, Eğitim, Şirketler, Bilimde yapay zekâ. Konu etiketi "Eğitim" olan haber Eğitim'e önerilir.
 - "Dönemin modelleri" bölümü yoktur; model duyuruları 05'te Şirketler altındadır ve 02 ile 04'e önerilmez.
 - Her haber: konu etiketi ve başlık, kısa Türkçe açıklama, altta tarih, kaynak adı ve bağlantı. Aynı olayı veren yayınlardan en kurumsal ve en tanınanı gösterilir (`kaynak.py`).
 - Sıra tarih değil önemdir. Toplumu ilgilendiren alınmış kamu kararları en öndedir; Türkiye aynı ölçüte girer; uluslararası kuruluş haberleri az kaynakla da öne alınır.
 - Tarama İngilizce ve Türkçedir; başlıklar sayfada Türkçedir. Çevrilmemiş haber gösterilmez, sayısı yazılır.
 - Özetin ölçüsü Kasım 2026 raporudur (`2026-12-17_kasim-2026_yapay-zeka-gundemi_v3`): 04'te 40-65, öteki bölümlerde 20-40 sözcük; kim ne yaptı, somut rakam ya da kapsam, tarih ya da çekince. Özet, haberin metni okunarak yazılır.
-- Açıklama, haber metni ve dönem özetini ajan yazar; "Neden önemli?" boş kalır, Word'de eklenir.
+- Açıklama, haber metni ve dönem özetini ajan yazar; "Neden önemli?"yi ajan boş bırakır; kullanıcı Word'de ya da sayfada yazar.
+- "Rapor"da "Düzenle" açıkken özet, göstergeler, başlık, metin, "Neden önemli?" ve kaynak adı sayfanın üstünde yazılır (`yaz` işlemi).
 - Sayfaya açıklama cümlesi eklenmez; yalnız enstitü paleti kullanılır, gölge yoktur.
 
 ## Düzenli iş

@@ -19,38 +19,45 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from . import onem
 from .config import VERI
 from .ortak import tr_lower
 
 KLASOR = VERI / "rapor"
 
-ILK_DONEM = "2026-11-1"  # raporun ilk sayısı: 1-15 Kasım 2026 (kullanıcının 22 Aralık 2026 kararı)
+ILK_DONEM = "2026-12-1"  # sayfadaki ilk dönem: 1-15 Aralık 2026 (kullanıcının 23 Aralık 2026 kararı; Kasım verisi data/ içinde durur)
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 GOSTERGELER = "Dünyadan göstergeler"  # 03, haber seçimiyle dolmaz
 _KISA = "Kısa Kısa Gelişmeler"
 BOLUMLER = {
-    "basliklar": {"no": "02", "ad": "Dönemin başlıkları", "alt": "", "hedef": 4},
+    "basliklar": {"no": "02", "ad": "Önemli başlıklar", "alt": "", "hedef": 4},
     "haberler": {"no": "04", "ad": "Dönemin haberleri", "alt": "", "hedef": 4},
     "kisa_duzenleme": {"no": "05", "ad": _KISA, "alt": "Düzenleme ve hukuk", "hedef": None},
     "kisa_toplum": {"no": "05", "ad": _KISA, "alt": "Toplum ve gündelik hayat", "hedef": None},
+    "kisa_egitim": {"no": "05", "ad": _KISA, "alt": "Eğitim", "hedef": None},
     "kisa_sirketler": {"no": "05", "ad": _KISA, "alt": "Şirketler", "hedef": None},
     "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilimde yapay zekâ", "hedef": None},
 }
 
 # Bölüm önerisi: ilk eşleşen kazanır
-_ONERI = [(b, re.compile(r"(?<!\w)(?:" + d + ")")) for b, d in [
+_ONERI = [(b, d and re.compile(r"(?<!\w)(?:" + d + ")")) for b, d in [
     ("modeller", r"yeni (?:yapay zek[aâ] )?model|new (?:ai )?model|modelini (?:tanıt|duyur|yayım)|"
                  r"(?:launch|release|unveil)\w* (?:\S+ ){0,3}model|"
                  r"(?:launch|release|unveil|introduc)\w* (?:\S+ ){0,2}(?:gpt|gemini|claude|fable|opus|sonnet|qwen|llama|grok|"
                  r"deepseek|mistral)\S*"),
     ("kisa_bilim", r"scientist|researchers|protein|physic|mathemat|theorem|bilim insan|matemati|fizik|teorem|"
                    r"discover|keşfe|nobel"),
+    ("kisa_egitim", None),  # konu etiketi "Eğitim" olan haber (onem.konu)
     ("kisa_duzenleme", r"regulat|laws?\b|lawmaker|legislat|copyright|ai act|court|lawsuit|sues?\b|bans?\b|senate|"
                        r"yasa|düzenleme|yönetmelik|telif|mahkeme|dava|kanun|komisyon"),
     ("kisa_sirketler", r"halka arz|ipo\b|shares|stocks?\b|revenue|valuation|earnings|investors?|funding|acqui|ceo\b|"
                        r"hisse|gelir|yatırım|değerleme|borsa|nasdaq|milyar dolar"),
 ]]
+_MODEL_EGITIMI = re.compile(
+    r"model\w* eğit|eğitim\w* veri|ön eğitim|önceden eğit|"
+    r"^(?=.*yapay zek[aâ]\w* eğitim)(?=.*(?:telif|kitap|kitab|eser|durdurul|arama geçmiş|sohbet geçmiş|epic games|anthropic|\bmeta\b))"
+    r"(?!.*(?:okul|öğrenci|öğretmen|üniversite))")  # yapay zekânın eğitilmesi, okul eğitimi değil
 _ANAHTAR = {"kural": "kisa_duzenleme", "modeller": "modeller", "bilim": "kisa_bilim", "duzenleme": "kisa_duzenleme"}
 
 
@@ -82,9 +89,10 @@ def donemler(bugun: date, n: int = 1000) -> list[str]:
 
 def _oner(baslik: str, anahtar: str) -> str:
     t = tr_lower(baslik)
+    egitim = onem.konu(baslik) == "Eğitim" and not _MODEL_EGITIMI.search(t)
     for metin in (t, t.replace("ı", "i")):  # İngilizce başlıkta noktasız ı sorunu
         for bolum, desen in _ONERI:
-            if desen.search(metin):
+            if desen.search(metin) if desen else egitim:
                 return bolum
     return _ANAHTAR.get(anahtar, "kisa_toplum")
 
@@ -223,6 +231,32 @@ def guncelle(donem, id, bolum=None, notu=None, klasor=None) -> None:
         m["bolum"] = bolum
     if notu is not None:
         m["not"] = notu.strip()
+    _yaz(donem, veri, klasor)
+
+
+METIN_ALANLARI = ("baslik", "metin", "neden", "kaynak")
+GOSTERGE_ALANLARI = ("deger", "ad", "donem", "kaynak")
+
+
+@_kilitli
+def yaz(donem, yer: str, alan: str, metin: str, ek=False, klasor=None) -> None:
+    """Rapor sayfasında yazılan metin. `yer`: haberin kimliği, "ozet" ya da "g0".."g4" (03'ün göstergeleri).
+    `ek`: uzun metnin sonraki parçası, var olanın sonuna eklenir."""
+    veri = yukle(donem, klasor)
+    if yer == "ozet":
+        kap, alan = veri, "ozet"
+    elif re.fullmatch(r"g[0-4]", yer):
+        kap, alanlar = veri.setdefault("gostergeler", [{} for _ in range(5)])[int(yer[1])], GOSTERGE_ALANLARI
+    else:
+        kap, alanlar = _bul(veri, yer), METIN_ALANLARI
+    if yer != "ozet":
+        if alan not in alanlar:
+            raise ValueError("Bilinmeyen alan.")
+        metin = re.sub(r"\s", " ", metin)
+    metin = kap.get(alan, "") + metin if ek else metin.lstrip()
+    if alan == "baslik" and not metin.strip():
+        raise ValueError("Başlık boş olamaz.")
+    kap[alan] = metin
     _yaz(donem, veri, klasor)
 
 

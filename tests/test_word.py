@@ -24,7 +24,7 @@ class Word(unittest.TestCase):
         L = [madde(i, b) for i, b in enumerate(yr.BOLUMLER)]
         t, adres = metin(word.docx_uret("2026-11-1", L))
         self.assertIn("1-15 Kasım 2026", t)
-        yerler = [t.index(x) for x in ("01  Bu dönem", "02  Dönemin başlıkları", "03  Dünya", "04  Dönemin h", "05  Kısa")]
+        yerler = [t.index(x) for x in ("01  Bu dönem", "02  Önemli başlıklar", "03  Dünya", "04  Dönemin h", "05  Kısa")]
         self.assertEqual(yerler, sorted(yerler))
         self.assertNotIn("Dönemin modelleri", t)
         for m in L:
@@ -34,11 +34,17 @@ class Word(unittest.TestCase):
 
     def test_ornek_raporun_yapisi(self):
         t, _ = metin(word.docx_uret("2026-11-1", [madde(1, "basliklar"), madde(2, "haberler"), madde(3, "kisa_toplum")]))
-        for x in ("Dönemin başlıkları, göstergeleri ve haberleri", "03  Dünyadan göstergeler",
+        for x in ("Önemli başlıklar, göstergeler ve haberler", "03  Dünyadan göstergeler",
                   "Dönemin toplum açısından önemli gelişmeleri.", "Dönemin öteki gelişmeleri, konulara göre.",
                   "[ETİKET]", "[Rakam]", "[KONU]", "[Ülke]", "[ÜLKE]", "Neden önemli?", "Kaynak: Reuters"):
             self.assertIn(x, t)
         self.assertEqual(t.count("[Gösterge]"), 5)
+
+    def test_sayfada_yazilanlar_wordde(self):
+        t, _ = metin(word.docx_uret("2026-11-1", [madde(1, "haberler", neden="Çünkü önemli")], "", [{"deger": "%12", "ad": "Kullanım"}, {}, {}, {}, {}]))
+        for x in ("Çünkü önemli", "%12", "Kullanım"):
+            self.assertIn(x, t)
+        self.assertEqual((t.count("[Değer]"), t.count("[Gösterge]"), t.count("[Yazılacak]")), (4, 4, 0))
 
     def test_dogrulanan_asil_kaynagi_verir(self):
         t, adres = metin(word.docx_uret("2026-11-1", [

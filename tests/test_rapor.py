@@ -42,8 +42,8 @@ class YzRaporTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 yr.aralik(d)
 
-    def test_donemler_kasimin_ilk_yarisindan_baslar(self):
-        self.assertEqual(yr.donemler(date(2026, 12, 22)), ["2026-12-2", "2026-12-1", "2026-11-2", "2026-11-1"])
+    def test_donemler_araligin_ilk_yarisindan_baslar(self):
+        self.assertEqual(yr.donemler(date(2026, 12, 22)), ["2026-12-2", "2026-12-1"])
         self.assertEqual(yr.donemler(date(2026, 12, 15))[0], "2026-12-1")
         self.assertEqual(yr.donemler(date(2027, 1, 1))[:2], ["2027-01-1", "2026-12-2"])
 
@@ -115,7 +115,12 @@ class YzRaporTest(unittest.TestCase):
 
     def test_bolum_oner(self):
         for baslik, beklenen in [
-            ("Brazil's education ministry limits AI by age", "kisa_toplum"),
+            ("Brazil's education ministry limits AI by age", "kisa_egitim"),
+            ("Okullarda yapay zekâ yasası kabul edildi", "kisa_egitim"),
+            ("Yapay zekâ modellerinin eğitiminde telif davası", "kisa_duzenleme"),
+            ("Meta, yapay zekâ eğitimi için 20 milyon kitap taradı", "kisa_toplum"),
+            ("Gençlere yapay zekâ eğitimi", "kisa_egitim"),
+            ("University researchers discover new protein with AI", "kisa_bilim"),
             ("11 EU countries urge copyright rules", "kisa_duzenleme"),
             ("Anthropic halka arzda 81 milyar dolar topladı", "kisa_sirketler"),
             ("OpenAI yeni modelini tanıttı", "kisa_sirketler"),

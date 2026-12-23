@@ -44,7 +44,7 @@ def donem_verisi(donem: str, haberler: list[dict]) -> dict:
         if h["cevrildi"] and say.get(h["bolum"], 0) < BOLUM_BASINA:
             say[h["bolum"]] = say.get(h["bolum"], 0) + 1
             liste.append(_haber(h, raporda))
-    return {"donem": donem, "ad": rapor.donem_adi(donem), "ozet": veri.get("ozet", ""), "maddeler": maddeler,
+    return {"donem": donem, "ad": rapor.donem_adi(donem), "ozet": veri.get("ozet", ""), "gostergeler": veri.get("gostergeler") or [{} for _ in range(5)], "maddeler": maddeler,
             "baglantilar": baglantilar(donem, raporda), "haberler": liste, "ceviri_bekleyen": sum(not h["cevrildi"] for h in haberler)}
 
 
@@ -66,7 +66,7 @@ def uret(cikti: Path, bugun: date | None = None, aday=None) -> None:
     for d in donemler:
         v = donem_verisi(d, aday(d))
         yaz(f"{d}.json", v)
-        (cikti / "word" / f"{d}_yapay-zeka-gundemi_taslak.docx").write_bytes(word.docx_uret(d, v["maddeler"], v["ozet"]))
+        (cikti / "word" / f"{d}_yapay-zeka-gundemi_taslak.docx").write_bytes(word.docx_uret(d, v["maddeler"], v["ozet"], v["gostergeler"]))
     yaz("index.json", {"depo": DEPO, "surum": surum, "uretildi": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                        "donemler": [{"id": d, "ad": rapor.donem_adi(d)} for d in donemler], "bolumler": rapor.BOLUMLER,
                        "islenen": json.loads(ISLENEN.read_text(encoding="utf-8")) if ISLENEN.exists() else {}})

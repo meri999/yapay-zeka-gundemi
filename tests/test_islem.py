@@ -54,6 +54,23 @@ class Islem(unittest.TestCase):
         self.isle({"i": "cikar", "h": k}, paket="def456")
         self.assertEqual(rapor.yukle(D)["maddeler"], [])
 
+    def test_sayfada_yazilan_metinler(self):
+        k = rapor.kimlik(LINK)
+        s = self.isle({"i": "ekle", "h": k, "b": "haberler"}, {"i": "yaz", "h": k, "a": "baslik", "n": "Yeni <i>başlık</i>"},
+                      {"i": "yaz", "h": k, "a": "metin", "n": "Bir "}, {"i": "yaz", "h": k, "a": "metin", "n": "iki\nüç", "ek": True},
+                      {"i": "yaz", "h": k, "a": "neden", "n": "Çünkü"}, {"i": "yaz", "h": "ozet", "a": "ozet", "n": "P1\nP2"},
+                      {"i": "yaz", "h": "g4", "a": "deger", "n": "%12"})
+        self.assertEqual(s, "7 değişiklik işlendi.")
+        v = rapor.yukle(D)
+        m, = v["maddeler"]
+        self.assertEqual((m["baslik"], m["metin"], m["neden"], v["ozet"], v["gostergeler"][4]),
+                         ("Yeni <i>başlık</i>", "Bir iki üç", "Çünkü", "P1\nP2", {"deger": "%12"}))
+        s = self.isle({"i": "yaz", "h": k, "a": "link", "n": "https://kotu"}, {"i": "yaz", "h": k, "a": "baslik", "n": " "},
+                      {"i": "yaz", "h": "g5", "a": "deger", "n": "x"}, paket="def456")
+        for parca in ("0 değişiklik", "Bilinmeyen alan.", "Başlık boş olamaz.", "Haber bulunamadı."):
+            self.assertIn(parca, s)
+        self.assertEqual(rapor.yukle(D)["maddeler"][0]["link"], LINK)
+
     def test_hatali_islem_otekileri_durdurmaz(self):
         s = self.isle({"i": "ekle", "h": "yok", "b": "haberler"}, {"i": "sil_hepsini"}, {"i": "ekle", "h": rapor.kimlik(LINK), "b": "../x"},
                       {"i": "ekle", "h": rapor.kimlik(LINK), "b": "haberler"}, {"i": "cikar", "h": ["liste"]}, {"i": "not", "d": "../../x", "h": "a"})

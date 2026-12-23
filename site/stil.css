@@ -26,6 +26,12 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .metin, .ozet p { font-family: "Times New Roman", Times, serif; font-size: 1.12rem; line-height: 1.5; }
 .ozet { background: var(--zemin); border-left: 6px solid var(--bordo); padding: 1rem 1.1rem; }
 .ozet p { margin: 0 0 .8rem; } .ozet p:last-child { margin: 0; }
+.yazilir { outline: 1px dashed var(--gri); outline-offset: 2px; cursor: text; }
+.yazilir:hover, .yazilir:focus { outline: 2px solid var(--bordo); }
+.yazilir:empty { display: inline-block; }
+.yazilir:empty::before { content: attr(data-yer); font-style: italic; font-weight: 400; color: var(--gri); }
+.yazilir.cok { display: block; white-space: pre-wrap; font-family: "Times New Roman", Times, serif; font-size: 1.12rem; line-height: 1.5; }
+.deger .bos, .kunye .bos { font: inherit; color: inherit; }
 .kunye { color: var(--gri); font-size: .82rem; margin-top: .35rem; }
 .chip { background: var(--zemin); color: var(--bordo); font-size: .76rem; font-weight: 700; padding: .12rem .45rem; margin-right: .5rem; }
 .durum { float: right; margin-left: .5rem; border: 1px solid var(--bordo); color: var(--bordo); background: #fff; font-size: .72rem; font-weight: 700; padding: .1rem .45rem; }
@@ -34,7 +40,7 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .form textarea { grid-column: 1 / -1; }
 .form label { font-size: .82rem; color: var(--gri); }
 .satir { display: grid; grid-template-columns: 1fr 8.5rem; gap: 1rem; align-items: center; border-bottom: 1px solid var(--acik); }
-.satir > .yan { display: grid; gap: .4rem; }
+.satir > .yan { display: grid; gap: .4rem; padding: .6rem 0; }
 .kisa { padding: .8rem .9rem; border-bottom: 1px solid var(--acik); }
 .satir > .kisa { border: 0; }
 .kisa .ad { font-weight: 700; }
