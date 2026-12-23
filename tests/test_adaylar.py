@@ -222,6 +222,14 @@ class Adaylar(unittest.TestCase):
                        + [("AI tutors replace homework clubs", "2026-12-02", "C", "egitim")])
         self.assertTrue(s[0]["baslik"].startswith("AI tutors"))
 
+    def test_ayni_raporun_iki_kaydi_tek_satirdir(self):
+        s = self.dunya([], yayin=[("Full Report: Women and AI in European workplaces", "OECD"), ("Women and AI in European workplaces", "OECD")])
+        self.assertEqual((len(s), len(s[0]["linkler"])), (1, 2))
+
+    def test_onemli_kurum_raporu_onemli_basliklara_onerilir(self):
+        s = self.dunya([], yayin=[("The employment impact of AI", "OECD"), ("Powering AI", "IMF"), ("AI and workers survey report", "Deloitte")])
+        self.assertEqual({h["kaynak"] for h in s if h["bolum"] == "basliklar"}, {"OECD"})
+
     def test_dort_baslik_model_ve_yayin_almaz(self):
         s = self.dunya([("OpenAI releases new model for coding", "2026-12-14", k, "modeller") for k in "ABCDEF"]
                        + [("AI chipmaker shares slump after weak guidance", "2026-12-03", "A", "isgucu")],

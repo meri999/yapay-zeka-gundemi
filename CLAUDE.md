@@ -13,8 +13,10 @@ Depo ve sayfa **herkese açıktır**: kişisel bilgi, kurum içi not ve başka u
 - Seçim ölçütü: toplumu doğrudan ilgilendirme (çocuk, aile, eğitim, çalışma, sağlık, haklar); somut karar, veri ya da olay; ülke ya da dünya ölçeği; kurumsal ya da tanınmış kaynak. Türkiye haberleri aynı ölçütle ama ayrıca aranarak değerlendirilir. Tanıtım, görüş yazısı, yerel etkinlik, borsa yorumu, tekrar ve dönem dışı (eski) olay alınmaz.
 - Tarama İngilizce ve Türkçedir; başlıklar sayfada Türkçedir. Çevrilmemiş haber gösterilmez.
 - Özetin ölçüsü Kasım 2026 raporudur (`2026-12-17_kasim-2026_yapay-zeka-gundemi_v3`): 04'te 40-65, öteki bölümlerde 20-40 sözcük; kim ne yaptı, somut rakam ya da kapsam, tarih ya da çekince. Özet, haberin metni okunarak yazılır.
-- Açıklama, haber metni ve dönem özetini ajan yazar; "Neden önemli?"yi ajan boş bırakır; kullanıcı Word'de ya da sayfada yazar.
-- "Rapor"da "Düzenle" açıkken özet, göstergeler, başlık, metin, "Neden önemli?" ve kaynak adı sayfanın üstünde yazılır (`yaz` işlemi).
+- Açıklama, haber metni ve dönem özetini ajan yazar; "Neden önemli?"yi ajan boş bırakır; kullanıcı Word'de yazar.
+- Önemli kurum raporları (OECD, ILO, UNICEF, Eurofound, Dünya Bankası gibi; toplumu ilgilendiren) 02 "Önemli başlıklar"a önerilir; seçimde nitelikli rapor varsa on yerin en az üçü raporlara ayrılır (kullanıcının 23 Aralık 2026 kararı).
+- Kurum yayınları (`bulten/yayin.py`, 23 Aralık 2026): kurumun kendi sayfası taranır. Robotlara kapalı sitenin engeli aşılmaz; Crossref ve AB Yayın Ofisi gibi resmî açık kayıtlar kullanılır.
+- "Rapor"da metin düzenlenmez (kullanıcının 23 Aralık 2026 kararı): haber yalnız "Önemli başlıklara taşı" ve "Çıkar" ile değişir. Düzeltme, Word indirildikten sonra bilgisayarda yapılır.
 - Sayfaya açıklama cümlesi eklenmez; yalnız enstitü paleti kullanılır, gölge yoktur.
 
 ## Düzenli iş

@@ -114,6 +114,12 @@
   "tarih": "2026-11-18T08:00:00+00:00"
  },
  {
+  "kurum": "Brookings",
+  "baslik": "How new governors and legislators can ready their states for the AI transition",
+  "link": "https://www.brookings.edu/articles/how-new-governors-and-legislators-can-ready-their-states-for-the-ai-transition/",
+  "tarih": "2026-11-18T21:27:28+00:00"
+ },
+ {
   "kurum": "IMF",
   "baslik": "AI Diffusion, Implementation Capacity, and Firm Performance",
   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZzFxaG1SMDgyQnZydlFDUXVDMWo4TE05V1g5LVFXZWt6RkFJOC12OXdaQkM1UVZwa2VmQmhqS2V1SkdiTVpLT3VNRmJIcGJFalpyX2QtR0dMampCdFlReGlRQVdEc3pBbDF5SllJZXltMXc4Q3RhWkpOTERLMG1VaF9LOEkzbDB5UjlROHJkeE1SY1p6MVNPY3JIMEFXQ0JnNkZKbnE1amx0eTVpYUVDdV9QdjZYaFlid0VhTWhn?oc=5",
@@ -216,6 +222,12 @@
   "tarih": "2026-11-25T08:00:00+00:00"
  },
  {
+  "kurum": "Dünya Sağlık Örgütü",
+  "baslik": "Ethics and artificial intelligence-supported neurotechnology: policy brief",
+  "link": "https://www.who.int/publications/i/item/9789240124097",
+  "tarih": "2026-11-25T10:00:00+00:00"
+ },
+ {
   "kurum": "CEPR (VoxEU)",
   "baslik": "The demographics of technology adoption and productivity growth",
   "link": "https://cepr.org/voxeu/columns/demographics-technology-adoption-and-productivity-growth",
@@ -234,10 +246,34 @@
   "tarih": "2026-11-29T10:08:15+00:00"
  },
  {
+  "kurum": "OECD",
+  "baslik": "Approaches to Measuring the Impact of Artificial Intelligence in Government",
+  "link": "https://doi.org/10.1787/ce9b3ad9-en",
+  "tarih": "2026-11-30T00:00:00+00:00"
+ },
+ {
+  "kurum": "OECD",
+  "baslik": "The Case for Measuring the Impact of Artificial Intelligence in Government",
+  "link": "https://doi.org/10.1787/6d9fd0b9-en",
+  "tarih": "2026-11-30T00:00:00+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5oUmFDQkNucTd5TzgxQjZVejYxT0xEN1hxbmJEc1d4NVhSQkJ6Nzcxa3Vhei1TaVh6a3Y2a2ViZlN3eldHcGZfMmVyRENKVURGUU1uTTJCTXBYdzRoTDZUb0dWRnMwT1htVUpjbmhmNUVOWmZBYndIUWVfTDVFN0U?oc=5",
   "tarih": "2026-11-30T11:18:46+00:00"
+ },
+ {
+  "kurum": "Brookings",
+  "baslik": "Redesigning California’s education systems for an AI world: 4 moves to prepare young people for an uncertain future",
+  "link": "https://www.brookings.edu/articles/redesigning-californias-education-systems-for-an-ai-world-4-moves-to-prepare-young-people-for-an-uncertain-future/",
+  "tarih": "2026-11-30T14:10:41+00:00"
+ },
+ {
+  "kurum": "OECD",
+  "baslik": "The employment impact of AI",
+  "link": "https://doi.org/10.1787/2d7de510-en",
+  "tarih": "2026-12-01T00:00:00+00:00"
  },
  {
   "kurum": "Deloitte",
@@ -354,6 +390,12 @@
   "tarih": "2026-12-04T00:00:00+00:00"
  },
  {
+  "kurum": "OECD",
+  "baslik": "OECD primer on competition and AI inputs for G7 jurisdictions",
+  "link": "https://doi.org/10.1787/30a34951-en",
+  "tarih": "2026-12-04T00:00:00+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Generative AI",
   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNV08xNUFvVnRnVDByaVB1VGdBcWsxSDlKMWZNUVpENEt2Qkk5XzVsdDhaMUMtMlRpdlpTT2lvc2F4OV9WSzNWM3RlaHlPZlFGLS0tOG84eHZJR1A2NTlTeFVidXpvOU5DR2ZyZ29oczRwX1RUSnNKWEx5ZDFoOXNhMVlLOWRNenZtMzJZd1ZFNFNURmJFZmNnYzd3bXlqcFQ1VzA5bWpTZGZ2STlVT05QQWVB?oc=5",
@@ -384,6 +426,12 @@
   "tarih": "2026-12-07T00:00:00+00:00"
  },
  {
+  "kurum": "McKinsey",
+  "baslik": "Fit for the race: The anatomy of an AI-native organization",
+  "link": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/fit-for-the-race-the-anatomy-of-an-ai-native-organization",
+  "tarih": "2026-12-07T00:00:00+00:00"
+ },
+ {
   "kurum": "Pew Research Center",
   "baslik": "The Share of Americans Who Get News From AI Chatbots Has Ticked Up Since 2025",
   "link": "https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/",
@@ -394,6 +442,18 @@
   "baslik": "Americans Increasingly Say They See AI Summaries in Search Results",
   "link": "https://www.pewresearch.org/short-reads/2026/12/07/americans-increasingly-say-they-see-ai-summaries-in-search-results/",
   "tarih": "2026-12-07T17:53:07+00:00"
+ },
+ {
+  "kurum": "OECD",
+  "baslik": "Building AI and quantum skills and expertise through academia-industry collaboration",
+  "link": "https://doi.org/10.1787/70697aa0-en",
+  "tarih": "2026-12-08T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Decoding Green Justice: An AI-Assisted Exploration of Indian Environmental Court Rulings over Five Decades",
+  "link": "https://doi.org/10.1596/1813-9450-11516",
+  "tarih": "2026-12-08T00:00:00+00:00"
  },
  {
   "kurum": "Dünya Bankası",
@@ -426,6 +486,12 @@
   "tarih": "2026-12-09T14:59:46+00:00"
  },
  {
+  "kurum": "McKinsey",
+  "baslik": "Business value and disruption from AI",
+  "link": "https://www.mckinsey.com/mgi/our-research/business-value-and-disruption-from-ai",
+  "tarih": "2026-12-10T00:00:00+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Redefining Banking Through Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNUjFRVEVZdXFpM3JsNTVDaVI2cHNpUTNldVZvckloaTBUYW1DV1ZacFRBRkc4RmVuSHhzREp3V2ZjWE9aZ25pZFd2OEhmUlE5UGdiSzZZb1czdGpGbUM0cUgtY2xCeENKQm5WUmJsYlF2b25lNW5SWjMwQ2FQeVpxaU9qUnFSY2FBSXJ6NjVzdUVhNkxaNDE4c00wbnFwWlp1bEpzSHkwQVFXQ0txZWNF?oc=5",
@@ -436,6 +502,12 @@
   "baslik": "How AI Could Reshape Tax Work in an Ageing Switzerland",
   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWVhFRDlLY292NkdoUGFSdHNyRFd5MGFOaEJlVTNUOTVhd0lYWGx6TTFiWkQwZmExWTR2WTI3MGtNazhjTWIwdjRaRzJ2MVFQdjkwUzl4Q1RiMW54bDhMRWhycUpNcTc1RnJHLVlQb3h5Y0dhWHp2QzUzNU56WEFRNklaVHZuRk9tWV9YVlFuemZINXBZR1lMOHRZYndEZHhXdC1PZndQYw?oc=5",
   "tarih": "2026-12-10T08:00:00+00:00"
+ },
+ {
+  "kurum": "Brookings",
+  "baslik": "Home, abroad, undersea, or orbit? Building the next generation of frontier AI data centers",
+  "link": "https://www.brookings.edu/articles/home-abroad-undersea-or-orbit-building-the-next-generation-of-frontier-ai-data-centers/",
+  "tarih": "2026-12-10T20:25:30+00:00"
  },
  {
   "kurum": "Dünya Bankası",
@@ -450,6 +522,24 @@
   "tarih": "2026-12-11T00:00:00+00:00"
  },
  {
+  "kurum": "OECD",
+  "baslik": "AI adoption is widespread but still shallow",
+  "link": "https://doi.org/10.1787/ab2795bf-en",
+  "tarih": "2026-12-11T00:00:00+00:00"
+ },
+ {
+  "kurum": "McKinsey",
+  "baslik": "The more AI can do, the more purpose matters",
+  "link": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/the-more-ai-can-do-the-more-purpose-matters",
+  "tarih": "2026-12-11T00:00:00+00:00"
+ },
+ {
+  "kurum": "McKinsey",
+  "baslik": "Scaling agentic AI across the healthcare revenue cycle",
+  "link": "https://www.mckinsey.com/industries/healthcare/our-insights/scaling-agentic-ai-across-the-healthcare-revenue-cycle",
+  "tarih": "2026-12-11T00:00:00+00:00"
+ },
+ {
   "kurum": "Dünya Bankası",
   "baslik": "The tradeoffs of small AI for development",
   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNelU3bGstbm9BRS03bmpsMVNSenZPS0dPdTNTX1dkWXNmWTlsYzN0cUZka2U5RS1mZVdKclNSeVlTVnBxbU1yeG15WjJMNXdnSWV1QlBfc21XMzhEcTlHSGVwRHJKRmU2dGgtX2VUTmEyYXFXS1lHRnJSczU4Tm8zUHRZRVFpQkVY?oc=5",
@@ -460,6 +550,18 @@
   "baslik": "The Global Economic Survey on AI: Understanding AI adoption and use",
   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQQlIyakotemptZFdiV2JrWnZzUWdHNUFOZGQzcFV6Vm5TUUpLME9XdlpxMWhZLVhJVHZOMmhJbXViSUhpMmlyaXVYbGdRQ1RmVVRUMjYtRTlzSzZxUDR2YUVmTlV3dlpfTUlsRnRjQnZtSzlQTkRuSmd1ZWFRU2d3c2xpR1lRdFM0SUpXWXBoSW9nR3I0czEtTzdsTHVkSkREa3MyNVdWWjBCcktMVGotTmJ0NUljMUZZVWd1T0xxWmNybm1KWWtSWUU5NTlrUGNJSlEtRFE2c0I?oc=5",
   "tarih": "2026-12-13T14:20:03+00:00"
+ },
+ {
+  "kurum": "OECD",
+  "baslik": "Assessing students in an age of AI",
+  "link": "https://doi.org/10.1787/880142bc-en",
+  "tarih": "2026-12-14T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Poland in the Age of Artificial Intelligence: Is the Workforce Ready?",
+  "link": "https://doi.org/10.1596/1813-9450-11522",
+  "tarih": "2026-12-14T00:00:00+00:00"
  },
  {
   "kurum": "OECD",
@@ -510,12 +612,6 @@
   "tarih": "2026-12-15T07:01:02+00:00"
  },
  {
-  "kurum": "Dünya Bankası",
-  "baslik": "AI Preparedness Index (AIPI)",
-  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWk4xekVZdk8yWUtyb2FTdEFuN2QzR1RBT0tfSHZCRXNLWWFjUGJ5N2Jtb3g0aWZ6NzVQeHR0UFVXWDBfVlBnTzZIN0FKZExEcURNQXU4aFBrUEFGdU4zMlBLS3gxU2gtNFlfTzFTb1FHNEt3ZXBoSGdsVXpGd1VIMmp6VXJOTGZZeEE?oc=5",
-  "tarih": "2026-12-15T08:00:00+00:00"
- },
- {
   "kurum": "Deloitte",
   "baslik": "Transforming the contact center experience with Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTFRlWVo3NkdxWGNyUTU4WlVUajVqYnZ4ZUJzdDJXMmhSb0Q1RWFJRXd2VWEyS0pON1VtMjlQaEpfTXM1VWh5dUVSMzdnMU5uU3pNS1lBbkVuVXhpUVVublVpeTB2dWN3R1JYQTNtTG4wa1ZaX2UtdDBTbFdwRkktUXRxdUFxOW9OZHVCdi1WWWRZTGVhMTBkS0Q1MmYzOXJiR3czQkhSaE10X2xzT0NGRGtKNVRtc1NWelpodUxXZi16aV9BS3p4UWtGbFNyMmt4cVBaUzlCM043QQ?oc=5",
@@ -534,6 +630,12 @@
   "tarih": "2026-12-15T10:51:43+00:00"
  },
  {
+  "kurum": "Brookings",
+  "baslik": "How to AI proof the federal tax system",
+  "link": "https://www.brookings.edu/articles/how-to-ai-proof-the-federal-tax-system/",
+  "tarih": "2026-12-15T14:00:14+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "The State of AI in the Enterprise – 2026 AI report",
   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE92UHB4MXZFMjlvZ1h1V1o5OWl1LXZtWU5MOWJ1X2ZoZ0NPMU1vNjBtdjJVY1YwX1U4d29aQUVJd0JrRy0zZU15U0Y4ZFp6dUg2OUN0TGEyM3BSVWlUbTBFdGlBaXlQVHlTNGtBVXRNT3VJMUhuSUIyMWdOUlM?oc=5",
@@ -546,6 +648,36 @@
   "tarih": "2026-12-16T00:00:00+00:00"
  },
  {
+  "kurum": "Eurofound",
+  "baslik": "Collective bargaining and social dialogue on AI and algorithmic management in the EU and candidate countries: overview report",
+  "link": "https://op.europa.eu/en/publication-detail/-/publication/df9d4cc3-f900-11f1-b38b-01aa75ed71a1",
+  "tarih": "2026-12-16T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "AI Readiness, Adoption, and Productivity: Firm-Level Evidence from Low- and Middle-Income Countries",
+  "link": "https://doi.org/10.1596/1813-9450-11524",
+  "tarih": "2026-12-16T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Trade and Capabilities: How Firms Learn, Upgrade, and Adapt in a Fragmented, AI-Driven Global Economy",
+  "link": "https://doi.org/10.1596/1813-9450-11526",
+  "tarih": "2026-12-16T00:00:00+00:00"
+ },
+ {
+  "kurum": "Stanford HAI",
+  "baslik": "Building Credible AI Safety Evaluation and Auditing: Workshop Summary Report",
+  "link": "https://hai.stanford.edu/policy/building-credible-ai-safety-evaluation-and-auditing-workshop-summary-report",
+  "tarih": "2026-12-16T00:00:00+00:00"
+ },
+ {
+  "kurum": "RAND",
+  "baslik": "Mapping the terrain of AI in research",
+  "link": "https://www.rand.org/pubs/research_reports/RRA5216-1.html",
+  "tarih": "2026-12-16T07:00:00+00:00"
+ },
+ {
   "kurum": "Dünya Bankası",
   "baslik": "Trade and Capabilities : How Firms Learn, Upgrade, and Adapt in a Fragmented, AI-Driven Global Economy (English)",
   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQd1lVVHVZczJaVVBtTER0VTZUcGFWZHBpZDdWQld6Mk81a1cxUHdnaDdiY2tmeFhsemVSdnRHTEd2Tk5SRGp5N2V5OEM3Y3NtNW1FWDJYSjZ0dGZGUHBBVVNmSXo3VTZ0MHVNa3NlQzRicmgxaS16YWhOQldrTWFPZk94bXZpcFBWLThIN185T2lGZWxlSXRoZjVQM1R4cEE?oc=5",
@@ -556,6 +688,12 @@
   "baslik": "AI, workforce, and the use of newly created capacity: LSHC Market Pulse",
   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcDFiS0htUmI0OU91NXFDMlNNTkVHblhlMnZtVDF2WUVWdHBLRHU1T3JKUmZZRjJLMElINzlFZ2pELXcwRlV3Z09yT3BvLTgyZHQzZmZCYkpBc0g1OHVHVDRJbHY4VEpKNUpJSGkzVDY1NEswZDRJZHVGeFZQUkFTYnJaU2RZc0hqRjJZc1RqYVNGMXczbUdNQlI5WldHSm9hZGNJTm03WllYWDJGU05zNHV2S1lNU3BjWjN5RWRSSTIzM0dnVzZTNA?oc=5",
   "tarih": "2026-12-16T08:00:00+00:00"
+ },
+ {
+  "kurum": "OECD",
+  "baslik": "Women and AI in European workplaces",
+  "link": "https://doi.org/10.1787/bebbf316-en",
+  "tarih": "2026-12-17T00:00:00+00:00"
  },
  {
   "kurum": "RAND",
@@ -582,6 +720,36 @@
   "tarih": "2026-12-17T08:00:00+00:00"
  },
  {
+  "kurum": "IMF",
+  "baslik": "Pricing Artificial Intelligence",
+  "link": "https://doi.org/10.5089/9798229064125.001",
+  "tarih": "2026-12-18T00:00:00+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "Powering AI",
+  "link": "https://doi.org/10.5089/9798229070843.001",
+  "tarih": "2026-12-18T00:00:00+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "AI-Driven Insights into Bank Credit Conditions",
+  "link": "https://doi.org/10.5089/9798229070423.001",
+  "tarih": "2026-12-18T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Adopting Fast and Slow: Cross-Country Evidence on Business Adoption of Artificial Intelligence",
+  "link": "https://doi.org/10.1596/1813-9450-11531",
+  "tarih": "2026-12-18T00:00:00+00:00"
+ },
+ {
+  "kurum": "Dünya Bankası",
+  "baslik": "Artificial Intelligence Interventions to Support Frontline Health Care Workers in Low-Resource Settings: A Review",
+  "link": "https://doi.org/10.1596/1813-9450-11529",
+  "tarih": "2026-12-18T00:00:00+00:00"
+ },
+ {
   "kurum": "Dünya Bankası",
   "baslik": "Teaching AI Chichewa: how a language data trust unlocked 13,000 hours of audio data in Malawi",
   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVm0weDBSRFhfRmhRTktBcEx4QTdTS3hMdzdsSElSclBoT1J0eHlZdkh1SS0za3RJOWNydTVkYXhPdnVpTm9MNmR0VWVoZndxUVZfSHpZRmxBNTA0X0RXOXdfY3pVdGZoZm11eTUtMG43VldhY3o5dDZ3M1BrNDBlaC1ZaU1MUVFlYXd5eTg2b1NXbXRrWjl2dU9PVU5OLTZaQlg5elJLcw?oc=5",
@@ -598,6 +766,12 @@
   "baslik": "Americans’ views of AI turned more negative in 2026",
   "link": "https://www.pewresearch.org/newsletter/internet-science-and-tech/americans-views-of-ai-turned-more-negative-in-2026/",
   "tarih": "2026-12-18T17:00:00+00:00"
+ },
+ {
+  "kurum": "Brookings",
+  "baslik": "Global approaches to AI incident reporting",
+  "link": "https://www.brookings.edu/articles/global-approaches-to-ai-incident-reporting/",
+  "tarih": "2026-12-18T21:12:28+00:00"
  },
  {
   "kurum": "Dünya Bankası",
@@ -634,54 +808,6 @@
   "baslik": "Who owns growth: Household portfolios and political support for AI",
   "link": "https://cepr.org/voxeu/columns/who-owns-growth-household-portfolios-and-political-support-ai",
   "tarih": "2026-12-22T00:00:00+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - Innovation and Economic Integration",
-  "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5OY25Tam9tdkIyWHlKaFV6WEtoVl9RTDVkbkdUZGFYQndiR1F0MFZRNjd1VXB5MG92WDVGRmtPbjROYzVBRG5jSTNPc3BwbUtFbU04Y1hsUno2QnptWEE2Qmdn?oc=5",
-  "tarih": "2026-12-22T01:38:41+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - Regulation and Ethics",
-  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9HSTFTbmpUUXRfa2hmU3VybjZCcFFuUGZOZGNwRmU3NHJRSG5pUGtmZVlTdHpuc1ZHSUFmOTVrZVpORXBjVW9XTVZWWHFZZGVuRVFINHJOaDkxeWlGb1dFMg?oc=5",
-  "tarih": "2026-12-22T03:43:51+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - Digital Infrastructure",
-  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SUkxsa3NsQkVSMVZZNWQ1aDNadTVqZmpFOUM0Q1dGdHlBejlIeWVmeGN2WTViTVdhaDhkOE1mQjFaSlJ1R3FpSUl2NVZZT3lPMnlvMm05NGxobm5jakJMeg?oc=5",
-  "tarih": "2026-12-22T04:08:30+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - AI Preparedness Index",
-  "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBmX1A1NWwwQzdsTzJyWDE0MHNlWFh6eUlXTnM5SjBfYnVhX295QXhsdGVYajN3S1pKcEhXdlZTSno1VUhPakNGWGVyMkFQNTV3OEtmLTZ6SlJtc0RHRmQwUTZjUEc?oc=5",
-  "tarih": "2026-12-22T07:01:38+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - Digital Infrastructure",
-  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBmU3dVY0dPd2NfNlR2TE9fRE5NWmVtc1pBMG5ITVJEelp6dkhVQjF1RDBQVnpQZHM0Ni1uVXpMQTZGMF9sM3lKQTBxdHhFei1DZDE0b3lIbTVocjhxa1lBUQ?oc=5",
-  "tarih": "2026-12-22T08:00:23+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - AI Preparedness Index",
-  "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9zOEIzWXQwMk1wV2F5TkluLVVONTVVYmJsY3Q3X2lzUC1UX2pZZG0tb0xFc3Blb0NfeVFFQzZqSjl5UFF1MFZnUFhWMTg1M0hmOFczeko5RzJXaXF5cVBYYlJqbUo?oc=5",
-  "tarih": "2026-12-22T09:29:19+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - Digital Infrastructure",
-  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE96X282MTBQM0Ridl94UFprZDlqWFdmRE1ONGNwWmtGNW83UldDR0xoa08yeHl5eFpHOFJ0M1h2VWZhSENPaXE3UWNMdUZobDV6U3phZE01M29PalR5cEY0Zw?oc=5",
-  "tarih": "2026-12-22T09:43:43+00:00"
- },
- {
-  "kurum": "IMF",
-  "baslik": "AI Preparedness Index (AIPI) - AI Preparedness Index",
-  "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4wRWRmelJSYko5SEJlTUliakowSm5odzFFSV9UNG03TzFxeHpSTGx0b3piV3RibnhQaFRRWUlLRGpGakNDM1lZWjJ2RmFsVVN4ZTVxZEJVaTJPTzJEZ2JYQ3RYTUU?oc=5",
-  "tarih": "2026-12-22T11:29:42+00:00"
  },
  {
   "kurum": "ILO",

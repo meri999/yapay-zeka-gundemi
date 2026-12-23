@@ -12,6 +12,7 @@ ONE_CIKAN = 10  # 02 ve 04 için gösterilen aday (raporda 4'er haber var)
 TEMA_BASINA = 3  # 04'te aynı İngilizce aramadan en çok bu kadar haber
 DIL_BASINA = 2  # 02 ve 04'te aynı yabancı dilden en çok bu kadar haber
 KAPAK = 4
+RAPOR_ONERI = 4  # 02'de kurum raporlarına ayrılan yer (kullanıcının 23 Aralık 2026 kararı)
 KARAR_PUANI = 5  # toplumu ilgilendiren, alınmış kamu kararı
 KAYNAK_TAVANI = 4  # kaynak sayısı ikinci planda: 16 kaynaktan sonrası puan getirmez
 KURULUS_PUANI = 4  # 16 kaynakta çıkmış olmaya denk
@@ -29,14 +30,25 @@ def _gun(t) -> date:
     return (t.tz_convert("Europe/Istanbul") if t.tzinfo else t).date()
 
 
+def _yalin(baslik: str) -> str:
+    return re.sub(r"[\W_]+", " ", re.sub(r"^(full report: |the )+", "", tr_lower(baslik))).strip()
+
+
 def _yayinlar(bas: date, bit: date) -> list[dict]:
-    """Aralıktaki yapay zekâ konulu think-tank ve kuruluş yayınları. Yalnız konu adından oluşan ve yinelenen başlık alınmaz."""
-    out, gorulen = [], set()
-    for r in yayin.yukle():
-        ad = tr_lower(r["baslik"])
-        if bas <= _gun(r["tarih"]) <= bit and ad not in gorulen and not _KONU_ADI.fullmatch(ad):
-            gorulen.add(ad)
-            out.append({"baslik": r["baslik"], "link": r["link"], "kaynak": r["kurum"], "tarih": pd.Timestamp(r["tarih"]),
+    """Aralıktaki yapay zekâ konulu think-tank ve kuruluş yayınları. Yalnız konu adından oluşan başlık alınmaz. Aynı kurumun
+    başlığı aynı olan ya da yalnız alt başlığı eksik kayıtları tek yayındır; kurumun kendi bağlantısı Google'ınkinden önce gelir."""
+    out = []
+    for r in sorted(yayin.yukle(), key=lambda r: "news.google." in r["link"]):
+        ad = _yalin(r["baslik"])
+        if not bas <= _gun(r["tarih"]) <= bit or _KONU_ADI.fullmatch(tr_lower(r["baslik"])):
+            continue
+        es = next((h for h in out if h["kaynak"] == r["kurum"] and (ad == h["yalin"] or min(len(ad), len(h["yalin"])) >= 20
+                                                                 and (ad.startswith(h["yalin"]) or h["yalin"].startswith(ad)))), None)
+        if es:
+            es["linkler"].append(r["link"])
+            es["esler"].append(r["baslik"])
+        else:
+            out.append({"baslik": r["baslik"], "link": r["link"], "kaynak": r["kurum"], "tarih": pd.Timestamp(r["tarih"]), "yalin": ad, "esler": [],
                         "linkler": [r["link"]], "kaynaklar": [r["kurum"]], "anahtar": "", "yayin": True})
     return out
 
@@ -119,6 +131,17 @@ def _toplumdan(h: dict) -> bool:
     return _toplum(h) and h["bolum"] != "kisa_sirketler"
 
 
+# Raporu "Önemli başlıklar"a önerilen kurumlar; danışmanlık şirketleri burada değildir
+_RAPOR_KURUMU = {"OECD", "ILO", "UNICEF", "UNESCO", "Dünya Sağlık Örgütü", "Eurofound", "IMF", "Dünya Bankası", "Dünya Ekonomik Forumu",
+                 "Pew Research Center", "Stanford HAI", "Ada Lovelace Institute", "Brookings", "RAND"}
+_RAPOR_KONUSU = re.compile(r"employment|workplace|workforce|skills|learning|young people|digital divide|ethics|human rights", re.I)
+
+
+def _onemli_rapor(h: dict) -> bool:
+    """Tanınmış kurumun toplumu ilgilendiren raporu."""
+    return bool(h.get("yayin")) and h["kaynak"] in _RAPOR_KURUMU and (_toplum(h) or bool(_RAPOR_KONUSU.search(h["baslik"])))
+
+
 def _kurulus(h: dict) -> bool:
     """Haberin konusu ya da yayımlayanı uluslararası kuruluş ya da düzenleyici mi, yoksa kendisi bir yayın mı?
     Deloitte kayıtlarının çoğu tanıtım sayfası, Dünya Ekonomik Forumu kayıtlarının çoğu görüş yazısıdır: yalnız araştırma ve rapor olanlar sayılır."""
@@ -197,7 +220,9 @@ def _bolumle(liste: list[dict]) -> list[dict]:
     kapak = _sec(L, KAPAK, haber, KAPAK // 2, 1, [])
     for h in kapak:
         h["kapak"] = True
-    kapak += _sec(L, ONE_CIKAN - KAPAK, haber, (ONE_CIKAN - KAPAK) // 2, DIL_BASINA, kapak)
+    kapak += _sec(L, RAPOR_ONERI, _onemli_rapor, RAPOR_ONERI, DIL_BASINA, kapak)
+    kalan = ONE_CIKAN - len(kapak)
+    kapak += _sec(L, kalan, haber, (kalan + 1) // 2, DIL_BASINA, kapak)
     toplum = _sec(L, ONE_CIKAN, _toplumdan, ONE_CIKAN // 2, DIL_BASINA, kapak, TEMA_BASINA)
     for bolum, secilen in (("basliklar", kapak), ("haberler", toplum)):
         for h in secilen:
@@ -259,9 +284,12 @@ def adaylar(donem: str) -> list[dict]:
         tekil.setdefault(h["link"], h)
     liste = _bolumle(list(tekil.values()))
     for h in liste:
+        adlar = [h["baslik"], *h.get("esler", [])]
+        if h.get("yayin"):
+            h["baslik"] = next((b for b in adlar if b in ceviriler), h["baslik"])
         _cevir(h, ceviriler, uye)
         h["kaynak"] = h["kaynaklar"][0]
-        basliklar = [h["asil_baslik"] or h["baslik"], *(uye[l].title for l in h["linkler"] if l in uye)]
+        basliklar = [h["asil_baslik"] or h["baslik"], *adlar, *(uye[l].title for l in h["linkler"] if l in uye)]
         h["basliklar"] = basliklar
         h["aciklama"] = next((aciklamalar[b] for b in basliklar if b in aciklamalar), "")
         _kaynak_sec(h, uye)

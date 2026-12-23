@@ -22,15 +22,17 @@
   },
   {
    "bolum": "basliklar",
-   "baslik": "At least 17 state unemployment systems hit by AI cyberattacks"
-  },
-  {
-   "bolum": "basliklar",
    "baslik": "Google Faces US Lawsuit Over Gemini AI In School Products"
   },
   {
    "bolum": "basliklar",
    "baslik": "Future of Jobs Report 2027: 89 million net new jobs by 2032, but one-in-seven workers risk being left behind"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "AI-Related Job Cuts Hit Early-Career Workers Hardest, OECD Finds",
+   "link": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+   "kaynak": "OECD"
   },
   {
    "bolum": "basliklar",
@@ -88,13 +90,13 @@
   },
   {
    "bolum": "haberler",
-   "baslik": "AI-Related Job Cuts Hit Early-Career Workers Hardest, OECD Finds",
-   "link": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
-   "kaynak": "OECD"
+   "baslik": "UNESCO issues guidance on digital rights and AI for UN human rights reviews"
   },
   {
    "bolum": "haberler",
-   "baslik": "UNESCO issues guidance on digital rights and AI for UN human rights reviews"
+   "baslik": "Poland in the Age of Artificial Intelligence: Is the Workforce Ready?",
+   "link": "https://doi.org/10.1596/1813-9450-11522",
+   "kaynak": "Dünya Bankası"
   },
   {
    "bolum": "kisa_duzenleme",
@@ -161,6 +163,10 @@
   {
    "bolum": "kisa_toplum",
    "baslik": "OECD warns economic buffers are wearing thin as AI sell-off risk looms"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "At least 17 state unemployment systems hit by AI cyberattacks"
   },
   {
    "bolum": "kisa_egitim",
@@ -275,6 +281,224 @@
    "baslik": "AI identifies 500 scientific papers containing randomly generated numbers, including a study co-authored by a Nobel laureate",
    "link": "https://www.smithsonianmag.com/smart-news/a-startup-founder-used-ai-to-identify-500-scienific-papers-that-may-have-relied-on-made-up-data-including-one-by-a-nobel-laureate-180990063/",
    "kaynak": "Smithsonian Magazine"
+  }
+ ],
+ "2026-12-2": [
+  {
+   "bolum": "basliklar",
+   "baslik": "Google backs down, will let schools shut off AI in search under $1 billion settlement"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "4 State Attorneys General Want a Federal Judge In Rhode Island To Set America's AI Policy"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "Full Report: Women and AI in European workplaces",
+   "link": "https://doi.org/10.1787/bebbf316-en",
+   "kaynak": "OECD"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "BİK'ten gazete ve haber sitelerine yapay zeka kısıtlaması"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "Collective bargaining and social dialogue on AI and algorithmic management in the EU and candidate countries: overview report"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "Major US retailers pull AI chatbot toys after consumer tests yield sex talk and dangerous advice"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "US Senators Unveil Bill to Ban AI From Denying Health Coverage",
+   "link": "https://newsweek.com/new-bipartisan-bill-would-ban-ai-making-health-insurance-denials-12845132",
+   "kaynak": "Newsweek"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "Kansas Governor Declares Disaster Emergency After AI-Driven Cyberattack on Unemployment System"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "The fight for AI regulation: A global political economy perspective"
+  },
+  {
+   "bolum": "basliklar",
+   "baslik": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "Young people fear AI is taking their jobs. Mounting evidence suggests they're right"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "UNICEF is developing global criteria to evaluate how safely AI chatbots respond to children",
+   "link": "https://www.unicef.org/digitalimpact/blog/unicef-developing-global-criteria-evaluate-how-safely-ai-chatbots-respond-children",
+   "kaynak": "UNICEF"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "Yapay zeka ve yalnızlık araştırması: Sık sık yalnız hissedenlerin %73'ü sorunlarını yapay zekaya anlatıyor"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "Educational AI Chatbots Associated With Lower Cognitive Scores in Teens",
+   "link": "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/",
+   "kaynak": "PsyPost"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "AI chatbot companies are blocking independent tests for mental health risks, study finds",
+   "link": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+   "kaynak": "TechCrunch"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "NCPCR proposes default child-safety rules, ad bans and AI curbs for platforms"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "Euro area consumers see AI benefits but worry about jobs and prices, ECB finds"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "Caught by AI Trap: 120 Korea University Students Admit to Cheating on Final Exam",
+   "link": "https://view.asiae.co.kr/en/article/2026122208150101669",
+   "kaynak": "The Asia Business Daily"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "OpenAI shuts down AI model after it created virtual world for 'wedding'"
+  },
+  {
+   "bolum": "haberler",
+   "baslik": "Newsweek Sues OpenAI in Landmark Copyright Class Action",
+   "link": "https://aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models",
+   "kaynak": "Al Jazeera"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "China's top legislature to weigh draft AI law at year-end session"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "EU court to rule who can collect copyrighted material for AI training",
+   "link": "https://www.pinsentmasons.com/out-law/news/eu-court-to-consider-ai-copyright-question",
+   "kaynak": "Pinsent Masons"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "Hochul signs AI restrictions into law, forcing firms to use deepfake disclaimers",
+   "link": "https://www.fingerlakes1.com/2026/12/21/hochul-signs-new-york-laws-to-help-identify-deepfakes-and-disclose-ai-training-data/",
+   "kaynak": "FingerLakes1"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "New Jersey Assembly passes AI bills on chatbot liability, data privacy"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "Hochul Floats Wage Insurance Benefit For Workers Impacted by AI",
+   "link": "https://fortune.com/2026/12/16/hochul-futureworks-ai-wage-insurance-pay-cuts-layoffs/",
+   "kaynak": "Fortune"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "House Democrats Unveil ‘AI Bill Of Rights’ Ahead Of New Congress"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "Hochul Vetoes Two AI Bills Affecting Employers, Newsrooms"
+  },
+  {
+   "bolum": "kisa_duzenleme",
+   "baslik": "US Congress ‘easily’ passes AI chip law that China vowed ‘resolute measures’ against amid Nvidia scandal:"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "UN warns AI risks widening digital divide as 2 billion people remain offline"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "OECD’den dikkat çeken yapay zekâ araştırması! Kişisel verilerinin korunacağına güvenenlerin oranı yüzde 32"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "AI burnout at work: Study finds productivity can fall when employees use too many tools"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "AI models abandon climate facts at the first sign of user push-back, UNESCO-UCL report shows"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "Artificial Intelligence Is Gradually Reshaping Corporate Hiring Without Mass Layoffs : Research"
+  },
+  {
+   "bolum": "kisa_egitim",
+   "baslik": "MEB'in yapay zeka etik sistemi OECD platformunda"
+  },
+  {
+   "bolum": "kisa_egitim",
+   "baslik": "Boston Public Schools to disable Google’s AI-generated search summaries for students"
+  },
+  {
+   "bolum": "kisa_egitim",
+   "baslik": "Gujarat Makes AI Foundation Course Mandatory For All First-Year College Students"
+  },
+  {
+   "bolum": "kisa_egitim",
+   "baslik": "SIPEN 2026: one in three Senegalese students has never heard of generative AI, UN-CHK survey finds"
+  },
+  {
+   "bolum": "kisa_egitim",
+   "baslik": "Lawsuit accuses school, AI technology for gun mix-up involving a bag of Doritos"
+  },
+  {
+   "bolum": "kisa_sirketler",
+   "baslik": "N.Y. Times Strikes AI Deal With Google As It Fights Copyright Battles In Court"
+  },
+  {
+   "bolum": "kisa_sirketler",
+   "baslik": "Pentagon askeri yapay zeka için 50 milyar dolar istiyor"
+  },
+  {
+   "bolum": "kisa_sirketler",
+   "baslik": "Anthropic blocks AI research on Claude, but not for itself"
+  },
+  {
+   "bolum": "kisa_sirketler",
+   "baslik": "Microsoft AI CEO Mustafa Suleyman calls for higher taxes to address AI-driven job displacement"
+  },
+  {
+   "bolum": "kisa_sirketler",
+   "baslik": "OpenAI GPT-Ada: New AI Model for Enterprise and Advanced Research"
+  },
+  {
+   "bolum": "kisa_sirketler",
+   "baslik": "Google rolls out Gemini Helium with faster coding, improved reasoning and agentic capabilities"
+  },
+  {
+   "bolum": "kisa_bilim",
+   "baslik": "Anthropic Releases Hundreds of AI-Generated Biology Conjectures, Offers Up to $100M to Test Them"
+  },
+  {
+   "bolum": "kisa_bilim",
+   "baslik": "OpenAI Claims Proof of Birch and Swinnerton-Dyer Rank Conjecture"
+  },
+  {
+   "bolum": "kisa_bilim",
+   "baslik": "Anthropic says self‑improving AI could arrive by next summer"
+  },
+  {
+   "bolum": "kisa_bilim",
+   "baslik": "AI amplifies injustice already embedded in policing, study argues"
+  },
+  {
+   "bolum": "kisa_bilim",
+   "baslik": "EU AI panel urges global limits on automated AI research"
   }
  ]
 }

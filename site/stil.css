@@ -26,11 +26,6 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .metin, .ozet p { font-family: "Times New Roman", Times, serif; font-size: 1.12rem; line-height: 1.5; }
 .ozet { background: var(--zemin); border-left: 6px solid var(--bordo); padding: 1rem 1.1rem; }
 .ozet p { margin: 0 0 .8rem; } .ozet p:last-child { margin: 0; }
-.yazilir { outline: 1px dashed var(--gri); outline-offset: 2px; cursor: text; }
-.yazilir:hover, .yazilir:focus { outline: 2px solid var(--bordo); }
-.yazilir:empty { display: inline-block; }
-.yazilir:empty::before { content: attr(data-yer); font-style: italic; font-weight: 400; color: var(--gri); }
-.yazilir.cok { display: block; white-space: pre-wrap; font-family: "Times New Roman", Times, serif; font-size: 1.12rem; line-height: 1.5; }
 .deger .bos, .kunye .bos { font: inherit; color: inherit; }
 .kunye { color: var(--gri); font-size: .82rem; margin-top: .35rem; }
 .chip { background: var(--zemin); color: var(--bordo); font-size: .76rem; font-weight: 700; padding: .12rem .45rem; margin-right: .5rem; }
@@ -46,6 +41,7 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .kisa .ad { font-weight: 700; }
 .kareler { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .kare { background: var(--zemin); padding: .9rem 1rem; min-height: 200px; display: flex; flex-direction: column; }
+.kare > button { margin-top: auto; align-self: flex-end; }
 .kare .tur { color: var(--kirmizi); font-size: .8rem; font-weight: 700; }
 .kare .ad { font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin: .4rem 0 .5rem; }
 .gostergeler { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
@@ -55,9 +51,7 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .haber .ad { color: var(--bordo); font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin: .35rem 0 .4rem; }
 .neden { background: var(--zemin); border-left: 6px solid var(--kirmizi); padding: .55rem .9rem; margin: .6rem 0 .4rem; }
 .neden b { color: var(--bordo); font-size: .9rem; margin-right: .3rem; }
-.araclar { display: grid; grid-template-columns: 2fr 1fr; gap: .6rem; margin-bottom: 1rem; }
-.duzen { display: grid; grid-template-columns: 4fr auto auto 6rem; gap: .4rem; margin: .4rem 0 1rem; }
-.duzen input { grid-column: 1 / -1; }
+.araclar { display: grid; margin-bottom: 1rem; }
 .daha { width: 100%; margin-top: .6rem; }
 #cubuk { position: fixed; inset: auto 0 0; background: var(--bordo); color: #fff; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: center; }
 #cubuk[hidden] { display: none; }
