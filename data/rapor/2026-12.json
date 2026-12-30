@@ -1,4 +1,19 @@
 {
  "donem": "2026-12",
- "maddeler": []
+ "maddeler": [
+  {
+   "id": "bd8f872f94",
+   "baslik": "Nature: 2025'te yayınlara 128 bin uydurma kaynak girdi",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONTRnNXcxOFZjSTJSX0p0ZlYzd1B6cWE3RmpxeFJ2NVM0M2RvV0NCMmNMT1MyVlFnd3NfWkF1QjUtV3QwTFFKU0lYSkdLUFRMczJDejhvQmFuZml2Q1loRU1kWnFUc1NmWHZ0TjZmS05vSjNwajZ5cXFXeDFXd3lYQ0t4S0Y5YWpaRHJ5TlBwQVJBelEyZWVoNGYxODI2MnVGNnFoTGhYSV9sNV9oZTBFZXhNVDU3NUIyd1g0TW1LNkd0c3NFT0tjZHUyOUNWSVBnWjNzVzdsRjNaS3p4S2FhUGdibW5hVVU?oc=5",
+   "kaynak": "Anadolu Ajansı",
+   "tarih": "2026-12-24",
+   "bolum": "kisa_bilim",
+   "not": "",
+   "durum": "aday",
+   "asil_kaynak": "",
+   "asil_baslik": "Nature study finds 100,000+ AI-invented citations in 2025",
+   "eklendi": "2026-12-30T12:52:02",
+   "metin": "Cornell ve Berkeley araştırmacıları, dört veri tabanındaki 2025 tarihli yayınlarda var olmayan 128.193 kaynak saptadı. Doğrulanan uydurma kaynakların yaklaşık %46'sı hakem denetiminden sonra da metinde kaldı. Artış, ChatGPT'nin çıktığı 2022 sonunda başlıyor."
+  }
+ ]
 }
