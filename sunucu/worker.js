@@ -1,12 +1,18 @@
 /* Sayfadaki değişiklikleri GitHub kaydına çevirir. GitHub anahtarı (GITHUB_ANAHTARI) ve erişim kodu (ERISIM_KODU) yalnız Cloudflare'de gizli değişken olarak durur. */
 const SITE = "https://meri999.github.io", DEPO = "meri999/yapay-zeka-gundemi", EN_COK = 60, BOYUT = 60000;
 const ISLEM = new Set(["ekle", "cikar", "tasi", "bolum", "not", "yaz", "baglanti", "baglanti_sil", "tamamla", "haber_sil", "haber_geri"]);
-/* Kodu olmayan ziyaretçi yalnız haber bağlantısı ekler ve eklenen bağlantıyı siler (kullanıcının 30 Aralık 2026 kararı); alanlar tek tek denetlenip yeniden yazılır */
-const MISAFIR_EN_COK = 20;
+/* Sayfadaki bütün düğmeler herkese açıktır (kullanıcının 30 Aralık 2026 kararı); alanlar tek tek denetlenip yeniden yazılır. Metin yazan "yaz" ve "not" sayfada yoktur, kod ister */
+const sade = (s, n) => String(s || "").replace(/[`<>\p{C}]/gu, "").slice(0, n);
 function misafirIslemi(i) {
-  if (i?.i === "baglanti_sil") return /^\d{4}-\d\d$/.test(i.d) && /^[0-9a-f]{10}$/.test(i.h) ? { i: "baglanti_sil", d: i.d, h: i.h } : null;
-  if (i?.i !== "baglanti" || typeof i.u !== "string" || i.u.length > 2000 || !/^https?:\/\/[^\s<>"'`]+$/i.test(i.u) || !/^\d{4}-\d\d$/.test(i.d)) return null;
-  return { i: "baglanti", d: i.d, u: i.u, b: /^[a-z_]{0,20}$/.test(i.b) ? i.b : "", e: String(i.e || "").replace(/[`<>\p{C}]/gu, "").slice(0, 60) };
+  if (!/^\d{4}-\d\d(-[12])?$/.test(i?.d)) return null;
+  const b = /^[a-z_]{1,20}$/.test(i.b) ? i.b : "";
+  if (i.i === "baglanti") return typeof i.u === "string" && i.u.length <= 2000 && /^https?:\/\/[^\s<>"'`]+$/i.test(i.u) ? { i: i.i, d: i.d, u: i.u, b, e: sade(i.e, 60) } : null;
+  if (!/^[0-9a-f]{10}$/.test(i.h)) return null;
+  const o = { i: i.i, d: i.d, h: i.h };
+  if (["cikar", "haber_sil", "haber_geri", "baglanti_sil"].includes(i.i)) return o;
+  if (i.i === "ekle" || i.i === "bolum") return b ? { ...o, b } : i.i === "ekle" ? o : null;
+  if (i.i === "tamamla") return { ...o, ...(i.baslik ? { baslik: sade(i.baslik, 300) } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(i.tarih) ? { tarih: i.tarih } : {}) };
+  return null;
 }
 const ozet = async s => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 async function ayni(a, b) {
@@ -55,7 +61,7 @@ export default {
     if (!yetkili) {
       const ip = istek.headers.get("CF-Connecting-IP") || "yok";
       const [kisi, herkes] = await Promise.all([env.KISI_SINIRI.limit({ key: ip }), env.GENEL_SINIR.limit({ key: "herkes" })]);
-      if (!kisi.success || !herkes.success) return yanit(429, "Çok sık eklendi, birazdan yeniden denenecek.");
+      if (!kisi.success || !herkes.success) return yanit(429, "Çok sık değişiklik yapıldı, birazdan yeniden denenecek.");
     }
     const metin = await istek.text();
     let v;
@@ -67,8 +73,8 @@ export default {
     if (metin.length > BOYUT || !/^[a-z0-9]{6,20}$/.test(v?.paket) || !Array.isArray(v.islemler) || !v.islemler.length || v.islemler.length > EN_COK
       || !v.islemler.every(i => i && ISLEM.has(i.i))) return yanit(400, "Değişiklik okunamadı.");
     if (!yetkili) {
-      v.islemler = v.islemler.slice(0, MISAFIR_EN_COK + 1).map(misafirIslemi);
-      if (v.islemler.includes(null) || v.islemler.length > MISAFIR_EN_COK) return yanit(401, "Bu değişiklik için yetkili link gerekir.");
+      v.islemler = v.islemler.map(misafirIslemi);
+      if (v.islemler.includes(null)) return yanit(401, "Bu değişiklik için yetkili link gerekir.");
     }
     const r = await fetch(`${env.GITHUB_API || "https://api.github.com"}/repos/${DEPO}/issues`, { method: "POST",
       headers: { Authorization: `Bearer ${env.GITHUB_ANAHTARI}`, Accept: "application/vnd.github+json", "User-Agent": "yapay-zeka-gundemi" },

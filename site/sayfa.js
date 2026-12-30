@@ -55,15 +55,14 @@ const ayi = i => {
   return { ...i, d: `${Math.floor(s / 12)}-${String(s % 12 + 1).padStart(2, "0")}` };
 };
 let bekleyen = oku("yz_bekleyen", []).map(ayi), giden = oku("yz_giden", []).map(p => ({ ...p, islemler: p.islemler.map(ayi) })), ileti = "";
-/* Değişiklikler sunucuya kendiliğinden gider. Herkes haber bağlantısı ekler ve eklenen bağlantıyı siler; öteki düğmeler özel linkle (…/#k=kod) açan kişide görünür. Kod bu tarayıcıda kalır */
+/* Değişiklikler sunucuya kendiliğinden gider. Bütün düğmeler herkese açıktır; daha önce özel linkle (…/#k=kod) alınmış kod varsa kullanılır */
 const SUNUCU = "https://yapay-zeka-gundemi.enstitusosyal.workers.dev";
 const linkKodu = /^#k=([\w-]{16,})$/.exec(location.hash);
 if (linkKodu) { yaz("yz_kod", linkKodu[1]); history.replaceState(null, "", location.pathname); }
 const kod = linkKodu ? linkKodu[1] : oku("yz_kod", "");
-document.body.classList.toggle("misafir", !kod);
 let kodGecersiz = false, gonderimde = false, sayac = 0;
 try { localStorage.removeItem("yz_anahtar"); } catch { /* gizli pencere */ }
-const izinli = i => (kod && !kodGecersiz) || i.i === "baglanti" || i.i === "baglanti_sil";
+const izinli = i => (kod && !kodGecersiz) || !["yaz", "not", "tasi"].includes(i.i);
 /* Art arda basılanlar tek kayıtta gitsin diye kısa bir süre beklenir */
 function kendiGonder(sure = 3000) {
   clearTimeout(sayac);
@@ -112,7 +111,7 @@ async function yolla(islemler) {
 function gonder() {
   ileti = "";
   const sira = bekleyen.flatMap(parcala), L = [];
-  for (const i of sira) if (izinli(i) && L.length < (kod ? 60 : 20) && JSON.stringify([...L, i]).length < 50000) L.push(i); else if (izinli(i)) break;
+  for (const i of sira) if (izinli(i) && L.length < 60 && JSON.stringify([...L, i]).length < 50000) L.push(i); else if (izinli(i)) break;
   bekleyen = sira.filter(i => !L.includes(i));
   yolla(L);
 }
@@ -200,7 +199,7 @@ function baglantiAlani(U) {
     adlar.length ? d("serit", `Eklenen bağlantılar (${U.baglantilar.length + U.yeni.length})`) : null,
     adlar.map(ad => [e("h3", {}, `Ekleyen: ${ad || "adı yazılmamış"} (${gruplar[ad].length})`), gruplar[ad].map(b => b.i
       ? okunacak(b)
-      : [satir(b, b.bolum, U, e("button", { sinif: "acik", onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
+      : [satir(b, b.bolum, U, e("button", { onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
 }
 /* Bekleyen bağlantının başlığı sunucudan hemen sorulur; okunamazsa kayıt işlenince gelir */
 const onBilgi = new Map();
@@ -218,10 +217,10 @@ async function onOku(u) {
 function okunacak(b) {
   onOku(b.u);
   return d("satir", kisa({ ...adresten(b.u), ...onBilgi.get(b.u), konu: "Okunacak" }), d("yan", e("button", { disabled: true }, "Rapora ekle"),
-    bekleyen.includes(b) ? e("button", { sinif: "acik", onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
+    bekleyen.includes(b) ? e("button", { onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
 }
 function eksik(b) {
-  if (!kod || b.baslik && b.tarih) return null;
+  if (b.baslik && b.tarih) return null;
   const f = (alan, tur, ad) => e("label", {}, ad, e("input", { type: tur, onchange: o => o.target.value && degis({ i: "tamamla", d: donem, h: b.id, [alan]: o.target.value }) }));
   return d("form", b.baslik ? null : f("baslik", "text", "Haber başlığı"), b.tarih ? null : f("tarih", "date", "Haber tarihi"));
 }
