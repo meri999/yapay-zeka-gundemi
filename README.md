@@ -6,7 +6,7 @@ Aylık yapay zekâ bülteninin haber seçme ve taslak sayfası: https://meri999.
 - **Rapor:** seçilen haberler Word raporunun düzeninde; Word taslağı buradan iner. Metin düzeltmeleri indirilen Word dosyasında yapılır.
 
 ## Değişiklik kaydetme
-Özel linkle açılan sayfada her değişiklik kendiliğinden kaydedilir ve birkaç dakikada sayfaya işlenir. Kaydı `sunucu/` klasöründeki Cloudflare Worker açar; bir kez `sunucu/kur.cmd` ile kurulur, GitHub anahtarının süresi dolunca ya da linki değiştirmek için aynı dosya yeniden çalıştırılır. Özel link olmadan açılan sayfada değişiklikler birikir ve **GitHub'a gönder** ile açılan sekmede **Create** düğmesine basılarak gönderilir. Yalnız depo sahibinin ve depoya ortak (collaborator) eklenen hesapların kayıtları işlenir. Sayfa, kayıtlar ve "Ekleyen" adları herkese açıktır.
+Sayfayı açan herkes haber bağlantısı ekleyebilir; bağlantı kendiliğinden kaydedilir ve birkaç dakikada sayfaya gelir. "Rapora ekle", "Sil", "Önemli başlıklara taşı" ve "Çıkar" yalnız özel linkle açılan sayfada görünür. Kaydı `sunucu/` klasöründeki Cloudflare Worker açar; bir kez `sunucu/kur.cmd` ile kurulur, GitHub anahtarının süresi dolunca ya da özel linki değiştirmek için aynı dosya yeniden çalıştırılır. Yalnız depo sahibinin ve depoya ortak (collaborator) eklenen hesapların kayıtları işlenir. Sayfa, kayıtlar ve "Ekleyen" adları herkese açıktır.
 
 ## Nasıl çalışır
 `.github/workflows/yayin.yml` her gün 07.15'te haberleri tarar, açık kayıtları işler, veriyi `data/` klasörüne yazar ve sayfayı yayımlar.

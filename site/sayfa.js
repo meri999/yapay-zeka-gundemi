@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const ILK = 10, PARCA = 800;
-let A, V, donem, gorunum = "sec", ara = "", adres = 7000;
+let A, V, donem, gorunum = "sec", ara = "";
 const kac = {};
 
 /* ---------- yardımcılar: metin her zaman textContent ile yazılır, HTML olarak yorumlanmaz */
@@ -54,18 +54,19 @@ const ayi = i => {
   return { ...i, d: `${Math.floor(s / 12)}-${String(s % 12 + 1).padStart(2, "0")}` };
 };
 let bekleyen = oku("yz_bekleyen", []).map(ayi), giden = oku("yz_giden", []).map(p => ({ ...p, islemler: p.islemler.map(ayi) })), ileti = "";
-/* Özel linkle (…/#k=kod) açan kişinin değişiklikleri sunucuya kendiliğinden gider; kod bir kez okunur ve bu tarayıcıda kalır */
+/* Değişiklikler sunucuya kendiliğinden gider. Herkes haber bağlantısı ekler; öteki düğmeler özel linkle (…/#k=kod) açan kişide görünür. Kod bu tarayıcıda kalır */
 const SUNUCU = "https://yapay-zeka-gundemi.enstitusosyal.workers.dev";
 const linkKodu = /^#k=([\w-]{16,})$/.exec(location.hash);
 if (linkKodu) { yaz("yz_kod", linkKodu[1]); history.replaceState(null, "", location.pathname); }
 const kod = linkKodu ? linkKodu[1] : oku("yz_kod", "");
+document.body.classList.toggle("misafir", !kod);
 let kodGecersiz = false, gonderimde = false, sayac = 0;
 try { localStorage.removeItem("yz_anahtar"); } catch { /* gizli pencere */ }
+const izinli = i => (kod && !kodGecersiz) || i.i === "baglanti";
 /* Art arda basılanlar tek kayıtta gitsin diye kısa bir süre beklenir */
 function kendiGonder(sure = 3000) {
-  if (!kod || kodGecersiz) return;
   clearTimeout(sayac);
-  sayac = setTimeout(() => { if (bekleyen.length && !gonderimde) gonder(); }, sure);
+  sayac = setTimeout(() => { if (bekleyen.some(izinli) && !gonderimde) gonder(); }, sure);
 }
 function degis(i) {
   const son = bekleyen.at(-1);
@@ -89,53 +90,37 @@ function parcala(i) {
   for (let s = 0; s < m.length; s += PARCA) L.push({ ...i, n: m.slice(s, s + PARCA).join(""), ...(s || i.ek ? { ek: true } : {}) });
   return L;
 }
-const kayit = (paket, islemler) => ({ title: `Rapor güncellemesi: ${islemler.length} değişiklik`,
-  body: "Bu kayıt sayfadan üretildi; değiştirmeden gönderin.\n\n```json\n" + JSON.stringify({ paket, islemler }) + "\n```" });
-function kayitAdresi(paket, islemler) {
-  const k = kayit(paket, islemler);
-  return `https://github.com/${A.depo}/issues/new?title=${encodeURIComponent(k.title)}&body=${encodeURIComponent(k.body)}`;
-}
-/* Kod varsa sunucuya yollar, yoksa hazır kaydı GitHub sekmesinde açar. Gitmeyen değişiklik bekleyenlere döner ve yeniden denenir */
+/* Sunucuya yollar. Gitmeyen değişiklik bekleyenlere döner ve yeniden denenir */
 async function yolla(islemler) {
   const p = { paket: yeniKimlik(), islemler, an: Date.now() };
   giden.push(p);
   yaz("yz_bekleyen", bekleyen); yaz("yz_giden", giden);
-  if (!kod) { open(kayitAdresi(p.paket, islemler), "_blank", "noopener"); ciz(); return; }
   gonderimde = true;
   ciz();
   let hata = "";
   try {
     const r = await fetch(SUNUCU, { method: "POST", body: JSON.stringify({ paket: p.paket, islemler }), headers: { "Content-Type": "application/json", "X-Kod": kod } });
-    if (!r.ok) { hata = (await r.json()).ileti || "Kaydedilemedi, yeniden denenecek."; kodGecersiz = r.status === 401; }
+    if (!r.ok) { hata = (await r.json()).ileti || "Kaydedilemedi, yeniden denenecek."; if (r.status === 401) kodGecersiz = true; }
   } catch { hata = "İnternete ulaşılamadı, yeniden denenecek."; }
   gonderimde = false;
   ileti = hata;
   if (hata) { giden = giden.filter(x => x !== p); bekleyen = [...islemler, ...bekleyen]; }
   yaz("yz_bekleyen", bekleyen); yaz("yz_giden", giden); ciz();
-  if (bekleyen.length) kendiGonder(hata ? 30000 : 3000);
+  if (bekleyen.some(izinli)) kendiGonder(hata ? 30000 : 3000);
 }
 function gonder() {
   ileti = "";
-  bekleyen = bekleyen.flatMap(parcala);
-  let n = Math.min(bekleyen.length, 60);  // adres uzunluğu sınırlıdır; sığmayan sonraki kayda kalır
-  while (n > 1 && kayitAdresi("0".repeat(12), bekleyen.slice(0, n)).length > (kod ? 50000 : adres)) n--;
-  const L = bekleyen.slice(0, n);
-  bekleyen = bekleyen.slice(n);
+  const sira = bekleyen.flatMap(parcala), L = [];
+  for (const i of sira) if (izinli(i) && L.length < (kod ? 60 : 20) && JSON.stringify([...L, i]).length < 50000) L.push(i); else if (izinli(i)) break;
+  bekleyen = sira.filter(i => !L.includes(i));
   yolla(L);
-}
-function geriAl() {
-  bekleyen = [...giden.flatMap(p => p.islemler), ...bekleyen]; giden = [];
-  yaz("yz_bekleyen", bekleyen); yaz("yz_giden", giden); ciz();
 }
 function cubuk() {
   const c = $("#cubuk"), dugme = (ad, onclick, sinif) => e("button", { onclick, sinif }, ad);
   c.replaceChildren();
   if (ileti) c.append(e("span", {}, ileti), dugme("Kapat", () => { ileti = ""; cubuk(); }, "sade"));
-  if (kod) { if (!ileti && (bekleyen.length || giden.length)) c.append(e("span", {}, bekleyen.length || gonderimde ? "Kaydediliyor" : "Kaydedildi. Birkaç dakika içinde sayfaya gelecek.")); }
-  else if (bekleyen.length) c.append(e("span", {}, `${bekleyen.length} değişiklik kaydedilmedi`), dugme("GitHub'a gönder", gonder),
-    dugme("Vazgeç", () => { bekleyen = []; yaz("yz_bekleyen", bekleyen); ciz(); }, "sade"));
-  else if (giden.length) c.append(e("span", {}, "Gönderilen değişiklikler işleniyor"),
-    dugme("Kaydı yeniden aç", () => giden.forEach(p => open(kayitAdresi(p.paket, p.islemler), "_blank", "noopener"))), dugme("Geri al", geriAl, "sade"));
+  const bekler = gonderimde || bekleyen.some(izinli);
+  if (!ileti && (bekler || giden.length)) c.append(e("span", {}, bekler ? "Kaydediliyor" : "Kaydedildi. Birkaç dakika içinde sayfaya gelecek."));
   c.hidden = !c.childNodes.length;
 }
 
@@ -202,7 +187,6 @@ function baglantiAlani(U) {
     yaz("yz_ekleyen", kim.value.trim());
     alan.value = ""; ileti = "";
     const L = u.slice(0, 20).map(x => ({ i: "baglanti", d: donem, u: x, b: kat.value, e: kim.value.trim() }));
-    if (!kod) { yolla(L); return; }
     bekleyen.push(...L); yaz("yz_bekleyen", bekleyen); ciz(); kendiGonder(0);
   };
   const gruplar = {};
@@ -222,7 +206,7 @@ function okunacak(b) {
     bekleyen.includes(b) ? e("button", { onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
 }
 function eksik(b) {
-  if (b.baslik && b.tarih) return null;
+  if (!kod || b.baslik && b.tarih) return null;
   const f = (alan, tur, ad) => e("label", {}, ad, e("input", { type: tur, onchange: o => o.target.value && degis({ i: "tamamla", d: donem, h: b.id, [alan]: o.target.value }) }));
   return d("form", b.baslik ? null : f("baslik", "text", "Haber başlığı"), b.tarih ? null : f("tarih", "date", "Haber tarihi"));
 }
