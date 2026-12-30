@@ -35,31 +35,31 @@ class Kayit(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.yol = Path(tmp.name) / "b.db"
-        p = mock.patch.object(yb, "ILK_DONEM", "2026-11-1")  # örnek sayfa Kasım tarihli
+        p = mock.patch.object(yb, "ILK_DONEM", "2026-11")  # örnek sayfa Kasım tarihli
         p.start()
         self.addCleanup(p.stop)
 
-    def ekle(self, metin, donem="2026-11-1", getir=None, ekleyen="Asistan"):
+    def ekle(self, metin, donem="2026-11", getir=None, ekleyen="Asistan"):
         with mock.patch.object(yb, "getir", getir or (lambda u: SAYFA)):
             return yb.ekle(metin, ekleyen, donem, self.yol)
 
     def test_baglanti_yapistirmak_yeter(self):
         s = self.ekle("https://x.org/a")
         self.assertEqual((s["eklendi"], s["vardi"], s["eksik"], s["gecersiz"]), (1, 0, 0, []))
-        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)[0]
+        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)[0]
         self.assertEqual((h["baslik"], h["kaynak"], h["tarih"], h["ekleyen"]),
                          ("Brezilya & okulda yapay zekâ", "Agência Brasil", "2026-11-11", "Asistan"))
 
     def test_ilk_donemden_eski_haber_acik_doneme_tarihsiz_yazilir(self):
-        with mock.patch.object(yb, "ILK_DONEM", "2026-12-1"):
-            s = self.ekle("https://x.org/a", donem="2026-12-2")
+        with mock.patch.object(yb, "ILK_DONEM", "2026-12"):
+            s = self.ekle("https://x.org/a", donem="2026-12")
         self.assertEqual((s["eklendi"], s["eksik"], s["baska_donem"]), (1, 1, []))
-        self.assertEqual(len(yb.yukle(date(2026, 12, 16), date(2026, 12, 31), "2026-12-2", self.yol)), 1)
+        self.assertEqual(len(yb.yukle(date(2026, 12, 16), date(2026, 12, 31), "2026-12", self.yol)), 1)
 
     def test_metin_icindeki_birden_cok_baglanti(self):
         s = self.ekle("bakınız: https://x.org/a, https://x.org/b\nhttps://x.org/c.")
         self.assertEqual(s["eklendi"], 3)
-        L = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)
+        L = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)
         self.assertEqual({h["link"] for h in L}, {"https://x.org/a", "https://x.org/b", "https://x.org/c"})
 
     def test_sinir_disi_tarih_oteki_baglantiyi_dusurmez(self):
@@ -83,12 +83,12 @@ class Kayit(unittest.TestCase):
         con.execute("CREATE TABLE baglanti(link TEXT PRIMARY KEY, baslik TEXT, kaynak TEXT, tarih TEXT, donem TEXT, ekleyen TEXT, eklendi TEXT)")
         con.execute("INSERT INTO baglanti VALUES('https://e.org','Eski','e','2026-11-02','2026-11-1','','2026-11-02')")
         con.commit(); con.close()
-        oku = lambda: {h["link"]: h.get("bolum") or "" for h in yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)}
+        oku = lambda: {h["link"]: h.get("bolum") or "" for h in yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)}
         self.assertEqual(oku(), {"https://e.org": ""})
         with mock.patch.object(yb, "getir", lambda u: SAYFA):
-            yb.ekle("https://x.org/a", "", "2026-11-1", self.yol, bolum="kisa_sirketler")
+            yb.ekle("https://x.org/a", "", "2026-11", self.yol, bolum="kisa_sirketler")
             with self.assertRaises(ValueError):
-                yb.ekle("https://x.org/b", "", "2026-11-1", self.yol, bolum="yok")
+                yb.ekle("https://x.org/b", "", "2026-11", self.yol, bolum="yok")
         self.assertEqual(oku(), {"https://e.org": "", "https://x.org/a": "kisa_sirketler"})
 
     def test_ayni_haber_izleme_ekleriyle_bir_kez(self):
@@ -97,30 +97,30 @@ class Kayit(unittest.TestCase):
         self.assertEqual((s["eklendi"], s["vardi"]), (0, 1))
 
     def test_haber_kendi_tarihinin_donemine_duser(self):
-        s = self.ekle("https://x.org/a", donem="2026-12-2")
-        self.assertEqual(s["baska_donem"], ["1-15 Kasım 2026"])
-        self.assertEqual(yb.yukle(date(2026, 12, 16), date(2026, 12, 31), "2026-12-2", self.yol), [])
+        s = self.ekle("https://x.org/a", donem="2026-12")
+        self.assertEqual(s["baska_donem"], ["Kasım 2026"])
+        self.assertEqual(yb.yukle(date(2026, 12, 16), date(2026, 12, 31), "2026-12", self.yol), [])
 
     def test_akla_yatkin_olmayan_tarih_haberi_kaybetmez(self):
         for i, t in enumerate(("2020-11-10", "2031-01-01")):
             s = self.ekle(f"https://x.org/{i}", getir=lambda u: SAYFA.replace("2026-11-10", t))
             self.assertEqual((s["eksik"], s["baska_donem"]), (1, []))
-        self.assertEqual(len(yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)), 2)
+        self.assertEqual(len(yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)), 2)
 
     def test_acilmayan_sayfa_kaybolmaz(self):
         def hata(u):
             raise yb.Acilmadi("403")
         s = self.ekle("https://x.org/a", getir=hata)
         self.assertEqual((s["eklendi"], s["eksik"]), (1, 1))
-        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)[0]
+        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)[0]
         self.assertEqual((h["baslik"], h["tarih"]), ("", ""))
         yb.tamamla(h["link"], baslik="Elle", tarih="2026-11-03", yol=self.yol)
-        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)[0]
+        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)[0]
         self.assertEqual((h["baslik"], h["tarih"]), ("Elle", "2026-11-03"))
 
     def test_acilmayan_sayfada_adresteki_tarih(self):
         self.ekle("https://x.org/2026/11/12/a", getir=mock.Mock(side_effect=yb.Acilmadi("403")))
-        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol)[0]
+        h = yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol)[0]
         self.assertEqual(h["tarih"], "2026-11-12")
 
     def test_baglanti_yoksa(self):
@@ -136,7 +136,7 @@ class Kayit(unittest.TestCase):
     def test_sil(self):
         self.ekle("https://x.org/a")
         yb.sil("https://x.org/a", self.yol)
-        self.assertEqual(yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11-1", self.yol), [])
+        self.assertEqual(yb.yukle(date(2026, 11, 1), date(2026, 11, 15), "2026-11", self.yol), [])
 
 
 if __name__ == "__main__":

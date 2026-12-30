@@ -38,9 +38,13 @@ def donem_verisi(donem: str, haberler: list[dict]) -> dict:
     veri = rapor.yukle(donem)
     maddeler = [{**m, "kaynak": re.sub(r" ve \d+ kaynak daha$", "", m["kaynak"]), "konu": onem.konu(m["baslik"], "modeller" if m["bolum"] == "kisa_sirketler" and rapor.model_haberi(m["baslik"]) else m["bolum"])} for m in veri["maddeler"]]
     raporda = {rapor.kimlik(m["link"]): m["id"] for m in maddeler}
-    liste = [_haber(h, raporda) for h in secim.gorunen(haberler)]
+    sil = secim.silinen(donem)
+    silinmis = lambda h: any(rapor.kimlik(l) in sil for l in {h["link"], *h["linkler"]})
+    liste = [_haber(h, raporda) for h in secim.gorunen(haberler, silinmis)]
+    # Kimlik, silinirken yazılan kimliktir: temsilci bağlantı sonradan değişse de "Geri al" çalışır
+    silinenler = [{**_haber(h, raporda), "id": next(k for k in map(rapor.kimlik, [h["link"], *h["linkler"]]) if k in sil)} for h in haberler if h["cevrildi"] and silinmis(h)] if sil else []
     return {"donem": donem, "ad": rapor.donem_adi(donem), "ozet": veri.get("ozet", ""), "gostergeler": veri.get("gostergeler") or [{} for _ in range(5)], "maddeler": maddeler,
-            "baglantilar": baglantilar(donem, raporda), "haberler": liste, "ceviri_bekleyen": sum(not h["cevrildi"] for h in secim.secilen(haberler))}
+            "baglantilar": baglantilar(donem, raporda), "haberler": liste, "silinenler": silinenler, "ceviri_bekleyen": sum(not h["cevrildi"] for h in secim.secilen(haberler))}
 
 
 def uret(cikti: Path, bugun: date | None = None, aday=None) -> None:

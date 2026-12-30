@@ -174,7 +174,7 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "", gostergeler: lis
             _yaz(_p(doc, 4, 8, bagli=True), alt_baslik, GOVDE_F, 11, egik=True, renk=GRI)
 
     kapak = _tablo(doc, 1, 1, renk=BORDO, kalinlik=4).cell(0, 0)
-    _yaz(_hucre(kapak, 300, 340, BORDO), "ENSTİTÜ SOSYAL · 15 GÜNLÜK BÜLTEN", BASLIK_F, 9, True, renk=ZEMIN)
+    _yaz(_hucre(kapak, 300, 340, BORDO), "ENSTİTÜ SOSYAL · AYLIK BÜLTEN", BASLIK_F, 9, True, renk=ZEMIN)
     _yaz(_p(kapak, 8, 2), "Dünyadan: Yapay Zekâ Gündemi", BASLIK_F, 26, True, renk="FFFFFF")
     _yaz(_p(kapak), f"{ad}  ·  Önemli başlıklar, göstergeler ve haberler", BASLIK_F, 11.5, renk=ZEMIN)
 

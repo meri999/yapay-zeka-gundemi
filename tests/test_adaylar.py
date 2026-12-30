@@ -24,9 +24,10 @@ class HepsiCevrili(dict):
 
 class Adaylar(unittest.TestCase):
     def setUp(self):
-        p = mock.patch.object(adaylar.ceviri, "yukle", return_value=HepsiCevrili())
-        p.start()
-        self.addCleanup(p.stop)
+        for p in (mock.patch.object(adaylar.ceviri, "yukle", return_value=HepsiCevrili()),
+                  mock.patch.object(adaylar.secim, "yukle", return_value={})):  # gerçek seçim testi etkilemesin
+            p.start()
+            self.addCleanup(p.stop)
 
     def test_benzerler_birlesir(self):
         s = self.dunya([], turkce=pd.DataFrame([
@@ -43,7 +44,7 @@ class Adaylar(unittest.TestCase):
         df = pd.DataFrame(L, columns=["source", "title", "link", "published", "topics", "day", "anahtar", "dil"])
         kayit = [{"baslik": b, "link": f"https://y/{i}", "kurum": k, "tarih": "2026-12-03T00:00:00+00:00"} for i, (b, k) in enumerate(yayin)]
         with mock.patch.object(adaylar.dunya, "yukle", return_value=df), mock.patch.object(adaylar.yayin, "yukle", return_value=kayit):
-            return adaylar.adaylar("2026-12-1")
+            return adaylar.adaylar("2026-12")
 
     def test_turkce_haberler_ayni_listede_etiketli(self):
         t = pd.DataFrame([haber("Tidal yapay zekâ üretimi şarkıları siliyor", "2026-12-05", "https://t/1"),

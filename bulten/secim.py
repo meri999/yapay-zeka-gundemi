@@ -2,7 +2,7 @@
 
 Program adayları daraltır, ajan niteliğe göre seçer; sayfada yalnız seçilenler görünür. Seçim yapılmamış dönemde her
 bölümün önem sırasındaki ilk haberleri gösterilir. `link`, `kaynak` ve `tarih` daha kurumsal bir kaynak bulunduğunda yazılır.
-Seçilecek adaylar: python -m bulten.secim 2026-12-1"""
+Seçilecek adaylar: python -m bulten.secim 2026-12"""
 import json
 import re
 import sys
@@ -10,9 +10,10 @@ import sys
 from .config import VERI
 
 YOL = VERI / "secim.json"
-SINIR = {"basliklar": 10, "haberler": 10}  # sayfadaki en çok haber
-KISA_SINIR = 8  # 05'in her alt başlığında
-HAVUZ, HAVUZ_TURKCE = 60, 15  # ajanın okuyacağı aday: bölüm başına ilk 60 ve ardından gelen, birden çok kaynaklı 15 Türkçe haber
+SILINEN = VERI / "silinen.json"  # sayfada "Sil" denen haberler: {dönem: [kimlik]}; haberin kendisi veride kalır
+SINIR = {"basliklar": 20, "haberler": 20}  # sayfadaki en çok haber
+KISA_SINIR = 16  # 05'in her alt başlığında
+HAVUZ, HAVUZ_TURKCE = 120, 30  # ajanın okuyacağı aday: bölüm başına ilk 120 ve ardından gelen, birden çok kaynaklı 30 Türkçe haber
 
 
 def sinir(bolum: str) -> int:
@@ -44,11 +45,24 @@ def secilen(liste: list[dict]) -> list[dict]:
     return sorted((h for h in liste if "secim" in h), key=lambda h: h["secim"])
 
 
-def gorunen(liste: list[dict]) -> list[dict]:
-    """Sayfadaki haberler: seçim varsa seçilenler, yoksa her bölümün ilk haberleri. Çevrilmemiş haber görünmez."""
+def silinen(donem: str) -> set[str]:
+    return set(json.loads(SILINEN.read_text(encoding="utf-8")).get(donem, [])) if SILINEN.exists() else set()
+
+
+def sil(donem: str, kimlik: str, geri: bool = False) -> None:
+    """Haberi sayfadaki listeden kaldırır; `geri` listeye döndürür."""
+    if not re.fullmatch(r"[0-9a-f]{10}", kimlik):
+        raise ValueError("Haber bulunamadı.")
+    veri = json.loads(SILINEN.read_text(encoding="utf-8")) if SILINEN.exists() else {}
+    veri[donem] = sorted(silinen(donem) - {kimlik} if geri else silinen(donem) | {kimlik})
+    SILINEN.write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+
+
+def gorunen(liste: list[dict], gizli=lambda h: False) -> list[dict]:
+    """Sayfadaki haberler: seçim varsa seçilenler, yoksa her bölümün ilk haberleri. Çevrilmemiş ve silinmiş (`gizli`) haber görünmez."""
     out, say = [], {}
     for h in secilen(liste) or liste:
-        if h["cevrildi"] and say.get(h["bolum"], 0) < sinir(h["bolum"]):
+        if h["cevrildi"] and not gizli(h) and say.get(h["bolum"], 0) < sinir(h["bolum"]):
             say[h["bolum"]] = say.get(h["bolum"], 0) + 1
             out.append(h)
     return out

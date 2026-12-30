@@ -6,7 +6,7 @@ from pathlib import Path
 
 from bulten import rapor as yr
 
-DONEM = "2026-12-1"
+DONEM = "2026-12"
 
 
 class YzRaporTest(unittest.TestCase):
@@ -35,25 +35,24 @@ class YzRaporTest(unittest.TestCase):
             self.maddeler()
 
     def test_aralik(self):
-        self.assertEqual(yr.aralik("2026-11-1"), (date(2026, 11, 1), date(2026, 11, 15)))
-        self.assertEqual(yr.aralik("2026-11-2"), (date(2026, 11, 16), date(2026, 11, 30)))
-        self.assertEqual(yr.aralik("2027-02-2"), (date(2027, 2, 16), date(2027, 2, 28)))
-        for d in ("2026-12", "2026-12-3", "2026-13-1"):
+        self.assertEqual(yr.aralik("2026-11"), (date(2026, 11, 1), date(2026, 11, 30)))
+        self.assertEqual(yr.aralik("2027-02"), (date(2027, 2, 1), date(2027, 2, 28)))
+        for d in ("2026", "2026-12-1", "2026-13"):
             with self.assertRaises(ValueError):
                 yr.aralik(d)
 
-    def test_donemler_araligin_ilk_yarisindan_baslar(self):
-        self.assertEqual(yr.donemler(date(2026, 12, 22)), ["2026-12-2", "2026-12-1"])
-        self.assertEqual(yr.donemler(date(2026, 12, 15))[0], "2026-12-1")
-        self.assertEqual(yr.donemler(date(2027, 1, 1))[:2], ["2027-01-1", "2026-12-2"])
+    def test_donemler_araliktan_baslar(self):
+        self.assertEqual(yr.donemler(date(2026, 12, 22)), ["2026-12"])
+        self.assertEqual(yr.donemler(date(2026, 12, 15))[0], "2026-12")
+        self.assertEqual(yr.donemler(date(2027, 2, 1)), ["2027-02", "2027-01", "2026-12"])
 
     def test_model_duyurusu_sirket_haberi_sayilmaz(self):
         for b in ("Anthropic launches Fable 5.2 and Mythos 5.2 ahead of IPO", "OpenAI releases GPT-6.2 to all users"):
             self.assertTrue(yr.model_haberi(b, "isgucu"))
 
     def test_donem_adi(self):
-        self.assertEqual(yr.donem_adi("2026-11-1"), "1-15 Kasım 2026")
-        self.assertEqual(yr.donem_adi("2026-12-2"), "16-31 Aralık 2026")
+        self.assertEqual(yr.donem_adi("2026-11"), "Kasım 2026")
+        self.assertEqual(yr.donem_adi("2026-12"), "Aralık 2026")
 
     def test_ekle_ve_yukle(self):
         self.assertTrue(self.ekle(1, notu="önemli"))
@@ -76,7 +75,7 @@ class YzRaporTest(unittest.TestCase):
 
     def test_bozuk_dosya_korunur(self):
         self.k.mkdir()
-        for icerik in ("{bozuk", "[]", '{"donem": "2026-12-1"}'):
+        for icerik in ("{bozuk", "[]", '{"donem": "2026-12"}'):
             (self.k / f"{DONEM}.json").write_text(icerik, encoding="utf-8")
             with self.assertRaises(yr.SecimDosyasiBozuk):
                 self.ekle(1)
@@ -133,10 +132,10 @@ class YzRaporTest(unittest.TestCase):
 class Atif(unittest.TestCase):
     def test_dogrulanan_haber_acilan_yayina_atif_verir(self):
         with tempfile.TemporaryDirectory() as k:
-            yr.ekle("2026-11-2", "x", "https://a/1", "Milliyet ve 3 kaynak daha", "2026-11-30", "haberler", klasor=Path(k), asil_baslik="X")
-            id_ = yr.yukle("2026-11-2", Path(k))["maddeler"][0]["id"]
-            yr.dogrula("2026-11-2", id_, "https://b/1", "Engadget", "2026-11-24", klasor=Path(k))
-            m = yr.yukle("2026-11-2", Path(k))["maddeler"][0]
+            yr.ekle("2026-11", "x", "https://a/1", "Milliyet ve 3 kaynak daha", "2026-11-30", "haberler", klasor=Path(k), asil_baslik="X")
+            id_ = yr.yukle("2026-11", Path(k))["maddeler"][0]["id"]
+            yr.dogrula("2026-11", id_, "https://b/1", "Engadget", "2026-11-24", klasor=Path(k))
+            m = yr.yukle("2026-11", Path(k))["maddeler"][0]
         self.assertEqual((m["kaynak"], m["tarih"], m["asil_kaynak"], m["asil_baslik"], m["durum"]),
                          ("Engadget", "2026-11-24", "https://b/1", "", "doğrulandı"))
 

@@ -210,7 +210,7 @@ def ekle(metin: str, ekleyen: str, donem: str, yol: Path | None = None, bolum: s
             if n and not (b["baslik"] and b["tarih"]):
                 sonuc["eksik"] += 1
             if n and b["tarih"] and not bas <= (g := date.fromisoformat(b["tarih"])) <= bit:
-                sonuc["baska_donem"].append(donem_adi(f"{g:%Y-%m}-{1 if g.day <= 15 else 2}"))
+                sonuc["baska_donem"].append(donem_adi(f"{g:%Y-%m}"))
     sonuc["vardi"] = len(tumu) - sonuc["fazla"] - sonuc["eklendi"]
     sonuc["baska_donem"] = sorted(set(sonuc["baska_donem"]))
     return sonuc

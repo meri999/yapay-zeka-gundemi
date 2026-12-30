@@ -1,4 +1,4 @@
-"""15 günlük "Dünyadan: Yapay Zekâ Gündemi" raporu için haber seçimi (data/rapor/YYYY-AA-1.json ve YYYY-AA-2.json).
+"""Aylık "Dünyadan: Yapay Zekâ Gündemi" raporu için haber seçimi (data/rapor/YYYY-AA.json).
 
 Sayfa yalnız "aday" ekler. Asıl kaynak açılıp kontrol edilince durum şu komutla değişir:
     python -m bulten.rapor dogrula <donem> <id> <asıl kaynak adresi> <yayının adı> <YYYY-AA-GG>
@@ -25,7 +25,7 @@ from .ortak import tr_lower
 
 KLASOR = VERI / "rapor"
 
-ILK_DONEM = "2026-12-1"  # sayfadaki ilk dönem: 1-15 Aralık 2026 (kullanıcının 23 Aralık 2026 kararı; Kasım verisi data/ içinde durur)
+ILK_DONEM = "2026-12"  # sayfadaki ilk dönem: Aralık 2026 (kullanıcının 23 Aralık 2026 kararı; Kasım verisi data/ içinde durur)
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 GOSTERGELER = "Dünyadan göstergeler"  # 03, haber seçimiyle dolmaz
@@ -66,24 +66,22 @@ class SecimDosyasiBozuk(Exception):
 
 
 def aralik(donem: str) -> tuple[date, date]:
-    """Dönemin ilk ve son günü: "2026-11-1" 1-15 Kasım, "2026-11-2" 16-30 Kasım."""
-    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-[12]", donem):
+    """Dönemin ilk ve son günü: "2026-11" 1-30 Kasım."""
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", donem):
         raise ValueError(f"Geçersiz dönem: {donem}")
-    yil, ay, yari = map(int, donem.split("-"))
-    if yari == 1:
-        return date(yil, ay, 1), date(yil, ay, 15)
-    return date(yil, ay, 16), date(yil, ay, calendar.monthrange(yil, ay)[1])
+    yil, ay = map(int, donem.split("-"))
+    return date(yil, ay, 1), date(yil, ay, calendar.monthrange(yil, ay)[1])
 
 
 def donem_adi(donem: str) -> str:
-    bas, bit = aralik(donem)
-    return f"{bas.day}-{bit.day} {AYLAR[bas.month - 1]} {bas.year}"
+    bas, _ = aralik(donem)
+    return f"{AYLAR[bas.month - 1]} {bas.year}"
 
 
 def donemler(bugun: date, n: int = 1000) -> list[str]:
-    """İçinde bulunulan dönemden ilk sayıya kadar geriye dönemler."""
-    sira = (bugun.year * 12 + bugun.month - 1) * 2 + (bugun.day > 15)
-    L = [f"{s // 24}-{s % 24 // 2 + 1:02d}-{s % 2 + 1}" for s in range(sira, sira - n, -1)]
+    """İçinde bulunulan aydan ilk sayıya kadar geriye aylar."""
+    sira = bugun.year * 12 + bugun.month - 1
+    L = [f"{s // 12}-{s % 12 + 1:02d}" for s in range(sira, sira - n, -1)]
     return [d for d in L if d >= ILK_DONEM]
 
 

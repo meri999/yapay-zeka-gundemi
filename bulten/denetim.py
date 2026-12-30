@@ -1,6 +1,6 @@
 """Eksik denetimi: çok kaynakta geçen ama sayfada görünmeyen konular ve çeviri bekleyen önemli haberler.
 
-python -m bulten.denetim 2026-12-1 [bölüm başına sayı]"""
+python -m bulten.denetim 2026-12 [bölüm başına sayı]"""
 import re
 import sys
 
@@ -59,7 +59,8 @@ if __name__ == "__main__":
     donem, sinir = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 10
     depo.ac()
     liste = adaylar.adaylar(donem)
-    gosterilen = {h["link"] for h in sayfa.donem_verisi(donem, liste)["haberler"]}
+    v = sayfa.donem_verisi(donem, liste)
+    gosterilen = {h["link"] for h in v["haberler"] + v["silinenler"]}  # kullanıcının sildiği haber eksik sayılmaz
     acik = [h for h in liste if h["link"] in gosterilen]
     df = dunya.yukle(*rapor.aralik(donem), dunya.DB)
     kayitlar, basliklar = [(r.title, r.source, r.link) for r in df.itertuples()], [h["asil_baslik"] or h["baslik"] for h in acik]

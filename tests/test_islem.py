@@ -7,7 +7,7 @@ from unittest import mock
 
 import pandas as pd
 
-from bulten import baglanti, depo, dunya, islem, rapor, sayfa
+from bulten import baglanti, depo, dunya, islem, rapor, sayfa, secim
 
 D = rapor.donemler(date.today())[0]
 GUN = rapor.aralik(D)[0].isoformat()
@@ -27,7 +27,7 @@ class Islem(unittest.TestCase):
         self.k = Path(t.name)
         for nesne, ad, deger in ((rapor, "KLASOR", self.k / "rapor"), (baglanti, "DB", self.k / "b.db"), (dunya, "DB", self.k / "d.db"),
                                  (islem, "ISLENEN", self.k / "i.json"), (sayfa, "ISLENEN", self.k / "i.json"),
-                                 (depo, "ONBELLEK", self.k), (depo, "VERI", self.k), (baglanti, "getir", mock.Mock(side_effect=baglanti.Acilmadi("x")))):
+                                 (secim, "SILINEN", self.k / "s.json"), (depo, "ONBELLEK", self.k), (depo, "VERI", self.k), (baglanti, "getir", mock.Mock(side_effect=baglanti.Acilmadi("x")))):
             p = mock.patch.object(nesne, ad, deger)
             p.start()
             self.addCleanup(p.stop)
@@ -39,6 +39,21 @@ class Islem(unittest.TestCase):
         self.assertEqual(self.isle({"i": "ekle", "h": rapor.kimlik(ESKI), "b": "haberler"}), "1 değişiklik işlendi.")
         m, = rapor.yukle(D)["maddeler"]
         self.assertEqual((m["link"], m["kaynak"], m["metin"], m["tarih"], m["asil_baslik"]), (LINK, "Reuters", "Kısa.", GUN, "New rule"))
+
+    def test_15_gunluk_donemden_kalan_degisiklik_ayina_yazilir(self):
+        for n, yari in enumerate("12"):
+            self.isle({"i": "baglanti", "d": f"{D}-{yari}", "u": f"https://y.org/{yari}", "e": "A"}, paket=f"eski0{n}")
+        self.assertEqual({b["donem"] for b in baglanti.yukle(*rapor.aralik(D), D)}, {D})
+        self.assertEqual(len(sayfa.baglantilar(D, {})), 2)
+
+    def test_haber_sil_ve_geri_al(self):
+        k, H2 = rapor.kimlik(ESKI), {**H, "link": "https://z.org/1", "linkler": ["https://z.org/1"]}
+        gorunen = lambda: [[h["id"] for h in sayfa.donem_verisi(D, [H, H2])[a]] for a in ("haberler", "silinenler")]
+        self.assertEqual(self.isle({"i": "haber_sil", "h": k}), "1 değişiklik işlendi.")
+        self.assertEqual(gorunen(), [[rapor.kimlik("https://z.org/1")], [k]])
+        self.assertIn("0 değişiklik", self.isle({"i": "haber_sil", "h": "../x"}, paket="p00002"))
+        self.isle({"i": "haber_geri", "h": k}, paket="p00003")
+        self.assertEqual(gorunen(), [[rapor.kimlik(LINK), rapor.kimlik("https://z.org/1")], []])
 
     def test_ayni_paket_iki_kez_islenmez(self):
         i = {"i": "ekle", "h": rapor.kimlik(LINK), "b": "haberler"}

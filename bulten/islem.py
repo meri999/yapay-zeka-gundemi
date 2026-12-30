@@ -5,7 +5,7 @@ import json
 import re
 from datetime import date
 
-from . import adaylar, baglanti, rapor
+from . import adaylar, baglanti, rapor, secim
 from .sayfa import ISLENEN
 
 YETKILI = {"OWNER", "MEMBER", "COLLABORATOR"}
@@ -44,7 +44,7 @@ def _haber_bul(donem: str, kimlik: str, aday) -> dict:
 
 def _uygula(i: dict, aday) -> str:
     m = lambda a, n=300: str(i.get(a) or "")[:n]
-    ad, donem = m("i"), m("d")
+    ad, donem = m("i"), re.sub(r"^(\d{4}-\d\d)-[12]$", r"\1", m("d"))  # 15 günlük dönemden kalan değişiklik ayına yazılır
     if donem not in rapor.donemler(date.today()):
         raise ValueError("Dönem bulunamadı.")
     if ad == "ekle":
@@ -71,6 +71,8 @@ def _uygula(i: dict, aday) -> str:
              f"{s['eksik']} haberin başlığı ya da tarihi okunamadı." if s["eksik"] else "",
              "Geçerli bir bağlantı bulunamadı." if not s["eklendi"] and not s["vardi"] else ""]
         return " ".join(filter(None, L))
+    elif ad in ("haber_sil", "haber_geri"):
+        secim.sil(donem, m("h"), geri=ad == "haber_geri")
     elif ad in ("tamamla", "baglanti_sil"):
         link = next((b["link"] for b in baglanti.yukle(*rapor.aralik(donem), donem) if rapor.kimlik(b["link"]) == m("h")), None)
         if link is None:
