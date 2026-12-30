@@ -20,7 +20,7 @@ import requests
 
 from . import kaynak
 from .config import ONBELLEK
-from .rapor import BOLUMLER, ILK_DONEM, aralik, donem_adi
+from .rapor import BOLUMLER, ILK_DONEM, aralik, donem_adi, donem_bul
 
 DB = ONBELLEK / "baglanti.db"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; yapay-zeka-gundemi/0.1)", "Accept-Language": "tr,en;q=0.8"}
@@ -210,7 +210,7 @@ def ekle(metin: str, ekleyen: str, donem: str, yol: Path | None = None, bolum: s
             if n and not (b["baslik"] and b["tarih"]):
                 sonuc["eksik"] += 1
             if n and b["tarih"] and not bas <= (g := date.fromisoformat(b["tarih"])) <= bit:
-                sonuc["baska_donem"].append(donem_adi(f"{g:%Y-%m}"))
+                sonuc["baska_donem"].append(donem_adi(donem_bul(g)))
     sonuc["vardi"] = len(tumu) - sonuc["fazla"] - sonuc["eklendi"]
     sonuc["baska_donem"] = sorted(set(sonuc["baska_donem"]))
     return sonuc

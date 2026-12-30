@@ -1,7 +1,7 @@
 """Yapay Zekâ Raporu: başlıkların Türkçesi. `data/ceviri.json`: {özgün başlık: Türkçe başlık}.
 
 Çeviriyi ajan yazar, program üretmez; çevrilmemiş başlık sayfada görünmez, sayısı bildirilir.
-Bekleyenleri önem sırasıyla listelemek için: python -m bulten.ceviri 2026-12-2 [bölüm başına sayı]"""
+Bekleyenleri önem sırasıyla listelemek için: python -m bulten.ceviri 2026-12 [bölüm başına sayı]"""
 import json
 import sys
 

@@ -23,7 +23,7 @@ class Word(unittest.TestCase):
     def test_bolumler_sirayla_ve_secimler(self):
         L = [madde(i, b) for i, b in enumerate(yr.BOLUMLER)]
         t, adres = metin(word.docx_uret("2026-11", L))
-        self.assertIn("Kasım 2026", t)
+        self.assertIn("15 Kasım-15 Aralık", t)
         yerler = [t.index(x) for x in ("01  Bu dönem", "02  Önemli başlıklar", "03  Dünya", "04  Dönemin h", "05  Kısa")]
         self.assertEqual(yerler, sorted(yerler))
         self.assertNotIn("Dönemin modelleri", t)

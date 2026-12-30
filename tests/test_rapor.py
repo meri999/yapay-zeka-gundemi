@@ -35,24 +35,24 @@ class YzRaporTest(unittest.TestCase):
             self.maddeler()
 
     def test_aralik(self):
-        self.assertEqual(yr.aralik("2026-11"), (date(2026, 11, 1), date(2026, 11, 30)))
-        self.assertEqual(yr.aralik("2027-02"), (date(2027, 2, 1), date(2027, 2, 28)))
+        self.assertEqual(yr.aralik("2026-11"), (date(2026, 11, 15), date(2026, 12, 14)))
+        self.assertEqual(yr.aralik("2026-12"), (date(2026, 12, 15), date(2027, 1, 14)))
         for d in ("2026", "2026-12-1", "2026-13"):
             with self.assertRaises(ValueError):
                 yr.aralik(d)
 
     def test_donemler_araliktan_baslar(self):
-        self.assertEqual(yr.donemler(date(2026, 12, 22)), ["2026-12"])
-        self.assertEqual(yr.donemler(date(2026, 12, 15))[0], "2026-12")
-        self.assertEqual(yr.donemler(date(2027, 2, 1)), ["2027-02", "2027-01", "2026-12"])
+        self.assertEqual(yr.donemler(date(2026, 12, 22)), ["2026-12", "2026-11"])
+        self.assertEqual(yr.donemler(date(2026, 12, 14)), ["2026-11"])
+        self.assertEqual(yr.donemler(date(2027, 1, 14)), ["2026-12", "2026-11"])
 
     def test_model_duyurusu_sirket_haberi_sayilmaz(self):
         for b in ("Anthropic launches Fable 5.2 and Mythos 5.2 ahead of IPO", "OpenAI releases GPT-6.2 to all users"):
             self.assertTrue(yr.model_haberi(b, "isgucu"))
 
     def test_donem_adi(self):
-        self.assertEqual(yr.donem_adi("2026-11"), "Kasım 2026")
-        self.assertEqual(yr.donem_adi("2026-12"), "Aralık 2026")
+        self.assertEqual(yr.donem_adi("2026-11"), "15 Kasım-15 Aralık")
+        self.assertEqual(yr.donem_adi("2026-12"), "15 Aralık-15 Ocak")
 
     def test_ekle_ve_yukle(self):
         self.assertTrue(self.ekle(1, notu="önemli"))

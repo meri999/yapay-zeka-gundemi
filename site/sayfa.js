@@ -46,9 +46,27 @@ const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catc
 const yeniKimlik = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, "0")).join("");
 
 /* ---------- değişiklikler: önce bu tarayıcıda birikir, tek kayıtla GitHub'a gider */
-const ayi = i => ({ ...i, d: String(i.d).replace(/^(\d{4}-\d\d)-[12]$/, "$1") });  // 15 günlük dönemden kalan değişiklikler
+/* 15 günlük dönemden kalan değişiklikler: ayın ilk yarısı önceki ayın 15'inde başlayan dönemdedir */
+const ayi = i => {
+  const m = /^(\d{4})-(\d\d)-([12])$/.exec(i.d);
+  if (!m) return i;
+  const s = m[1] * 12 + +m[2] - 1 - (m[3] === "1");
+  return { ...i, d: `${Math.floor(s / 12)}-${String(s % 12 + 1).padStart(2, "0")}` };
+};
 let bekleyen = oku("yz_bekleyen", []).map(ayi), giden = oku("yz_giden", []).map(p => ({ ...p, islemler: p.islemler.map(ayi) })), ileti = "";
-let anahtar = oku("yz_anahtar", "");  // GitHub anahtarı yalnız bu tarayıcıda durur; varsa kayıt sekme açılmadan oluşur
+/* Özel linkle (…/#k=kod) açan kişinin değişiklikleri sunucuya kendiliğinden gider; kod bir kez okunur ve bu tarayıcıda kalır */
+const SUNUCU = "https://yapay-zeka-gundemi.enstitusosyal.workers.dev";
+const linkKodu = /^#k=([\w-]{16,})$/.exec(location.hash);
+if (linkKodu) { yaz("yz_kod", linkKodu[1]); history.replaceState(null, "", location.pathname); }
+const kod = linkKodu ? linkKodu[1] : oku("yz_kod", "");
+let kodGecersiz = false, gonderimde = false, sayac = 0;
+try { localStorage.removeItem("yz_anahtar"); } catch { /* gizli pencere */ }
+/* Art arda basılanlar tek kayıtta gitsin diye kısa bir süre beklenir */
+function kendiGonder(sure = 3000) {
+  if (!kod || kodGecersiz) return;
+  clearTimeout(sayac);
+  sayac = setTimeout(() => { if (bekleyen.length && !gonderimde) gonder(); }, sure);
+}
 function degis(i) {
   const son = bekleyen.at(-1);
   if (i.i === "not" && son && son.i === "not" && son.h === i.h && son.d === i.d) bekleyen.pop();
@@ -62,6 +80,7 @@ function degis(i) {
   } else bekleyen.push(i);
   yaz("yz_bekleyen", bekleyen);
   ciz();
+  kendiGonder();
 }
 /* Uzun metin tek adrese sığmaz; parçalar sunucuda uç uca eklenir */
 function parcala(i) {
@@ -76,28 +95,30 @@ function kayitAdresi(paket, islemler) {
   const k = kayit(paket, islemler);
   return `https://github.com/${A.depo}/issues/new?title=${encodeURIComponent(k.title)}&body=${encodeURIComponent(k.body)}`;
 }
-/* Anahtar varsa kaydı doğrudan oluşturur, yoksa hazır kaydı sekmede açar. Oluşmayan kaydın değişiklikleri bekleyenlere döner */
+/* Kod varsa sunucuya yollar, yoksa hazır kaydı GitHub sekmesinde açar. Gitmeyen değişiklik bekleyenlere döner ve yeniden denenir */
 async function yolla(islemler) {
   const p = { paket: yeniKimlik(), islemler, an: Date.now() };
   giden.push(p);
   yaz("yz_bekleyen", bekleyen); yaz("yz_giden", giden);
-  if (!anahtar) { open(kayitAdresi(p.paket, islemler), "_blank", "noopener"); ciz(); return; }
+  if (!kod) { open(kayitAdresi(p.paket, islemler), "_blank", "noopener"); ciz(); return; }
+  gonderimde = true;
   ciz();
   let hata = "";
   try {
-    const r = await fetch(`https://api.github.com/repos/${A.depo}/issues`, { method: "POST", body: JSON.stringify(kayit(p.paket, islemler)),
-      headers: { Authorization: `Bearer ${anahtar}`, Accept: "application/vnd.github+json" } });
-    if (!r.ok) hata = [401, 403, 404].includes(r.status) ? "GitHub anahtarı geçersiz ya da yetkisi eksik." : `GitHub kaydı oluşmadı (${r.status}).`;
-  } catch { hata = "GitHub'a ulaşılamadı."; }
-  if (!hata || !giden.includes(p)) return;
-  giden = giden.filter(x => x !== p); bekleyen = [...islemler, ...bekleyen]; ileti = hata;
+    const r = await fetch(SUNUCU, { method: "POST", body: JSON.stringify({ paket: p.paket, islemler }), headers: { "Content-Type": "application/json", "X-Kod": kod } });
+    if (!r.ok) { hata = (await r.json()).ileti || "Kaydedilemedi, yeniden denenecek."; kodGecersiz = r.status === 401; }
+  } catch { hata = "İnternete ulaşılamadı, yeniden denenecek."; }
+  gonderimde = false;
+  ileti = hata;
+  if (hata) { giden = giden.filter(x => x !== p); bekleyen = [...islemler, ...bekleyen]; }
   yaz("yz_bekleyen", bekleyen); yaz("yz_giden", giden); ciz();
+  if (bekleyen.length) kendiGonder(hata ? 30000 : 3000);
 }
 function gonder() {
   ileti = "";
   bekleyen = bekleyen.flatMap(parcala);
   let n = Math.min(bekleyen.length, 60);  // adres uzunluğu sınırlıdır; sığmayan sonraki kayda kalır
-  while (n > 1 && kayitAdresi("0".repeat(12), bekleyen.slice(0, n)).length > (anahtar ? 50000 : adres)) n--;
+  while (n > 1 && kayitAdresi("0".repeat(12), bekleyen.slice(0, n)).length > (kod ? 50000 : adres)) n--;
   const L = bekleyen.slice(0, n);
   bekleyen = bekleyen.slice(n);
   yolla(L);
@@ -110,7 +131,8 @@ function cubuk() {
   const c = $("#cubuk"), dugme = (ad, onclick, sinif) => e("button", { onclick, sinif }, ad);
   c.replaceChildren();
   if (ileti) c.append(e("span", {}, ileti), dugme("Kapat", () => { ileti = ""; cubuk(); }, "sade"));
-  if (bekleyen.length) c.append(e("span", {}, `${bekleyen.length} değişiklik kaydedilmedi`), dugme("GitHub'a gönder", gonder),
+  if (kod) { if (!ileti && (bekleyen.length || giden.length)) c.append(e("span", {}, bekleyen.length || gonderimde ? "Kaydediliyor" : "Kaydedildi. Birkaç dakika içinde sayfaya gelecek.")); }
+  else if (bekleyen.length) c.append(e("span", {}, `${bekleyen.length} değişiklik kaydedilmedi`), dugme("GitHub'a gönder", gonder),
     dugme("Vazgeç", () => { bekleyen = []; yaz("yz_bekleyen", bekleyen); ciz(); }, "sade"));
   else if (giden.length) c.append(e("span", {}, "Gönderilen değişiklikler işleniyor"),
     dugme("Kaydı yeniden aç", () => giden.forEach(p => open(kayitAdresi(p.paket, p.islemler), "_blank", "noopener"))), dugme("Geri al", geriAl, "sade"));
@@ -173,13 +195,15 @@ const satir = (h, b, U, ...yan) => d("satir", kisa(h), d("yan", ekleDugmesi(h, b
 function baglantiAlani(U) {
   const alan = e("textarea", { id: "bag", "aria-label": "Haber bağlantısı", placeholder: "https://… (birden çok bağlantı yapıştırılabilir)" });
   const kat = e("select", {}, e("option", { value: "" }, "Başlığa göre"), Object.keys(A.bolumler).map(b => e("option", { value: b }, bolumAdi(b))));
-  const kim = e("input", { value: oku("yz_ekleyen", ""), maxLength: 60 });
+  const kim = e("input", { id: "ekleyen", value: oku("yz_ekleyen", ""), maxLength: 60, oninput: o => yaz("yz_ekleyen", o.target.value) });
   const ekle = () => {
     const u = adresler(alan.value);
     if (!u.length) { ileti = "Geçerli bir bağlantı bulunamadı."; cubuk(); return; }
     yaz("yz_ekleyen", kim.value.trim());
     alan.value = ""; ileti = "";
-    yolla(u.slice(0, 20).map(x => ({ i: "baglanti", d: donem, u: x, b: kat.value, e: kim.value.trim() })));  // bağlantı beklemeden gider
+    const L = u.slice(0, 20).map(x => ({ i: "baglanti", d: donem, u: x, b: kat.value, e: kim.value.trim() }));
+    if (!kod) { yolla(L); return; }
+    bekleyen.push(...L); yaz("yz_bekleyen", bekleyen); ciz(); kendiGonder(0);
   };
   const gruplar = {};
   for (const b of U.baglantilar) (gruplar[b.ekleyen] ??= []).push(b);
@@ -187,18 +211,10 @@ function baglantiAlani(U) {
   const adlar = Object.keys(gruplar).sort((a, b) => !a - !b || a.localeCompare(b, "tr"));
   return [e("h3", {}, "Haber bağlantısı ekle"),
     d("form", alan, e("label", {}, "Kategori", kat), e("label", {}, "Ekleyen", kim), e("button", { sinif: "dolu", onclick: ekle }, "Bağlantıyı ekle")),
-    anahtarAlani(),
     adlar.length ? d("serit", `Eklenen bağlantılar (${U.baglantilar.length + U.yeni.length})`) : null,
     adlar.map(ad => [e("h3", {}, `Ekleyen: ${ad || "adı yazılmamış"} (${gruplar[ad].length})`), gruplar[ad].map(b => b.i
       ? okunacak(b)
       : [satir(b, b.bolum, U, e("button", { onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
-}
-function anahtarAlani() {
-  const kaydet = v => { anahtar = v; yaz("yz_anahtar", v); ciz(); };
-  if (anahtar) return e("details", {}, e("summary", {}, "GitHub anahtarı kayıtlı"), d("form anahtar", e("button", { onclick: () => kaydet("") }, "Anahtarı sil")));
-  const g = e("input", { type: "password", autocomplete: "off", "aria-label": "GitHub anahtarı", placeholder: "github_pat_…" });
-  return e("details", {}, e("summary", {}, "GitHub anahtarı ekle"), d("form anahtar", g, e("button", { onclick: () => g.value.trim() && kaydet(g.value.trim()) }, "Kaydet"),
-    e("a", { sinif: "dugme", target: "_blank", rel: "noopener", href: "https://github.com/settings/personal-access-tokens/new?name=yapay-zeka-gundemi&issues=write&expires_in=366" }, "Anahtar oluştur")));
 }
 /* İşlenmeyi bekleyen bağlantı, öteki haberlerin düzeninde görünür; henüz gönderilmemişse silinebilir */
 function okunacak(b) {
@@ -260,10 +276,11 @@ function raporSayfasi(U) {
 
 /* ---------- akış */
 function ciz() {
-  const y = scrollY, U = uygulanmis(), taslak = $("#bag") ? $("#bag").value : "";
+  const y = scrollY, U = uygulanmis(), taslak = $("#bag") ? $("#bag").value : "", odak = document.activeElement?.id;
   document.querySelectorAll("#sekme button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.s === gorunum)));
   $("#sayfa").replaceChildren(...(gorunum === "sec" ? secSayfasi(U) : raporSayfasi(U)).flat(9).filter(Boolean));
   if ($("#bag") && !bekleyen.some(i => i.i === "baglanti" && taslak.includes(i.u))) $("#bag").value = taslak;
+  if (["bag", "ekleyen"].includes(odak)) $("#" + odak)?.focus();  // kendiliğinden gönderim yazmayı bölmesin
   cubuk();
   scrollTo(0, y);
 }
@@ -272,6 +289,9 @@ async function ac(d) {
   donem = d;
   history.replaceState(null, "", `#${donem}/${gorunum}`);
   V = await getir(donem);
+  const burada = new Set(V.haberler.map(h => h.id));  // dönem sınırı değişmeden önce seçilen haber kendi dönemine geçer
+  bekleyen = bekleyen.map(i => i.i === "ekle" && burada.has(i.h) ? { ...i, d: donem } : i);
+  yaz("yz_bekleyen", bekleyen);
   ciz();
 }
 /* Gönderilen paket işlendiyse yerel kopyası bırakılır, sayfa yeni veriyle çizilir */
@@ -297,7 +317,7 @@ function eskiyse() {
 async function basla() {
   A = await getir("index");
   if (eskiyse()) return;
-  const [h0, g0] = location.hash.slice(1).split("/"), d0 = h0.slice(0, 7);
+  const [h0, g0] = location.hash.slice(1).split("/"), d0 = ayi({ d: h0 }).d;
   if (g0 === "rapor") gorunum = "rapor";
   donem = A.donemler.some(x => x.id === d0) ? d0 : A.donemler[0].id;
   const s = $("#donem");
@@ -307,6 +327,7 @@ async function basla() {
     gorunum = b.dataset.s; history.replaceState(null, "", `#${donem}/${gorunum}`); ciz(); scrollTo(0, 0); }));
   await ac(donem);
   await yokla();
+  kendiGonder(0);
   setInterval(() => yokla().catch(() => {}), 30000);
 }
 const hata = () => $("#sayfa").replaceChildren(e("p", { sinif: "soluk" }, "Sayfa verisi açılamadı. Yeniden deneyin."));

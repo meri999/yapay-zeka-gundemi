@@ -35,7 +35,7 @@ class Kayit(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.yol = Path(tmp.name) / "b.db"
-        p = mock.patch.object(yb, "ILK_DONEM", "2026-11")  # örnek sayfa Kasım tarihli
+        p = mock.patch.object(yb, "ILK_DONEM", "2026-10")  # örnek sayfa Kasım tarihli
         p.start()
         self.addCleanup(p.stop)
 
@@ -98,7 +98,7 @@ class Kayit(unittest.TestCase):
 
     def test_haber_kendi_tarihinin_donemine_duser(self):
         s = self.ekle("https://x.org/a", donem="2026-12")
-        self.assertEqual(s["baska_donem"], ["Kasım 2026"])
+        self.assertEqual(s["baska_donem"], ["15 Ekim-15 Kasım"])
         self.assertEqual(yb.yukle(date(2026, 12, 16), date(2026, 12, 31), "2026-12", self.yol), [])
 
     def test_akla_yatkin_olmayan_tarih_haberi_kaybetmez(self):

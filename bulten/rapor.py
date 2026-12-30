@@ -5,7 +5,6 @@ Sayfa yalnız "aday" ekler. Asıl kaynak açılıp kontrol edilince durum şu ko
     python -m bulten.rapor metin <donem> <id> "<haber metni>"
     python -m bulten.rapor ozet <donem> "<dönem özeti>"
 """
-import calendar
 import functools
 import hashlib
 import inspect
@@ -25,7 +24,7 @@ from .ortak import tr_lower
 
 KLASOR = VERI / "rapor"
 
-ILK_DONEM = "2026-12"  # sayfadaki ilk dönem: Aralık 2026 (kullanıcının 23 Aralık 2026 kararı; Kasım verisi data/ içinde durur)
+ILK_DONEM = "2026-11"  # sayfadaki ilk dönem: 15 Kasım-14 Aralık 2026
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 GOSTERGELER = "Dünyadan göstergeler"  # 03, haber seçimiyle dolmaz
@@ -66,21 +65,29 @@ class SecimDosyasiBozuk(Exception):
 
 
 def aralik(donem: str) -> tuple[date, date]:
-    """Dönemin ilk ve son günü: "2026-11" 1-30 Kasım."""
+    """Dönemin ilk ve son günü: "2026-12" 15 Aralık-14 Ocak. Ayın 15'i yalnız yeni dönemdedir, haber iki bültene girmez."""
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", donem):
         raise ValueError(f"Geçersiz dönem: {donem}")
     yil, ay = map(int, donem.split("-"))
-    return date(yil, ay, 1), date(yil, ay, calendar.monthrange(yil, ay)[1])
+    return date(yil, ay, 15), date(yil + ay // 12, ay % 12 + 1, 14)
 
 
 def donem_adi(donem: str) -> str:
-    bas, _ = aralik(donem)
-    return f"{AYLAR[bas.month - 1]} {bas.year}"
+    """Sayfada ve Word'de yazan ad: "15 Aralık-15 Ocak" (kullanıcının 30 Aralık 2026 kararı)."""
+    bas, bit = aralik(donem)
+    return f"15 {AYLAR[bas.month - 1]}-15 {AYLAR[bit.month - 1]}"
+
+
+def donem_bul(gun: date) -> str:
+    """Günün düştüğü dönem: 10 Ocak 2027 "2026-12"dedir."""
+    s = gun.year * 12 + gun.month - 1 - (gun.day < 15)
+    return f"{s // 12}-{s % 12 + 1:02d}"
 
 
 def donemler(bugun: date, n: int = 1000) -> list[str]:
-    """İçinde bulunulan aydan ilk sayıya kadar geriye aylar."""
-    sira = bugun.year * 12 + bugun.month - 1
+    """İçinde bulunulan dönemden ilk sayıya kadar geriye dönemler."""
+    yil, ay = map(int, donem_bul(bugun).split("-"))
+    sira = yil * 12 + ay - 1
     L = [f"{s // 12}-{s % 12 + 1:02d}" for s in range(sira, sira - n, -1)]
     return [d for d in L if d >= ILK_DONEM]
 

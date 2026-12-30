@@ -32,7 +32,6 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .durum { float: right; margin-left: .5rem; border: 1px solid var(--bordo); color: var(--bordo); background: #fff; font-size: .72rem; font-weight: 700; padding: .1rem .45rem; }
 .durum.tamam { background: var(--bordo); color: #fff; }
 .form { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: .6rem; align-items: end; }
-.form.anahtar { grid-template-columns: 1fr auto auto; margin-top: .6rem; }
 .form textarea { grid-column: 1 / -1; }
 .form label { font-size: .82rem; color: var(--gri); }
 .satir { display: grid; grid-template-columns: 1fr 8.5rem; gap: 1rem; align-items: center; border-bottom: 1px solid var(--acik); }
@@ -60,7 +59,7 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 #cubuk button { background: #fff; color: var(--bordo); border-color: #fff; }
 #cubuk button.sade { background: transparent; color: #fff; }
 @media (max-width: 640px) {
-  .form, .form.anahtar, .kareler { grid-template-columns: 1fr; }
+  .form, .kareler { grid-template-columns: 1fr; }
   .satir { grid-template-columns: 1fr; gap: 0; padding-bottom: .8rem; }
   .satir > .yan { padding: 0 .9rem; }
   .gostergeler { grid-template-columns: 1fr 1fr; }

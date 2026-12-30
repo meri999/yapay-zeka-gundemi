@@ -5,3 +5,5 @@ _site/
 kayitlar.json
 sonuclar.json
 data/rapor/.kilit
+.wrangler/
+.dev.vars

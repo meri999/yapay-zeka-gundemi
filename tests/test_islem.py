@@ -40,11 +40,14 @@ class Islem(unittest.TestCase):
         m, = rapor.yukle(D)["maddeler"]
         self.assertEqual((m["link"], m["kaynak"], m["metin"], m["tarih"], m["asil_baslik"]), (LINK, "Reuters", "Kısa.", GUN, "New rule"))
 
-    def test_15_gunluk_donemden_kalan_degisiklik_ayina_yazilir(self):
-        for n, yari in enumerate("12"):
-            self.isle({"i": "baglanti", "d": f"{D}-{yari}", "u": f"https://y.org/{yari}", "e": "A"}, paket=f"eski0{n}")
-        self.assertEqual({b["donem"] for b in baglanti.yukle(*rapor.aralik(D), D)}, {D})
-        self.assertEqual(len(sayfa.baglantilar(D, {})), 2)
+    def test_15_gunluk_donemden_kalan_degisiklik(self):
+        self.assertEqual([islem._eski_donem(d) for d in ("2026-12-1", "2026-12-2", "2027-01-1", "2026-12", "x")],
+                         ["2026-11", "2026-12", "2026-12", "2026-12", "x"])
+
+    def test_baska_donemdeki_haber_kendi_donemine_eklenir(self):
+        eski = rapor.donemler(date.today())[-1]
+        s = islem.isle(govde({"i": "ekle", "h": rapor.kimlik(LINK), "b": "haberler"}), lambda d: [H] if d == eski else [])
+        self.assertEqual((s, len(rapor.yukle(eski)["maddeler"])), ("1 değişiklik işlendi.", 1))
 
     def test_haber_sil_ve_geri_al(self):
         k, H2 = rapor.kimlik(ESKI), {**H, "link": "https://z.org/1", "linkler": ["https://z.org/1"]}

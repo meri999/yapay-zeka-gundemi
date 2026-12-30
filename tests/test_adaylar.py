@@ -44,7 +44,7 @@ class Adaylar(unittest.TestCase):
         df = pd.DataFrame(L, columns=["source", "title", "link", "published", "topics", "day", "anahtar", "dil"])
         kayit = [{"baslik": b, "link": f"https://y/{i}", "kurum": k, "tarih": "2026-12-03T00:00:00+00:00"} for i, (b, k) in enumerate(yayin)]
         with mock.patch.object(adaylar.dunya, "yukle", return_value=df), mock.patch.object(adaylar.yayin, "yukle", return_value=kayit):
-            return adaylar.adaylar("2026-12")
+            return adaylar.adaylar("2026-11")
 
     def test_turkce_haberler_ayni_listede_etiketli(self):
         t = pd.DataFrame([haber("Tidal yapay zekâ üretimi şarkıları siliyor", "2026-12-05", "https://t/1"),

@@ -42,12 +42,30 @@ def _haber_bul(donem: str, kimlik: str, aday) -> dict:
     return h
 
 
+def _eski_donem(d: str) -> str:
+    """15 günlük dönemden kalan değişiklik: ayın ilk yarısı önceki ayın 15'inde başlayan dönemdedir."""
+    e = re.fullmatch(r"(\d{4}-(?:0[1-9]|1[0-2]))-([12])", d)
+    return rapor.donem_bul(date.fromisoformat(f"{e[1]}-{'01' if e[2] == '1' else '15'}")) if e else d
+
+
+def _haberin_donemi(donem: str, kimlik: str, aday) -> str:
+    """Haber başka bir dönemdeyse (dönem sınırı değişmeden önce seçilmişse) o dönem."""
+    for d in dict.fromkeys([donem, *rapor.donemler(date.today())]):
+        try:
+            _haber_bul(d, kimlik, aday)
+            return d
+        except KeyError:
+            pass
+    raise KeyError(kimlik)
+
+
 def _uygula(i: dict, aday) -> str:
     m = lambda a, n=300: str(i.get(a) or "")[:n]
-    ad, donem = m("i"), re.sub(r"^(\d{4}-\d\d)-[12]$", r"\1", m("d"))  # 15 günlük dönemden kalan değişiklik ayına yazılır
+    ad, donem = m("i"), _eski_donem(m("d"))
     if donem not in rapor.donemler(date.today()):
         raise ValueError("Dönem bulunamadı.")
     if ad == "ekle":
+        donem = _haberin_donemi(donem, m("h"), aday)
         h = _haber_bul(donem, m("h"), aday)
         if not h["baslik"] or not h["tarih"]:
             raise ValueError("Başlığı ya da tarihi eksik haber rapora eklenemez.")

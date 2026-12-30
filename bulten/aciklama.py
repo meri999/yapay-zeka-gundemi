@@ -2,7 +2,7 @@
 
 Özeti ajan, haberin metnini okuyup kendi cümleleriyle yazar; program metin üretmez, özeti olmayan haber yalnız başlığıyla görünür.
 Ölçü, Kasım 2026 raporudur: 04'te 40-65, öteki bölümlerde 20-40 sözcük; kim ne yaptı, somut rakam ya da kapsam, tarih ya da çekince.
-Bekleyenleri ve ölçüye uymayanları, haber metniyle listelemek için: python -m bulten.aciklama 2026-12-2 [bölüm başına sayı]
+Bekleyenleri ve ölçüye uymayanları, haber metniyle listelemek için: python -m bulten.aciklama 2026-12 [bölüm başına sayı]
 Bütün özetleri denetlemek için: python -m bulten.aciklama denetle <dönem>"""
 import html
 import json
