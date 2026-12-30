@@ -55,7 +55,7 @@ const ayi = i => {
   return { ...i, d: `${Math.floor(s / 12)}-${String(s % 12 + 1).padStart(2, "0")}` };
 };
 let bekleyen = oku("yz_bekleyen", []).map(ayi), giden = oku("yz_giden", []).map(p => ({ ...p, islemler: p.islemler.map(ayi) })), ileti = "";
-/* Değişiklikler sunucuya kendiliğinden gider. Herkes haber bağlantısı ekler; öteki düğmeler özel linkle (…/#k=kod) açan kişide görünür. Kod bu tarayıcıda kalır */
+/* Değişiklikler sunucuya kendiliğinden gider. Herkes haber bağlantısı ekler ve eklenen bağlantıyı siler; öteki düğmeler özel linkle (…/#k=kod) açan kişide görünür. Kod bu tarayıcıda kalır */
 const SUNUCU = "https://yapay-zeka-gundemi.enstitusosyal.workers.dev";
 const linkKodu = /^#k=([\w-]{16,})$/.exec(location.hash);
 if (linkKodu) { yaz("yz_kod", linkKodu[1]); history.replaceState(null, "", location.pathname); }
@@ -63,7 +63,7 @@ const kod = linkKodu ? linkKodu[1] : oku("yz_kod", "");
 document.body.classList.toggle("misafir", !kod);
 let kodGecersiz = false, gonderimde = false, sayac = 0;
 try { localStorage.removeItem("yz_anahtar"); } catch { /* gizli pencere */ }
-const izinli = i => (kod && !kodGecersiz) || i.i === "baglanti";
+const izinli = i => (kod && !kodGecersiz) || i.i === "baglanti" || i.i === "baglanti_sil";
 /* Art arda basılanlar tek kayıtta gitsin diye kısa bir süre beklenir */
 function kendiGonder(sure = 3000) {
   clearTimeout(sayac);
@@ -200,7 +200,7 @@ function baglantiAlani(U) {
     adlar.length ? d("serit", `Eklenen bağlantılar (${U.baglantilar.length + U.yeni.length})`) : null,
     adlar.map(ad => [e("h3", {}, `Ekleyen: ${ad || "adı yazılmamış"} (${gruplar[ad].length})`), gruplar[ad].map(b => b.i
       ? okunacak(b)
-      : [satir(b, b.bolum, U, e("button", { onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
+      : [satir(b, b.bolum, U, e("button", { sinif: "acik", onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
 }
 /* Bekleyen bağlantının başlığı sunucudan hemen sorulur; okunamazsa kayıt işlenince gelir */
 const onBilgi = new Map();
@@ -218,7 +218,7 @@ async function onOku(u) {
 function okunacak(b) {
   onOku(b.u);
   return d("satir", kisa({ ...adresten(b.u), ...onBilgi.get(b.u), konu: "Okunacak" }), d("yan", e("button", { disabled: true }, "Rapora ekle"),
-    bekleyen.includes(b) ? e("button", { onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
+    bekleyen.includes(b) ? e("button", { sinif: "acik", onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
 }
 function eksik(b) {
   if (!kod || b.baslik && b.tarih) return null;

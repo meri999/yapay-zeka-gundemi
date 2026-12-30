@@ -52,9 +52,9 @@ h3 { color: var(--gri); font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .neden { background: var(--zemin); border-left: 6px solid var(--kirmizi); padding: .55rem .9rem; margin: .6rem 0 .4rem; }
 .neden b { color: var(--bordo); font-size: .9rem; margin-right: .3rem; }
 .araclar { display: grid; margin-bottom: 1rem; }
-/* Kodsuz ziyaretçi yalnız bağlantı ekler */
-.misafir .yan, .misafir .kare > button, .misafir .silinenler { display: none; }
-.misafir .satir { grid-template-columns: 1fr; }
+/* Kodsuz ziyaretçi yalnız bağlantı ekler ve eklenen bağlantıyı siler (.acik) */
+.misafir .yan:not(:has(.acik)), .misafir .yan > button:not(.acik), .misafir .kare > button, .misafir .silinenler { display: none; }
+.misafir .satir:not(:has(.acik)) { grid-template-columns: 1fr; }
 .silinenler { margin-top: 1.3rem; }
 .daha { width: 100%; margin-top: .6rem; }
 #cubuk { position: fixed; inset: auto 0 0; background: var(--bordo); color: #fff; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: center; }

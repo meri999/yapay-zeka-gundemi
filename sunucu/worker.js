@@ -1,9 +1,10 @@
 /* Sayfadaki değişiklikleri GitHub kaydına çevirir. GitHub anahtarı (GITHUB_ANAHTARI) ve erişim kodu (ERISIM_KODU) yalnız Cloudflare'de gizli değişken olarak durur. */
 const SITE = "https://meri999.github.io", DEPO = "meri999/yapay-zeka-gundemi", EN_COK = 60, BOYUT = 60000;
 const ISLEM = new Set(["ekle", "cikar", "tasi", "bolum", "not", "yaz", "baglanti", "baglanti_sil", "tamamla", "haber_sil", "haber_geri"]);
-/* Kodu olmayan ziyaretçi yalnız haber bağlantısı ekler (kullanıcının 30 Aralık 2026 kararı); alanlar tek tek denetlenip yeniden yazılır */
+/* Kodu olmayan ziyaretçi yalnız haber bağlantısı ekler ve eklenen bağlantıyı siler (kullanıcının 30 Aralık 2026 kararı); alanlar tek tek denetlenip yeniden yazılır */
 const MISAFIR_EN_COK = 20;
 function misafirIslemi(i) {
+  if (i?.i === "baglanti_sil") return /^\d{4}-\d\d$/.test(i.d) && /^[0-9a-f]{10}$/.test(i.h) ? { i: "baglanti_sil", d: i.d, h: i.h } : null;
   if (i?.i !== "baglanti" || typeof i.u !== "string" || i.u.length > 2000 || !/^https?:\/\/[^\s<>"'`]+$/i.test(i.u) || !/^\d{4}-\d\d$/.test(i.d)) return null;
   return { i: "baglanti", d: i.d, u: i.u, b: /^[a-z_]{0,20}$/.test(i.b) ? i.b : "", e: String(i.e || "").replace(/[`<>\p{C}]/gu, "").slice(0, 60) };
 }
