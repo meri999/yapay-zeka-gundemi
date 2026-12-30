@@ -40,6 +40,7 @@ function adresten(u) {
 /* Yapıştırılan metindeki adresler; tarayıcıdan "bundle.app/tr/…" gibi https:// olmadan kopyalanan da alınır */
 const adresler = m => [...new Set(m.split(/[\s<>"']+/).map(x => (/https?:\/\/.+/i.exec(x) || /^(?:www\.|(?:[a-z0-9-]+\.)+[a-z]{2,}\/).+/i.exec(x) || [])[0]).filter(Boolean)
   .map(x => /^https?:/i.test(x) ? x : "https://" + x))];
+const anaSayfa = x => { try { const p = new URL(x); return p.pathname.length < 2 && !p.search; } catch { return true; } };
 const baslikYaz = m => m.baslik || adresten(m.link).baslik || bos("Başlık bekleniyor");
 const oku = (k, y) => { try { return JSON.parse(localStorage.getItem(k)) ?? y; } catch { return y; } };
 const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* gizli pencere */ } };
@@ -184,6 +185,7 @@ function baglantiAlani(U) {
   const ekle = () => {
     const u = adresler(alan.value);
     if (!u.length) { ileti = "Geçerli bir bağlantı bulunamadı."; cubuk(); return; }
+    if (u.some(anaSayfa)) { ileti = "Bu bir sitenin ana sayfası. Haberi açıp onun bağlantısını yapıştırın."; cubuk(); return; }
     yaz("yz_ekleyen", kim.value.trim());
     alan.value = ""; ileti = "";
     const L = u.slice(0, 20).map(x => ({ i: "baglanti", d: donem, u: x, b: kat.value, e: kim.value.trim() }));
@@ -200,9 +202,22 @@ function baglantiAlani(U) {
       ? okunacak(b)
       : [satir(b, b.bolum, U, e("button", { onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
 }
+/* Bekleyen bağlantının başlığı sunucudan hemen sorulur; okunamazsa kayıt işlenince gelir */
+const onBilgi = new Map();
+async function onOku(u) {
+  if (onBilgi.has(u)) return;
+  onBilgi.set(u, {});
+  try {
+    const r = await fetch(SUNUCU, { method: "POST", body: JSON.stringify({ oku: u }), headers: { "Content-Type": "application/json", "X-Kod": kod } });
+    if (!r.ok) return;
+    const { baslik, tarih } = await r.json();
+    if (baslik) { onBilgi.set(u, { baslik, ...(tarih ? { tarih } : {}) }); ciz(); }
+  } catch { /* kayıt işlenince gelir */ }
+}
 /* İşlenmeyi bekleyen bağlantı, öteki haberlerin düzeninde görünür; henüz gönderilmemişse silinebilir */
 function okunacak(b) {
-  return d("satir", kisa({ ...adresten(b.u), konu: "Okunacak" }), d("yan", e("button", { disabled: true }, "Rapora ekle"),
+  onOku(b.u);
+  return d("satir", kisa({ ...adresten(b.u), ...onBilgi.get(b.u), konu: "Okunacak" }), d("yan", e("button", { disabled: true }, "Rapora ekle"),
     bekleyen.includes(b) ? e("button", { onclick: () => { bekleyen = bekleyen.filter(x => x !== b); yaz("yz_bekleyen", bekleyen); ciz(); } }, "Sil") : null));
 }
 function eksik(b) {
