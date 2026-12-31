@@ -28,6 +28,48 @@
    "asil_baslik": "Smart glasses, serious problem: Dutch court bans sale of Meta's AI glasses over privacy concerns",
    "eklendi": "2026-12-30T13:26:36",
    "metin": "Amsterdam mahkemesi, çevredekileri fark ettirmeden kaydedebildiği için Meta'nın kameralı gözlüklerinin satışını durdurdu. Ülkede yaşayanların görüntüleri yapay zekâ eğitiminde de kullanılamayacak. Karara uyulmazsa günde 100 bin avro ceza işleyecek; Meta itiraz edecek."
+  },
+  {
+   "id": "ed1ef6101b",
+   "baslik": "Okullarda Yapay Zekâ Kullanımına Yeni Kurallar: MEB Etik Rehber Yayımladı",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWTRSelFrRXNJZERJR2ZkS0RGUU1ZY2lzU05sVVVEcXZ0YkI0Sm0zLTVjVkJ6emZ2U1UwQ1RUd2d1TXF2MDlHM0RjeVA4b3VWS0MyZ0NCYVcyUlFIeGhGZUxyQk1WRzRGOWppV0ZIZk9Fbjh5UWtfRU9Ed3pSalJxMXhIblR3VjNaaXE4SlVSWmJ0RHpjcGIxclJYenVmeDh4ajR3eTYtUEdJLWpPUzdkdTdPOFZ4dll2?oc=5",
+   "kaynak": "ŞehirMedya",
+   "tarih": "2026-12-28",
+   "bolum": "basliklar",
+   "not": "",
+   "durum": "aday",
+   "asil_kaynak": "",
+   "asil_baslik": "",
+   "eklendi": "2026-12-31T08:43:08",
+   "metin": "Millî Eğitim Bakanlığının rehberi, öğretmen ve okul yöneticilerine yapay zekâdan doğabilecek etik riskleri önceden görmeyi anlatıyor. Riskler veri gizliliğinden intihale yedi alanda ele alınıyor. Ortaokul ve lise için on örnek senaryo da var."
+  },
+  {
+   "id": "ecd49de431",
+   "baslik": "BM paneli, yapay zekânın çocuk haklarını tehdit ettiği 10 alanı belirledi",
+   "link": "https://thenextweb.com/news/un-panel-10-ai-risks-children-rights",
+   "kaynak": "The Next Web",
+   "tarih": "2026-12-15",
+   "bolum": "basliklar",
+   "not": "",
+   "durum": "aday",
+   "asil_kaynak": "",
+   "asil_baslik": "UN report warns of AI safety risk to children’s safety",
+   "eklendi": "2026-12-31T08:43:08",
+   "metin": "BM'nin yeni raporu, yapay zekânın çocuklara zarar verebileceği 10 alanı sıralıyor. ABD'de yürütülen bir kampanya da sohbet botlarıyla etkileşimin tehlikelerine dikkat çekiyor ve daha sıkı kurallar istiyor."
+  },
+  {
+   "id": "6c0b4e3f4d",
+   "baslik": "New York'ta sohbet botları çocuklara kendini insan gibi tanıtamayacak",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56MFhmOVZ4YnhnY1lpbkJ2dENWT2lVSXVYTGd5ODVCdU40VDFDUVlsSVlBLWZKMmxuYmQtMFo4XzJYTkkta1dIaURrUjFQY0FkOTNjLUhpLWt1R2Ewc1ZpSTRic3FHREhhYk5Z?oc=5",
+   "kaynak": "CNY News",
+   "tarih": "2026-12-30",
+   "bolum": "basliklar",
+   "not": "",
+   "durum": "aday",
+   "asil_kaynak": "",
+   "asil_baslik": "New York Bans AI Chatbots From Posing as Friends to Kids",
+   "eklendi": "2026-12-31T08:43:08",
+   "metin": "New York'ta 1 Ocak 2027'de yürürlüğe girecek yasa, sohbet botlarının 18 yaş altına kendini gerçek insan gibi tanıtmasını yasaklıyor. Şirketler kullanıcının yaşını denetleyecek. Her ihlal için 25 bin dolara kadar ceza istenebilecek."
   }
  ]
 }
