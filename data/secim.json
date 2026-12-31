@@ -286,7 +286,7 @@
   },
   {
    "bolum": "basliklar",
-   "baslik": "4 State Attorneys General Want a Federal Judge In Rhode Island To Set America's AI Policy"
+   "baslik": "ABD'deki dört eyalet, önde gelen yapay zeka şirketlerine dava açtı."
   },
   {
    "bolum": "basliklar",
@@ -354,6 +354,10 @@
   },
   {
    "bolum": "haberler",
+   "baslik": "AI could increase global carbon emissions by 11% by 2040, study finds"
+  },
+  {
+   "bolum": "haberler",
    "baslik": "UNICEF is developing global criteria to evaluate how safely AI chatbots respond to children",
    "link": "https://www.unicef.org/digitalimpact/blog/unicef-developing-global-criteria-evaluate-how-safely-ai-chatbots-respond-children",
    "kaynak": "UNICEF"
@@ -376,11 +380,18 @@
   },
   {
    "bolum": "haberler",
-   "baslik": "NCPCR proposes default child-safety rules, ad bans and AI curbs for platforms"
+   "baslik": "India Proposes New Digital Safeguards for Children, Targeting Social Media and AI Platforms"
   },
   {
    "bolum": "haberler",
    "baslik": "Euro area consumers see AI benefits but worry about jobs and prices, ECB finds"
+  },
+  {
+   "bolum": "kisa_egitim",
+   "baslik": "İsmail Bayram soruşturmasında yapay zeka iddiası: Şantaj ve tehdit dosyası araştırılıyor",
+   "link": "https://www.ntv.com.tr/turkiye/pendik-anadolu-lisesi-muduru-ismail-bayramin-olumunde-iki-tutuklama-1757601",
+   "kaynak": "NTV",
+   "tarih": "2026-12-28"
   },
   {
    "bolum": "haberler",
@@ -401,6 +412,10 @@
   {
    "bolum": "kisa_bilim",
    "baslik": "AI agents can be distracted with video games, study finds"
+  },
+  {
+   "bolum": "kisa_bilim",
+   "baslik": "New medicines could reach patients faster as Prime Minister puts AI to work on drug discovery"
   },
   {
    "bolum": "kisa_bilim",
@@ -428,7 +443,7 @@
   },
   {
    "bolum": "kisa_duzenleme",
-   "baslik": "China's top legislature to weigh draft AI law at year-end session"
+   "baslik": "China submits draft AI law to top legislature for first review, Xinhua reports"
   },
   {
    "bolum": "kisa_duzenleme",
@@ -464,6 +479,10 @@
   },
   {
    "bolum": "kisa_duzenleme",
+   "baslik": "Delhi HC lays down guidelines for trial courts on use of AI in judgments, says 'Judge-in-the-Loop' mandatory"
+  },
+  {
+   "bolum": "kisa_duzenleme",
    "baslik": "Hochul Floats Wage Insurance Benefit For Workers Impacted by AI",
    "link": "https://fortune.com/2026/12/16/hochul-futureworks-ai-wage-insurance-pay-cuts-layoffs/",
    "kaynak": "Fortune"
@@ -474,11 +493,17 @@
   },
   {
    "bolum": "kisa_duzenleme",
+   "baslik": "Korea Changes Music Copyright Rules to Allow Royalties for AI-Assisted Songs After Chart-Topping Hit",
+   "link": "https://www.koreatimes.co.kr/entertainment/music/20261223/ai-assisted-songs-can-now-earn-royalties-in-korea-for-human-made-parts",
+   "kaynak": "The Korea Times"
+  },
+  {
+   "bolum": "kisa_duzenleme",
    "baslik": "Hochul Vetoes Two AI Bills Affecting Employers, Newsrooms"
   },
   {
    "bolum": "kisa_duzenleme",
-   "baslik": "US Congress ‘easily’ passes AI chip law that China vowed ‘resolute measures’ against amid Nvidia scandal:"
+   "baslik": "Trump to Let AI Chip Export-Control Bill Become Law Without His Signature"
   },
   {
    "bolum": "kisa_toplum",
@@ -487,6 +512,10 @@
   {
    "bolum": "kisa_toplum",
    "baslik": "UK regulator warns consumers against sharing bank details with AI agents"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "The Trump administration says AI so far is changing jobs, not eliminating them"
   },
   {
    "bolum": "kisa_toplum",
@@ -499,6 +528,12 @@
   {
    "bolum": "kisa_toplum",
    "baslik": "AI burnout at work: Study finds productivity can fall when employees use too many tools"
+  },
+  {
+   "bolum": "kisa_toplum",
+   "baslik": "AI jobs threat could cost Treasury £110bn in lost tax revenue, IPPR warns",
+   "link": "https://cityam.com/ai-could-blow-110bn-tax-hole-in-public-finances",
+   "kaynak": "City AM"
   },
   {
    "bolum": "kisa_toplum",
@@ -535,10 +570,6 @@
   {
    "bolum": "kisa_egitim",
    "baslik": "SIPEN 2026: one in three Senegalese students has never heard of generative AI, UN-CHK survey finds"
-  },
-  {
-   "bolum": "kisa_egitim",
-   "baslik": "Lawsuit accuses school, AI technology for gun mix-up involving a bag of Doritos"
   },
   {
    "bolum": "kisa_sirketler",
