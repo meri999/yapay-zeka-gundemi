@@ -70,6 +70,34 @@
    "asil_baslik": "New York Bans AI Chatbots From Posing as Friends to Kids",
    "eklendi": "2026-12-31T08:43:08",
    "metin": "New York'ta 1 Ocak 2027'de yürürlüğe girecek yasa, sohbet botlarının 18 yaş altına kendini gerçek insan gibi tanıtmasını yasaklıyor. Şirketler kullanıcının yaşını denetleyecek. Her ihlal için 25 bin dolara kadar ceza istenebilecek."
+  },
+  {
+   "id": "11690a3928",
+   "baslik": "OECD: Avrupa'da kadınlar iş yerinde yapay zekâyı erkeklerden az kullanıyor",
+   "link": "https://doi.org/10.1787/bebbf316-en",
+   "kaynak": "OECD",
+   "tarih": "2026-12-17",
+   "bolum": "basliklar",
+   "not": "",
+   "durum": "aday",
+   "asil_kaynak": "",
+   "asil_baslik": "Full Report: Women and AI in European workplaces",
+   "eklendi": "2026-12-31T13:29:20",
+   "metin": "OECD raporu, Avrupa'daki mesleklerin yapay zekâdan etkilenme düzeyini yedi Alman şirketinden örneklerle inceliyor. Farkın olası nedenleri arasında lisansların sınırlı dağıtılması, mesleklerin cinsiyete göre ayrışması ve yarı zamanlı çalışanların daha az eğitim alması var."
+  },
+  {
+   "id": "1acb13ee78",
+   "baslik": "BİK'ten gazete ve haber sitelerine yapay zeka kısıtlaması",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNGt4enlDcE9DVDV4cXZvNXA4V2Q1REMycDFXdUxRc1FrRGl1ZWQxWmxya3lXTHB0VFEyZk5fMXJPcktiTXdPcjZZOXFjd0R2RHd5eWxEOVNJdXByRVlRRGFHOWUtNS1iV0ZxMmxIZkd5QmlBa1F5dF9OeTZiTlJnU0oxTjFjb1NnanFsRmZkZ0RfMThKcnhRNEtDNnd2NnhlWGI1VQ?oc=5",
+   "kaynak": "TRT Haber",
+   "tarih": "2026-12-19",
+   "bolum": "basliklar",
+   "not": "",
+   "durum": "aday",
+   "asil_kaynak": "",
+   "asil_baslik": "",
+   "eklendi": "2026-12-31T13:29:20",
+   "metin": "19 Aralık'ta Resmî Gazete'de yayımlanan değişiklik, gazete ve internet haber sitelerinin yapay zekâ ya da benzeri yazılımlarla otomatik içerik üretmesini yasaklıyor. İçeriği hazırlayan çalışanın, kurumun ya da ajansın adını belirtmek de zorunlu oluyor."
   }
  ]
 }
