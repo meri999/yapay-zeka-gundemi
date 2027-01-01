@@ -23,7 +23,7 @@ const tarih = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ""); return m 
 const kucuk = s => s.toLocaleLowerCase("tr").replaceAll("ı", "i").replaceAll("â", "a").replaceAll("î", "i").replaceAll("û", "u");
 const bos = s => e("span", { sinif: "bos" }, `[${s}]`);
 const bag = (m, ad) => { const u = m.asil_kaynak || m.link; return /^https?:\/\//.test(u) ? e("a", { href: u, target: "_blank", rel: "noopener", title: m.asil_baslik || null }, ad) : ad; };
-const bolumAdi = b => { const x = A.bolumler[b]; return x.alt ? `${x.no} Kısa kısa: ${x.alt}` : `${x.no} ${x.ad}`; };
+const bolumAdi = b => { const x = A.bolumler[b]; return x.alt ? `Kısa kısa: ${x.alt}` : x.ad; };
 /* Sayfası henüz okunmamış bağlantının başlığı, kaynağı ve tarihi adresinden çıkarılır */
 function adresten(u) {
   let p;
@@ -151,22 +151,13 @@ function uygulanmis() {
   return { haberler: tumu.filter(h => !sil.has(h.id)), silinenler: tumu.filter(h => sil.has(h.id)), maddeler, baglantilar, yeni, ozet, gostergeler, ids: new Set(maddeler.map(m => m.id)) };
 }
 
-/* ---------- haber biçimleri (Word raporunun düzeni) */
-const dolu = (deger, yer) => deger ? e("span", {}, deger) : bos(yer);
+/* ---------- haber biçimleri; bültenin tasarımı burada değil Word'dedir */
 const chip = m => e("span", { sinif: "chip" }, m.konu + (m.yayin ? " · Yayın" : ""));
-const durum = m => m.durum ? e("span", { sinif: "durum" + (m.durum === "doğrulandı" ? " tamam" : "") }, m.durum) : null;
 const metin = m => m.metin ? d("metin", m.metin) : null;
 const notu = m => m.not ? d("notu", "Not: " + m.not) : null;
-const kunye = m => d("kunye", [tarih(m.tarih), m.kaynak].filter(Boolean).flatMap(x => [x, " · "]), bag(m, "Kaynak"));
-const kisa = m => d("kisa", durum(m), chip(m), e("span", { sinif: "ad" }, baslikYaz(m)), metin(m), notu(m), kunye(m));
-const kare = m => d("kare", d("tur", durum(m), m.konu + (m.yayin ? " · Yayın" : "")),
-  d("ad", m.baslik || m.link), metin(m), notu(m), kunye(m));
-const haber = m => d("haber", durum(m), d("kunye", chip(m), tarih(m.tarih)), d("ad", m.baslik || m.link), metin(m) || d("metin", bos("Haber metni yazılacak")),
-  d("neden", e("b", {}, "Neden önemli?"), dolu(m.neden, "Yazılacak")), notu(m), d("kunye", "Kaynak: ", m.kaynak, `, ${tarih(m.tarih)}. `, bag(m, "Bağlantı")));
-const bolum = (no, ad, alt) => [e("h2", {}, e("span", { sinif: "no" }, no), ad), alt ? d("alt", alt) : null];
-const BASLIK = { basliklar: () => bolum("02", A.bolumler.basliklar.ad), haberler: () => bolum("04", A.bolumler.haberler.ad, "Dönemin toplum açısından önemli gelişmeleri."),
-  kisa: () => bolum("05", A.bolumler.kisa_toplum.ad, "Dönemin öteki gelişmeleri, konulara göre.") };
-const kapak = () => d("kapak", d("ust", "ENSTİTÜ SOSYAL · AYLIK BÜLTEN"), e("h1", {}, "Dünyadan: Yapay Zekâ Gündemi"), d("ay", V.ad + " · Önemli başlıklar, göstergeler ve haberler"));
+const kunye = m => d("kunye", [tarih(m.tarih), m.kaynak].filter(Boolean).flatMap(x => [x, " · "]), bag(m, "Kaynak"), m.durum === "doğrulandı" ? " · Doğrulandı" : null);
+const kisa = m => d("kisa", chip(m), e("span", { sinif: "ad" }, baslikYaz(m)), metin(m), notu(m), kunye(m));
+const baslikSatiri = (ad, sayi) => e("h2", {}, ad, sayi === undefined ? null : e("span", { sinif: "sayi" }, ` (${sayi})`));
 
 /* ---------- Haber seç */
 function ekleDugmesi(h, b, U) {
@@ -177,8 +168,9 @@ function ekleDugmesi(h, b, U) {
 const silDugmesi = (h, U) => e("button", { disabled: U.ids.has(h.id) || !!(h.madde && U.ids.has(h.madde)), onclick: () => degis({ i: "haber_sil", d: donem, h: h.id }) }, "Sil");
 const satir = (h, b, U, ...yan) => d("satir", kisa(h), d("yan", ekleDugmesi(h, b, U), ...yan));
 
+let bagAcik = false;
 function baglantiAlani(U) {
-  const alan = e("textarea", { id: "bag", "aria-label": "Haber bağlantısı", placeholder: "https://… (birden çok bağlantı yapıştırılabilir)" });
+  const alan = e("textarea", { id: "bag", oninput: () => { bagAcik = true; }, "aria-label": "Haber bağlantısı", placeholder: "https://… (birden çok bağlantı yapıştırılabilir)" });
   const kat = e("select", {}, e("option", { value: "" }, "Başlığa göre"), Object.keys(A.bolumler).map(b => e("option", { value: b }, bolumAdi(b))));
   const kim = e("input", { id: "ekleyen", value: oku("yz_ekleyen", ""), maxLength: 60, oninput: o => yaz("yz_ekleyen", o.target.value) });
   const ekle = () => {
@@ -194,9 +186,9 @@ function baglantiAlani(U) {
   for (const b of U.baglantilar) (gruplar[b.ekleyen] ??= []).push(b);
   for (const y of U.yeni) (gruplar[y.e] ??= []).push(y);
   const adlar = Object.keys(gruplar).sort((a, b) => !a - !b || a.localeCompare(b, "tr"));
-  return [e("h3", {}, "Haber bağlantısı ekle"),
-    d("form", alan, e("label", {}, "Kategori", kat), e("label", {}, "Ekleyen", kim), e("button", { sinif: "dolu", onclick: ekle }, "Bağlantıyı ekle")),
-    adlar.length ? d("serit", `Eklenen bağlantılar (${U.baglantilar.length + U.yeni.length})`) : null,
+  return [e("details", { sinif: "baglanti", open: bagAcik, ontoggle: o => { if (o.target.isConnected) bagAcik = o.target.open; } }, e("summary", {}, "Haber bağlantısı ekle"),
+    d("form", alan, e("label", {}, "Bölüm", kat), e("label", {}, "Ekleyen", kim), e("button", { sinif: "dolu", onclick: ekle }, "Bağlantıyı ekle"))),
+    adlar.length ? baslikSatiri("Eklenen bağlantılar", U.baglantilar.length + U.yeni.length) : null,
     adlar.map(ad => [e("h3", {}, `Ekleyen: ${ad || "adı yazılmamış"} (${gruplar[ad].length})`), gruplar[ad].map(b => b.i
       ? okunacak(b)
       : [satir(b, b.bolum, U, e("button", { onclick: () => degis({ i: "baglanti_sil", d: donem, h: b.id }) }, "Sil")), eksik(b)])])];
@@ -228,12 +220,10 @@ function taranan(U) {
   const s = kucuk(ara).split(/\s+/).filter(Boolean);
   const L = U.haberler.filter(h => { const b = kucuk(h.baslik); return s.every(x => b.includes(x)); });
   const out = [];
-  let son = "";
-  for (const [b, x] of Object.entries(A.bolumler)) {
+  for (const b of Object.keys(A.bolumler)) {
     const l = L.filter(h => h.bolum === b);
     if (!l.length) continue;
-    if (x.ad !== son) { son = x.ad; out.push(BASLIK[x.alt ? "kisa" : b]()); }
-    if (x.alt) out.push(d("serit", x.alt));
+    out.push(baslikSatiri(bolumAdi(b)));
     const k = donem + b, n = kac[k] || ILK;
     out.push(l.slice(0, n).map(h => satir(h, b, U, silDugmesi(h, U))));
     if (l.length > n) out.push(e("button", { sinif: "daha", onclick: () => { kac[k] = n + ILK; ciz(); } }, "Daha fazla göster"));
@@ -242,7 +232,7 @@ function taranan(U) {
 }
 function secSayfasi(U) {
   const kutu = d("", ...taranan(U));
-  return [kapak(), baglantiAlani(U), e("h3", {}, "Taranan haberler"),
+  return [baglantiAlani(U),
     e("input", { type: "search", value: ara, placeholder: "Başlıkta ara", "aria-label": "Başlıkta ara",
       oninput: o => { ara = o.target.value; kutu.replaceChildren(...taranan(uygulanmis()).flat(9).filter(Boolean)); } }),
     V.ceviri_bekleyen ? e("p", { sinif: "soluk" }, `Çeviri bekleyen haber: ${V.ceviri_bekleyen}`) : null, kutu,
@@ -250,35 +240,31 @@ function secSayfasi(U) {
       d("yan", e("button", { onclick: () => degis({ i: "haber_geri", d: donem, h: h.id }) }, "Geri al"))))) : null];
 }
 
-/* ---------- Rapor */
+/* ---------- Rapor: haber listesi; bölüm menüsü haberi raporda tutup yerini değiştirir, "Çıkar" rapordan kaldırır */
+const acik = new Set();
+const bolumMenusu = m => e("select", { id: "b-" + m.id, "aria-label": "Bölüm: " + m.baslik, onchange: o => degis({ i: "bolum", d: donem, h: m.id, b: o.target.value }) },
+  Object.keys(A.bolumler).map(b => e("option", { value: b, selected: b === m.bolum }, bolumAdi(b))));
 const cikarDugmesi = m => e("button", { onclick: () => degis({ i: "cikar", d: donem, h: m.id }) }, "Çıkar");
-const tasiDugmesi = m => e("button", { onclick: () => degis({ i: "bolum", d: donem, h: m.id, b: "basliklar" }) }, "Önemli başlıklara taşı");
+const raporSatiri = m => d("satir", d("kisa",
+  m.metin || m.not ? e("details", { open: acik.has(m.id), ontoggle: o => { if (o.target.isConnected) acik[o.target.open ? "add" : "delete"](m.id); } },
+    e("summary", { sinif: "ad" }, baslikYaz(m)), metin(m), notu(m)) : d("ad", baslikYaz(m)), kunye(m)), d("yan", bolumMenusu(m), cikarDugmesi(m)));
 function raporSayfasi(U) {
-  const yazBolum = (b, f, sar) => {
-    const L = U.maddeler.filter(m => m.bolum === b);
-    if (!L.length) return d("metin", bos("Haber seçilmedi"));
-    if (b !== "basliklar") return L.map(m => d("satir", f(m), d("yan", tasiDugmesi(m), cikarDugmesi(m))));
-    return d(sar, L.map(m => { const x = f(m); x.append(cikarDugmesi(m)); return x; }));
-  };
-  const p = U.ozet.split("\n").filter(x => x.trim());
   const islenmemis = [...giden.flatMap(x => x.islemler), ...bekleyen].filter(i => i.d === donem).length;
   return [d("araclar", e("a", { sinif: "dugme dolu", href: `word/${donem}_yapay-zeka-gundemi_taslak.docx?${encodeURIComponent(A.uretildi)}`, download: `${donem}_yapay-zeka-gundemi_taslak.docx` },
       "Word olarak indir" + (islenmemis ? ` (${islenmemis} değişiklik henüz işlenmedi)` : ""))),
-    kapak(), bolum("01", "Bu dönem ne oldu?"), d("ozet", p.length ? p.map(x => e("p", {}, x)) : bos("Dönemin özeti yazılacak")),
-    BASLIK.basliklar(), yazBolum("basliklar", kare, "kareler"),
-    bolum("03", "Dünyadan göstergeler"), d("gostergeler", U.gostergeler.map(g => d("", d("deger", dolu(g.deger, "Değer")), dolu(g.ad, "Gösterge"),
-      d("kunye", dolu(g.donem, "dönem · önceki değer"), e("br"), e("b", {}, dolu(g.kaynak, "kaynak")))))),
-    BASLIK.haberler(), yazBolum("haberler", haber), BASLIK.kisa(),
-    Object.entries(A.bolumler).filter(([b, x]) => x.alt && U.maddeler.some(m => m.bolum === b)).map(([b, x]) => [d("serit", x.alt), yazBolum(b, kisa)])];
+    U.maddeler.length ? null : e("p", { sinif: "soluk" }, "Haber seçilmedi."),
+    Object.keys(A.bolumler).map(b => [b, U.maddeler.filter(m => m.bolum === b)]).filter(([, L]) => L.length)
+      .map(([b, L]) => [baslikSatiri(bolumAdi(b), L.length), L.map(raporSatiri)])];
 }
 
 /* ---------- akış */
 function ciz() {
   const y = scrollY, U = uygulanmis(), taslak = $("#bag") ? $("#bag").value : "", odak = document.activeElement?.id;
   document.querySelectorAll("#sekme button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.s === gorunum)));
+  $("#sekme [data-s=rapor]").textContent = `Rapor (${U.maddeler.length})`;
   $("#sayfa").replaceChildren(...(gorunum === "sec" ? secSayfasi(U) : raporSayfasi(U)).flat(9).filter(Boolean));
   if ($("#bag") && !bekleyen.some(i => i.i === "baglanti" && taslak.includes(i.u))) $("#bag").value = taslak;
-  if (["bag", "ekleyen"].includes(odak)) $("#" + odak)?.focus();  // kendiliğinden gönderim yazmayı bölmesin
+  if (["bag", "ekleyen"].includes(odak) || odak?.startsWith("b-")) $("#" + odak)?.focus();  // kendiliğinden gönderim yazmayı bölmesin
   cubuk();
   scrollTo(0, y);
 }
