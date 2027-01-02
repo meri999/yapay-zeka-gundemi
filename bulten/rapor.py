@@ -31,11 +31,11 @@ GOSTERGELER = "Dünyadan göstergeler"  # 02, haber seçimiyle dolmaz
 _KISA = "Kısa Kısa Gelişmeler"
 BOLUMLER = {
     "haberler": {"no": "03", "ad": "Dönemin öne çıkan haberleri", "alt": "", "hedef": 8},
-    "kisa_egitim": {"no": "05", "ad": _KISA, "alt": "Çocuk, aile ve eğitim", "hedef": None},
-    "kisa_calisma": {"no": "05", "ad": _KISA, "alt": "Çalışma hayatı ve ekonomi", "hedef": None},
-    "kisa_kultur": {"no": "05", "ad": _KISA, "alt": "Kültür, medya ve bilgi", "hedef": None},
-    "kisa_hukuk": {"no": "05", "ad": _KISA, "alt": "Hukuk ve güvenlik", "hedef": None},
-    "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilim, sağlık ve çevre", "hedef": None},
+    "kisa_egitim": {"no": "04", "ad": _KISA, "alt": "Çocuk, aile ve eğitim", "hedef": None},
+    "kisa_calisma": {"no": "04", "ad": _KISA, "alt": "Çalışma hayatı ve ekonomi", "hedef": None},
+    "kisa_kultur": {"no": "04", "ad": _KISA, "alt": "Kültür, medya ve bilgi", "hedef": None},
+    "kisa_hukuk": {"no": "04", "ad": _KISA, "alt": "Hukuk ve güvenlik", "hedef": None},
+    "kisa_bilim": {"no": "04", "ad": _KISA, "alt": "Bilim, sağlık ve çevre", "hedef": None},
 }
 ESKI_BOLUMLER = {"basliklar", "modeller", "kisa_duzenleme", "kisa_toplum", "kisa_sirketler"}  # 2 Ocak 2027'de kalktı (yeni_bolum)
 
