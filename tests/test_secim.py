@@ -49,3 +49,5 @@ class Secim(unittest.TestCase):
                     secim.kaydet("2026-12", bozuk, L, yol)
             self.assertEqual(yol.read_text(encoding="utf-8"), once)
             self.assertEqual(sorted(secim.yukle(yol)), ["2026-12", "2027-01"])
+            secim.kaydet("2026-12", [{"bolum": "kisa_toplum", "baslik": "3"}], L, yol)  # kalkan alt başlığın adıyla gelen seçim
+            self.assertEqual(secim.yukle(yol)["2026-12"][0]["bolum"], "kisa_kultur")

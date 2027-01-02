@@ -62,7 +62,7 @@ class YzRaporTest(unittest.TestCase):
 
     def test_ayni_link_iki_kez(self):
         self.assertTrue(self.ekle(1))
-        self.assertFalse(self.ekle(1, bolum="kisa_toplum"))
+        self.assertFalse(self.ekle(1, bolum="kisa_kultur"))
         self.assertEqual(len(self.maddeler()), 1)
 
     def test_gecersiz_girdi(self):
@@ -82,20 +82,23 @@ class YzRaporTest(unittest.TestCase):
             self.assertEqual((self.k / f"{DONEM}.json").read_text(encoding="utf-8"), icerik)
 
     def test_tasi_bolum_icinde(self):
-        self.ekle(1); self.ekle(2, bolum="kisa_sirketler"); self.ekle(3)
+        self.ekle(1); self.ekle(2, bolum="kisa_calisma"); self.ekle(3)
         ids = {m["baslik"]: m["id"] for m in self.maddeler()}
         yr.tasi(DONEM, ids["Haber 3"], -1, self.k)
         sira = lambda b: [m["baslik"] for m in self.maddeler() if m["bolum"] == b]
         self.assertEqual(sira("haberler"), ["Haber 3", "Haber 1"])
-        self.assertEqual(sira("kisa_sirketler"), ["Haber 2"])
+        self.assertEqual(sira("kisa_calisma"), ["Haber 2"])
         yr.tasi(DONEM, ids["Haber 3"], -1, self.k)
         self.assertEqual(sira("haberler"), ["Haber 3", "Haber 1"])
 
     def test_kaldirilan_bolumun_haberi_kaybolmaz(self):
-        self.ekle(1, bolum="kisa_sirketler")
+        self.ekle(1, bolum="kisa_calisma")
         yol = next(Path(self.k).glob("*.json"))
-        yol.write_text(yol.read_text(encoding="utf-8").replace("kisa_sirketler", "modeller"), encoding="utf-8")
-        self.assertEqual([m["bolum"] for m in yr.yukle(yol.stem, self.k)["maddeler"]], ["kisa_sirketler"])
+        yol.write_text(yol.read_text(encoding="utf-8").replace("kisa_calisma", "kisa_toplum"), encoding="utf-8")
+        self.assertEqual([m["bolum"] for m in yr.yukle(yol.stem, self.k)["maddeler"]], ["kisa_kultur"])
+        self.ekle(2, bolum="kisa_duzenleme")  # eski sayfada bekleyen seçim
+        yr.guncelle(DONEM, self.maddeler()[0]["id"], bolum="kisa_sirketler", klasor=self.k)
+        self.assertTrue(all(m["bolum"] in yr.BOLUMLER for m in self.maddeler()))
 
     def test_guncelle_ve_cikar(self):
         self.ekle(1); self.ekle(2)
@@ -116,15 +119,21 @@ class YzRaporTest(unittest.TestCase):
         for baslik, beklenen in [
             ("Brazil's education ministry limits AI by age", "kisa_egitim"),
             ("Okullarda yapay zekâ yasası kabul edildi", "kisa_egitim"),
-            ("Yapay zekâ modellerinin eğitiminde telif davası", "kisa_duzenleme"),
-            ("Meta, yapay zekâ eğitimi için 20 milyon kitap taradı", "kisa_toplum"),
+            ("Yapay zekâ modellerinin eğitiminde telif davası", "kisa_kultur"),
+            ("Meta, yapay zekâ eğitimi için 20 milyon kitap taradı", "kisa_kultur"),
             ("Gençlere yapay zekâ eğitimi", "kisa_egitim"),
             ("University researchers discover new protein with AI", "kisa_bilim"),
-            ("11 EU countries urge copyright rules", "kisa_duzenleme"),
-            ("Anthropic halka arzda 81 milyar dolar topladı", "kisa_sirketler"),
-            ("OpenAI yeni modelini tanıttı", "kisa_sirketler"),
+            ("11 EU countries urge copyright rules", "kisa_kultur"),
+            ("Anthropic halka arzda 81 milyar dolar topladı", "kisa_calisma"),
+            ("OpenAI yeni modelini tanıttı", "kisa_calisma"),
             ("Scientists use AI to design proteins", "kisa_bilim"),
-            ("Bambaşka bir şey", "kisa_toplum"),
+            ("Kaliforniya, 16 yaş altına yapay zekâlı oyuncakları yasaklıyor", "kisa_egitim"),
+            ("Hemşireler yapay zekâya karşı greve gitti", "kisa_calisma"),
+            ("BİK'ten gazete ve haber sitelerine yapay zekâ kuralı", "kisa_kultur"),
+            ("Çin yapay zekâ yasa taslağını görüşüyor", "kisa_hukuk"),
+            ("Google'ın iki modelinin kopyaları çalındı", "kisa_hukuk"),
+            ("Yapay zekâ karbon salımını artırabilir", "kisa_bilim"),
+            ("Bambaşka bir şey", "kisa_kultur"),
         ]:
             self.assertEqual(yr.bolum_oner(baslik), beklenen, baslik)
 

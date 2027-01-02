@@ -93,7 +93,7 @@ _KONULAR = [(ad, re.compile(d, re.I)) for ad, d in (
     ("Kültür ve telif", r"\b(copyright|music|song|artist|author|publisher|telif|müzi|şarkı|sanat|direitos autorais|urheber)"),
     ("Mahremiyet", r"\b(privacy|personal data|mahremiyet|kişisel veri|privacidad|datenschutz)|隐私|dữ liệu"),
 )]
-_BOLUM_KONUSU = {"kisa_egitim": "Eğitim", "kisa_duzenleme": "Düzenleme", "kisa_sirketler": "Piyasa", "kisa_bilim": "Bilim", "modeller": "Model"}
+_BOLUM_KONUSU = {"kisa_egitim": "Eğitim", "kisa_calisma": "Ekonomi", "kisa_kultur": "Kültür ve medya", "kisa_hukuk": "Hukuk ve güvenlik", "kisa_bilim": "Bilim", "modeller": "Model"}
 
 
 def konu(b: str, bolum: str = "") -> str:
@@ -101,4 +101,6 @@ def konu(b: str, bolum: str = "") -> str:
     for ad, desen in _KONULAR:
         if desen.search(b):
             return ad
+    if bolum == "kisa_hukuk" and karar(b):
+        return "Düzenleme"
     return _BOLUM_KONUSU.get(bolum) or ("Düzenleme" if karar(b) else "Toplum")

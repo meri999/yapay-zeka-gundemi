@@ -88,6 +88,7 @@ def kaydet(donem: str, secim: list[dict], liste: list[dict], yol=None) -> int:
     rapor.aralik(donem)
     bilinen, hata, say = {b: i for i, h in enumerate(liste) for b in h["basliklar"]}, [], {}
     gorulen = set()
+    secim = [{**s, "bolum": rapor.bolum_oner(s.get("baslik", ""))} if s.get("bolum") in rapor.ESKI_BOLUMLER else s for s in secim]  # kalkan alt başlık adı
     for s in secim:
         b = s.get("baslik", "")
         if s.get("bolum") not in rapor.BOLUMLER:

@@ -110,7 +110,7 @@ class Adaylar(unittest.TestCase):
         for b, k in (("MEC proíbe IA nas escolas", "Eğitim"), ("New York bans AI chatbot toys", "Çocuk ve güvenlik"),
                      ("SAP weighs cutting 10000 jobs", "İşgücü"), ("Tidal yapay zekâ müziklerini yasakladı", "Kültür ve telif"),
                      ("AB yeni yasayı kabul etti", "Düzenleme")):
-            self.assertEqual(adaylar.onem.konu(b, "kisa_duzenleme"), k)
+            self.assertEqual(adaylar.onem.konu(b, "kisa_hukuk"), k)
 
     def test_yayinlar_haber_listesinde_etiketli_yer_alir(self):
         s = self.dunya([("Parents reject AI bedtime stories", "2026-12-14", k, "cocuk") for k in "ABC"],
@@ -165,7 +165,7 @@ class Adaylar(unittest.TestCase):
                         ("Ministry limits classroom chatbots", "2026-12-02", "A", "egitim"),
                         ("Chipmaker shares slump after weak guidance", "2026-12-03", "A", "isgucu")])
         self.assertEqual([(h["bolum"], h["baslik"].split()[0]) for h in s],
-                         [("basliklar", "Ministry"), ("basliklar", "Researchers"), ("basliklar", "Chipmaker"), ("kisa_sirketler", "OpenAI")])
+                         [("basliklar", "Ministry"), ("basliklar", "Researchers"), ("basliklar", "Chipmaker"), ("kisa_calisma", "OpenAI")])
 
     def test_bolum_icinde_tarih_degil_onem_belirler(self):
         s = self.dunya([("Parents worry over chatbot toys", "2026-12-14", "A", "cocuk"),

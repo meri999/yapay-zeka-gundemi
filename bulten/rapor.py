@@ -32,32 +32,51 @@ _KISA = "Kısa Kısa Gelişmeler"
 BOLUMLER = {
     "basliklar": {"no": "02", "ad": "Önemli başlıklar", "alt": "", "hedef": 4},
     "haberler": {"no": "04", "ad": "Dönemin haberleri", "alt": "", "hedef": 4},
-    "kisa_duzenleme": {"no": "05", "ad": _KISA, "alt": "Düzenleme ve hukuk", "hedef": None},
-    "kisa_toplum": {"no": "05", "ad": _KISA, "alt": "Toplum ve gündelik hayat", "hedef": None},
-    "kisa_egitim": {"no": "05", "ad": _KISA, "alt": "Eğitim", "hedef": None},
-    "kisa_sirketler": {"no": "05", "ad": _KISA, "alt": "Şirketler", "hedef": None},
-    "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilimde yapay zekâ", "hedef": None},
+    "kisa_egitim": {"no": "05", "ad": _KISA, "alt": "Çocuk, aile ve eğitim", "hedef": None},
+    "kisa_calisma": {"no": "05", "ad": _KISA, "alt": "Çalışma hayatı ve ekonomi", "hedef": None},
+    "kisa_kultur": {"no": "05", "ad": _KISA, "alt": "Kültür, medya ve bilgi", "hedef": None},
+    "kisa_hukuk": {"no": "05", "ad": _KISA, "alt": "Hukuk ve güvenlik", "hedef": None},
+    "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilim, sağlık ve çevre", "hedef": None},
 }
+ESKI_BOLUMLER = {"modeller", "kisa_duzenleme", "kisa_toplum", "kisa_sirketler"}  # 2 Ocak 2027'de kalktı; haberi başlığına göre yeni yerine geçer
 
-# Bölüm önerisi: ilk eşleşen kazanır
+# 05'in alt başlığı "haber kimin hayatına dokunuyor?" sorusuyla bulunur: yasa ve şirket haberi önce konusuna gider,
+# genel nitelikte olan hukuk ve güvenlik haberi "Hukuk ve güvenlik"te kalır. İlk eşleşen kazanır; "konu:" onem.konu etiketidir.
+_KATEGORI = [(b, set(filter(None, k.split("|"))), re.compile(r"(?<!\w)(?:" + d + ")")) for b, k, d in [
+    ("kisa_bilim", "", r"scientist|protein|physic|mathemat|theorem|bilim insan|matemati|fizik|teorem|discover|keşfe|nobel|conjecture|sanısı|biyoloji|biolog"),
+    ("kisa_egitim", "Eğitim|Çocuk ve güvenlik", r"parent|famil|youth|young people|teenage|aile|ebeveyn|gençler|genç kız|veliler|meb\b|milli eğitim|akademide"),
+    ("kisa_calisma", "İşgücü", r"strike\b|unions?\b|nurses|grev|sendika|hemşire|meslek|iş gücü|işgücü|"
+                     r"iş kay|işini kaybed|işveren|ihracatı"),
+    ("kisa_kultur", "Kültür ve telif", r"copyright|telif|newspaper|news (?:site|outlet|publisher)|journalis|misinformation|disinformation|fake citation|films?\b|movie|"
+                    r"hollywood|books?\b|gazete|haber site|basın|medya|içerik lisans|yanlış bilgi|dezenformasyon|uydurma (?:kaynak|atıf)|"
+                    r"sinema|kitap|kitab|yazarlar|new york times|wikipedia|vikipedi"),
+    ("kisa_bilim", "Sağlık", r"researchers|climate|carbon|emission|energy|electricity|water use|doctor|cancer|disease|iklim|karbon|enerji|elektrik|"
+                   r"kanser|hastalık|doktor|hekim|tıp|tıbb"),
+    ("kisa_hukuk", "Mahremiyet", r"regulat|laws?\b|lawmaker|legislat|ai act|court|lawsuit|sues?\b|bans?\b|senate|hack|cyber|breach|stolen|fraud|scam|"
+                   r"deepfake|security|safety|police|military|yasa|düzenleme|yönetmelik|mahkeme|dava|kanun|komisyon|siber|saldırı|sızdır|"
+                   r"çalındı|dolandır|güvenlik|güvenli|polis|askeri|askerî|savunma|şifre|meclis|kongre|tasarı|bildirge|insan hakları|human rights|parliament|congress"),
+]]
+
+# Haberin türü (model duyurusu, piyasa haberi, öteki): 02 ile 04 önerisinde kullanılır, bölüm adı değildir. İlk eşleşen kazanır
 _ONERI = [(b, d and re.compile(r"(?<!\w)(?:" + d + ")")) for b, d in [
     ("modeller", r"yeni (?:yapay zek[aâ] )?model|new (?:ai )?model|modelini (?:tanıt|duyur|yayım)|"
                  r"(?:launch|release|unveil)\w* (?:\S+ ){0,3}model|"
                  r"(?:launch|release|unveil|introduc)\w* (?:\S+ ){0,2}(?:gpt|gemini|claude|fable|opus|sonnet|qwen|llama|grok|"
                  r"deepseek|mistral)\S*"),
-    ("kisa_bilim", r"scientist|researchers|protein|physic|mathemat|theorem|bilim insan|matemati|fizik|teorem|"
+    ("bilim", r"scientist|researchers|protein|physic|mathemat|theorem|bilim insan|matemati|fizik|teorem|"
                    r"discover|keşfe|nobel"),
-    ("kisa_egitim", None),  # konu etiketi "Eğitim" olan haber (onem.konu)
-    ("kisa_duzenleme", r"regulat|laws?\b|lawmaker|legislat|copyright|ai act|court|lawsuit|sues?\b|bans?\b|senate|"
+    ("egitim", None),  # konu etiketi "Eğitim" olan haber (onem.konu)
+    ("duzenleme", r"regulat|laws?\b|lawmaker|legislat|copyright|ai act|court|lawsuit|sues?\b|bans?\b|senate|"
                        r"yasa|düzenleme|yönetmelik|telif|mahkeme|dava|kanun|komisyon"),
-    ("kisa_sirketler", r"halka arz|ipo\b|shares|stocks?\b|revenue|valuation|earnings|investors?|funding|acqui|ceo\b|"
+    ("piyasa", r"halka arz|ipo\b|shares|stocks?\b|revenue|valuation|earnings|investors?|funding|acqui|ceo\b|"
                        r"hisse|gelir|yatırım|değerleme|borsa|nasdaq|milyar dolar"),
 ]]
 _MODEL_EGITIMI = re.compile(
     r"model\w* eğit|eğitim\w* veri|ön eğitim|önceden eğit|"
     r"^(?=.*yapay zek[aâ]\w* eğitim)(?=.*(?:telif|kitap|kitab|eser|durdurul|arama geçmiş|sohbet geçmiş|epic games|anthropic|\bmeta\b))"
     r"(?!.*(?:okul|öğrenci|öğretmen|üniversite))")  # yapay zekânın eğitilmesi, okul eğitimi değil
-_ANAHTAR = {"kural": "kisa_duzenleme", "modeller": "modeller", "bilim": "kisa_bilim", "duzenleme": "kisa_duzenleme"}
+_ANAHTAR = {"egitim": "kisa_egitim", "cocuk": "kisa_egitim", "isgucu": "kisa_calisma", "kural": "kisa_hukuk", "duzenleme": "kisa_hukuk",
+            "bilim": "kisa_bilim", "modeller": "kisa_calisma"}
 
 
 class SecimDosyasiBozuk(Exception):
@@ -92,25 +111,37 @@ def donemler(bugun: date, n: int = 1000) -> list[str]:
     return [d for d in L if d >= ILK_DONEM]
 
 
-def _oner(baslik: str, anahtar: str) -> str:
+def _tur(baslik: str, anahtar: str) -> str:
     t = tr_lower(baslik)
     egitim = onem.konu(baslik) == "Eğitim" and not _MODEL_EGITIMI.search(t)
     for metin in (t, t.replace("ı", "i")):  # İngilizce başlıkta noktasız ı sorunu
         for bolum, desen in _ONERI:
             if desen.search(metin) if desen else egitim:
                 return bolum
-    return _ANAHTAR.get(anahtar, "kisa_toplum")
+    return "modeller" if anahtar == "modeller" else ""
 
 
 def model_haberi(baslik: str, anahtar: str = "") -> bool:
-    """Model duyurusu mu? Raporda ayrı bölümü yoktur (kullanıcının 22 Aralık 2026 kararı); Şirketler bölümünde durur."""
-    return _oner(baslik, anahtar) == "modeller"
+    """Model duyurusu mu? Raporda ayrı bölümü yoktur (kullanıcının 22 Aralık 2026 kararı); "Çalışma hayatı ve ekonomi"ye önerilir."""
+    return _tur(baslik, anahtar) == "modeller"
+
+
+def sirket_haberi(baslik: str, anahtar: str = "") -> bool:
+    """Model duyurusu ya da borsa ve yatırım haberi: 04'e önerilmez."""
+    return _tur(baslik, anahtar) in ("modeller", "piyasa")
 
 
 def bolum_oner(baslik: str, anahtar: str = "") -> str:
-    """Başlığa göre rapor bölümü önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
-    b = _oner(baslik, anahtar)
-    return "kisa_sirketler" if b == "modeller" else b
+    """Başlığa göre 05'in alt başlığını önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
+    if model_haberi(baslik, anahtar):
+        return "kisa_calisma"
+    t, konu = tr_lower(baslik), onem.konu(baslik)
+    if konu == "Eğitim" and _MODEL_EGITIMI.search(t):
+        konu = None
+    for bolum, konular, desen in _KATEGORI:
+        if konu in konular or desen.search(t) or desen.search(t.replace("ı", "i")):  # İngilizce başlıkta noktasız ı sorunu
+            return bolum
+    return "kisa_calisma" if sirket_haberi(baslik, anahtar) else _ANAHTAR.get(anahtar, "kisa_kultur")
 
 
 def kimlik(link: str) -> str:
@@ -143,8 +174,8 @@ def yukle(donem: str, klasor=None) -> dict:
     try:
         veri = json.loads(yol.read_text(encoding="utf-8"))
         for m in veri["maddeler"]:
-            if m["bolum"] == "modeller":  # kaldırılan bölümün haberi kaybolmaz
-                m["bolum"] = "kisa_sirketler"
+            if m["bolum"] in ESKI_BOLUMLER:  # kaldırılan bölümün haberi kaybolmaz
+                m["bolum"] = bolum_oner(m["baslik"])
         if not all(m["id"] and m["link"] and m["bolum"] in BOLUMLER and _ALANLAR <= m.keys() for m in veri["maddeler"]):
             raise ValueError("eksik alan")
     except (ValueError, KeyError, TypeError) as e:
@@ -191,6 +222,8 @@ def ekle(donem, baslik, link, kaynak, tarih, bolum, notu="", klasor=None, asil_b
     baslik, link = " ".join((baslik or "").split()), _adres(link)
     if not baslik:
         raise ValueError("Başlık boş olamaz.")
+    if bolum in ESKI_BOLUMLER:  # eski sayfada yapılmış, henüz işlenmemiş seçim
+        bolum = bolum_oner(baslik)
     if bolum not in BOLUMLER:
         raise ValueError(f"Bilinmeyen bölüm: {bolum}")
     veri = yukle(donem, klasor)
@@ -228,12 +261,12 @@ def tasi(donem, id, yon: int, klasor=None) -> None:
 
 @_kilitli
 def guncelle(donem, id, bolum=None, notu=None, klasor=None) -> None:
-    if bolum is not None and bolum not in BOLUMLER:
+    if bolum is not None and bolum not in BOLUMLER and bolum not in ESKI_BOLUMLER:
         raise ValueError(f"Bilinmeyen bölüm: {bolum}")
     veri = yukle(donem, klasor)
     m = _bul(veri, id)
     if bolum is not None:
-        m["bolum"] = bolum
+        m["bolum"] = bolum_oner(m["baslik"]) if bolum in ESKI_BOLUMLER else bolum
     if notu is not None:
         m["not"] = notu.strip()
     _yaz(donem, veri, klasor)

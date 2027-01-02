@@ -132,9 +132,9 @@ function uygulanmis() {
   for (const i of [...giden.flatMap(p => p.islemler), ...bekleyen]) {
     if (i.d !== donem) continue;
     const s = maddeler.findIndex(m => m.id === i.h), m = maddeler[s];
-    if (i.i === "ekle" && haber.has(i.h) && !m) maddeler.push({ ...haber.get(i.h), bolum: i.b, not: "", durum: "aday" });
+    if (i.i === "ekle" && haber.has(i.h) && !m) maddeler.push({ ...haber.get(i.h), bolum: A.bolumler[i.b] ? i.b : haber.get(i.h).bolum, not: "", durum: "aday" });
     else if (i.i === "cikar" && m) maddeler.splice(s, 1);
-    else if (i.i === "bolum" && m) m.bolum = i.b;
+    else if (i.i === "bolum" && m) m.bolum = A.bolumler[i.b] ? i.b : m.bolum;
     else if (i.i === "not" && m) m.not = i.n;
     else if (i.i === "yaz" && i.h === "ozet") ozet = (i.ek ? ozet : "") + i.n;
     else if (i.i === "yaz") { const k = m || (/^g[0-4]$/.test(i.h) ? gostergeler[+i.h[1]] : null); if (k) k[i.a] = (i.ek ? k[i.a] || "" : "") + i.n; }
@@ -151,7 +151,7 @@ function uygulanmis() {
   return { haberler: tumu.filter(h => !sil.has(h.id)), silinenler: tumu.filter(h => sil.has(h.id)), maddeler, baglantilar, yeni, ozet, gostergeler, ids: new Set(maddeler.map(m => m.id)) };
 }
 
-/* ---------- haber biçimleri; bültenin tasarımı burada değil Word'dedir */
+/* ---------- haber biçimleri; tasarım burada değil, bülten hazırlanırken verilir */
 const chip = m => e("span", { sinif: "chip" }, m.konu + (m.yayin ? " · Yayın" : ""));
 const metin = m => m.metin ? d("metin", m.metin) : null;
 const notu = m => m.not ? d("notu", "Not: " + m.not) : null;

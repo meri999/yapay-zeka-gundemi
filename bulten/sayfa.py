@@ -36,7 +36,7 @@ def baglantilar(donem: str, raporda: dict) -> list[dict]:
 
 def donem_verisi(donem: str, haberler: list[dict]) -> dict:
     veri = rapor.yukle(donem)
-    maddeler = [{**m, "kaynak": re.sub(r" ve \d+ kaynak daha$", "", m["kaynak"]), "konu": onem.konu(m["baslik"], "modeller" if m["bolum"] == "kisa_sirketler" and rapor.model_haberi(m["baslik"]) else m["bolum"])} for m in veri["maddeler"]]
+    maddeler = [{**m, "kaynak": re.sub(r" ve \d+ kaynak daha$", "", m["kaynak"]), "konu": onem.konu(m["baslik"], "modeller" if m["bolum"] == "kisa_calisma" and rapor.model_haberi(m["baslik"]) else m["bolum"])} for m in veri["maddeler"]]
     raporda = {rapor.kimlik(m["link"]): m["id"] for m in maddeler}
     sil = secim.silinen(donem)
     silinmis = lambda h: any(rapor.kimlik(l) in sil for l in {h["link"], *h["linkler"]})

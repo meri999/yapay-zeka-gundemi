@@ -33,7 +33,7 @@ class Word(unittest.TestCase):
         self.assertIn("DOĞRULANACAK", t)
 
     def test_ornek_raporun_yapisi(self):
-        t, _ = metin(word.docx_uret("2026-11", [madde(1, "basliklar"), madde(2, "haberler"), madde(3, "kisa_toplum")]))
+        t, _ = metin(word.docx_uret("2026-11", [madde(1, "basliklar"), madde(2, "haberler"), madde(3, "kisa_kultur")]))
         for x in ("Önemli başlıklar, göstergeler ve haberler", "03  Dünyadan göstergeler",
                   "Dönemin toplum açısından önemli gelişmeleri.", "Dönemin öteki gelişmeleri, konulara göre.",
                   "[ETİKET]", "[Rakam]", "[KONU]", "[Ülke]", "[ÜLKE]", "Neden önemli?", "Kaynak: Reuters"):
@@ -55,8 +55,14 @@ class Word(unittest.TestCase):
 
     def test_bos_taslak_ve_bozuk_karakter(self):
         metin(word.docx_uret("2026-11", []))
-        t, _ = metin(word.docx_uret("2026-11", [madde(1, "kisa_sirketler", baslik="A\x00\x0b <b> & B", tarih="")]))
+        t, _ = metin(word.docx_uret("2026-11", [madde(1, "kisa_calisma", baslik="A\x00\x0b <b> & B", tarih="")]))
         self.assertIn("A <b> & B", t)
+
+    def test_taslak_duz_metindir(self):
+        d = Document(io.BytesIO(word.docx_uret("2026-11", [madde(i, b) for i, b in enumerate(yr.BOLUMLER)])))
+        x = d.element.xml
+        self.assertEqual((x.count("<w:shd "), x.count("<w:color "), len(d.tables)), (0, 0, 1))
+        self.assertEqual([p.text for p in d.paragraphs if p.style.name == "Heading 3"], [f"Haber {i}" for i in range(len(yr.BOLUMLER))])
 
 
 if __name__ == "__main__":

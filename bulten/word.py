@@ -1,104 +1,22 @@
-"""Yapay Zekâ Raporu taslağının Word dosyası. Tasarım, Kasım 2026 bülteninin (v3) düzenidir.
+"""Yapay Zekâ Gündemi'nin Word taslağı: düz metin. Tasarımı bülten hazırlanırken verilir, burada kutu ve renk yoktur.
 
-Seçilen haberler yerlerine yazılır; yazılacak metinler köşeli ayraçla gösterilir, düzeltme Word'de sürer."""
+Haber başlıkları Word'ün Başlık 3 stilindedir; altında künye, metin ve kaynak durur. Yazılacak yerler köşeli ayraçla gösterilir."""
 import io
 import re
 
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-from . import config
 from .rapor import AYLAR, BOLUMLER, GOSTERGELER, donem_adi
 
-BORDO, KIRMIZI, METIN, GRI, ZEMIN, ACIK = (getattr(config, a).lstrip("#") for a in
-                                           ("BORDO", "KIRMIZI", "METIN", "GRI", "ZEMIN", "ACIK_GRI"))
-BASLIK_F, GOVDE_F = "Arial", "Times New Roman"
-SOL = WD_ALIGN_PARAGRAPH.LEFT
+YAZI = "Times New Roman"
+ARA = "  ·  "
 
 
 def _temiz(s: str) -> str:
     return " ".join(re.sub(r"[\x00-\x1f\ufffe\uffff\ud800-\udfff]", " ", s or "").split())
-
-
-def _oge(ad: str, **ozellik):
-    e = OxmlElement(f"w:{ad}")
-    for k, v in ozellik.items():
-        e.set(qn(f"w:{k}"), str(v))
-    return e
-
-
-def _yaz(p, metin, font=GOVDE_F, punto=12.0, kalin=False, egik=False, renk=METIN):
-    r = p.add_run(metin)
-    r.font.name, r.font.size, r.bold, r.italic = font, Pt(punto), kalin, egik
-    r._element.rPr.rFonts.set(qn("w:eastAsia"), font)
-    r.font.color.rgb = RGBColor.from_string(renk)
-    return r
-
-
-def _bos(p, metin, punto=12.0):
-    """Word'de yazılacak yer."""
-    _yaz(p, f"[{metin}]", GOVDE_F, punto, egik=True, renk=GRI)
-
-
-def _p(kap, once=0, sonra=0, satir=1.2, bagli=False):
-    p = kap.add_paragraph()
-    f = p.paragraph_format
-    f.space_before, f.space_after, f.line_spacing, f.keep_with_next, p.alignment = Pt(once), Pt(sonra), satir, bagli, SOL
-    return p
-
-
-def _golge(ozellikler, renk):
-    ozellikler.append(_oge("shd", val="clear", color="auto", fill=renk))
-
-
-def _cizgi(p, yon, renk, kalinlik, bosluk):
-    b = OxmlElement("w:pBdr")
-    b.append(_oge(yon, val="single", sz=kalinlik, space=bosluk, color=renk))
-    p._element.get_or_add_pPr().append(b)
-
-
-def _kutu(p, renk=BORDO):
-    """Pembe zeminli, sol çizgili paragraf."""
-    _cizgi(p, "left", renk, 24, 8)
-    _golge(p._element.get_or_add_pPr(), ZEMIN)
-    p.paragraph_format.left_indent, p.paragraph_format.right_indent = Cm(0.25), Cm(0.1)
-
-
-def _tablo(doc, satir, sutun, dikey=True, renk="FFFFFF", kalinlik=48):
-    t = doc.add_table(rows=satir, cols=sutun)
-    b = OxmlElement("w:tblBorders")
-    for k in ("top", "left", "bottom", "right", "insideH", "insideV"):
-        b.append(_oge(k, val="nil") if not dikey and k in ("left", "right", "insideV")
-                 else _oge(k, val="single", sz=kalinlik, color=renk))
-    t._element.tblPr.append(b)
-    for r in t.rows:
-        r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
-    return t
-
-
-def _hucre(h, dikey, yatay, zemin=None):
-    o = h._element.get_or_add_tcPr()
-    if zemin:
-        _golge(o, zemin)
-    m = OxmlElement("w:tcMar")
-    for k, v in (("top", dikey), ("start", yatay), ("bottom", dikey), ("end", yatay)):
-        m.append(_oge(k, w=v, type="dxa"))
-    o.append(m)
-    return h.paragraphs[0]
-
-
-def _baglanti(p, url, metin, punto=9.0):
-    rid = p.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
-                           is_external=True)
-    h = OxmlElement("w:hyperlink")
-    h.set(qn("r:id"), rid)
-    r = _yaz(p, metin, BASLIK_F, punto, renk=BORDO)
-    r.underline = True
-    h.append(r._element)
-    p._element.append(h)
 
 
 def _tarih(s: str) -> str:
@@ -106,153 +24,100 @@ def _tarih(s: str) -> str:
     return f"{int(m[3])} {AYLAR[int(m[2]) - 1]} {m[1]}" if m else "[tarih]"
 
 
-def _etiket(p, metin, renk=BORDO):
-    """Pembe zeminli küçük etiket (konu, ülke, durum)."""
-    r = _yaz(p, f" {metin} ", BASLIK_F, 8.5, True, renk=renk)
-    _golge(r._element.get_or_add_rPr(), ZEMIN)
-    _yaz(p, "  ", BASLIK_F, 8.5)
+def _bicimle(doc):
+    s = doc.sections[0]
+    s.page_width, s.page_height = Cm(21), Cm(29.7)
+    s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(2.5)
+    for ad, boy, once in (("Normal", 12, 0), ("Heading 1", 15, 18), ("Heading 2", 13, 12), ("Heading 3", 12, 10)):
+        st = doc.styles[ad]
+        st.font.name, st.font.size, st.font.color.rgb = YAZI, Pt(boy), RGBColor(0, 0, 0)
+        f = st.element.get_or_add_rPr().get_or_add_rFonts()
+        for k in [k for k in f.attrib if "Theme" in k]:
+            del f.attrib[k]
+        for k in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+            f.set(qn(k), YAZI)
+        st.paragraph_format.space_before, st.paragraph_format.space_after = Pt(once), Pt(4)
 
 
-def _durum(p, m):
-    if m["durum"] != "doğrulandı":
-        _etiket(p, "DOĞRULANACAK", KIRMIZI)
+def _kaynak(doc, on, m, ad):
+    p = doc.add_paragraph(on)
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), p.part.relate_to(m["asil_kaynak"] or m["link"],
+                                       "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True))
+    r = p.add_run(ad)
+    r.underline = True
+    h.append(r._element)
+    p._element.append(h)
 
 
-def _kaynak(p, m, punto=9.0):
-    _yaz(p, f"{_tarih(m['tarih'])}  ·  {_temiz(m['kaynak'])}  ·  ", BASLIK_F, punto, renk=GRI)
-    _baglanti(p, m["asil_kaynak"] or m["link"], "Kaynak", punto)
+def _haber(doc, m, kunye, yer):
+    doc.add_heading(_temiz(m["baslik"]), 3)
+    doc.add_paragraph(ARA.join([*kunye, *([] if m["durum"] == "doğrulandı" else ["DOĞRULANACAK"])]))
+    doc.add_paragraph(_temiz(m.get("metin")) or f"[{yer}]")
 
 
-def _not(kap, m):
+def _not(doc, m):
     if m["not"]:
-        _yaz(_p(kap, once=3), f"Not: {_temiz(m['not'])}", GOVDE_F, 10.5, egik=True, renk=GRI)
+        doc.add_paragraph(f"Not: {_temiz(m['not'])}")
 
 
-def _sayfa_no(p):
-    for tur in ("begin", None, "end"):
-        r = _yaz(p, "", BASLIK_F, 8.5, renk=GRI)
-        if tur:
-            r._element.append(_oge("fldChar", fldCharType=tur))
-        else:
-            e = OxmlElement("w:instrText")
-            e.text = "PAGE"
-            r._element.append(e)
-
-
-def _metin(p, metin: str, yer: str, boy: float):
-    """Yazılmış metin; yoksa köşeli ayraçlı yer tutucu."""
-    if metin:
-        _yaz(p, _temiz(metin), GOVDE_F, boy)
-    else:
-        _bos(p, yer, boy)
+def _kisa_kaynak(doc, m):
+    _not(doc, m)
+    _kaynak(doc, f"{_tarih(m['tarih'])}{ARA}{_temiz(m['kaynak'])}{ARA}", m, "Kaynak")
 
 
 def docx_uret(donem: str, maddeler: list[dict], ozet: str = "", gostergeler: list[dict] = ()) -> bytes:
-    ad = donem_adi(donem)
     doc = Document()
-    s = doc.sections[0]
-    s.page_width, s.page_height = Cm(21), Cm(29.7)
-    s.left_margin = s.right_margin = Cm(2)
-    s.top_margin = s.bottom_margin = Cm(1.6)
-    en = s.page_width - s.left_margin - s.right_margin
-    n = doc.styles["Normal"]
-    n.font.name, n.font.size, n.paragraph_format.space_after = GOVDE_F, Pt(12), Pt(0)
-    alt = s.footer.paragraphs[0]
-    alt.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    _yaz(alt, f"Enstitü Sosyal · Dünyadan: Yapay Zekâ Gündemi · {ad} · ", BASLIK_F, 9, renk=GRI)
-    _sayfa_no(alt)
+    _bicimle(doc)
 
     def sec(b):
         return [m for m in maddeler if m["bolum"] == b]
 
-    def bolum(no, baslik, alt_baslik=""):
-        p = _p(doc, once=22, sonra=2 if alt_baslik else 8, bagli=True)
-        _yaz(p, f"{no}  ", BASLIK_F, 15, True, renk=KIRMIZI)
-        _yaz(p, baslik, BASLIK_F, 15, True, renk=BORDO)
-        _cizgi(p, "bottom", BORDO, 8, 4)
-        if alt_baslik:
-            _yaz(_p(doc, 4, 8, bagli=True), alt_baslik, GOVDE_F, 11, egik=True, renk=GRI)
+    def bos(L):
+        if not L:
+            doc.add_paragraph("[Haber seçilmedi]")
 
-    kapak = _tablo(doc, 1, 1, renk=BORDO, kalinlik=4).cell(0, 0)
-    _yaz(_hucre(kapak, 300, 340, BORDO), "ENSTİTÜ SOSYAL · AYLIK BÜLTEN", BASLIK_F, 9, True, renk=ZEMIN)
-    _yaz(_p(kapak, 8, 2), "Dünyadan: Yapay Zekâ Gündemi", BASLIK_F, 26, True, renk="FFFFFF")
-    _yaz(_p(kapak), f"{ad}  ·  Önemli başlıklar, göstergeler ve haberler", BASLIK_F, 11.5, renk=ZEMIN)
+    doc.add_paragraph("ENSTİTÜ SOSYAL · AYLIK BÜLTEN")
+    doc.add_paragraph().add_run("Dünyadan: Yapay Zekâ Gündemi").bold = True
+    doc.add_paragraph(f"{donem_adi(donem)}{ARA}Önemli başlıklar, göstergeler ve haberler")
 
-    bolum("01", "Bu dönem ne oldu?")
-    for par in [x for x in ozet.split("\n") if x.strip()] or [""]:
-        p = _p(doc, satir=1.35)
-        _kutu(p)
-        _metin(p, par, "Dönemin özeti yazılacak", 12.5)
+    doc.add_heading("01  Bu dönem ne oldu?", 1)
+    for par in [x for x in ozet.split("\n") if x.strip()] or ["[Dönemin özeti yazılacak]"]:
+        doc.add_paragraph(_temiz(par))
 
-    bolum("02", BOLUMLER["basliklar"]["ad"])
+    doc.add_heading(f"02  {BOLUMLER['basliklar']['ad']}", 1)
     L = sec("basliklar")
-    if L:
-        t = _tablo(doc, (len(L) + 1) // 2, 2)
-        for i, m in enumerate(L):
-            h = t.cell(i // 2, i % 2)
-            h.width = int(en / 2)
-            p = _hucre(h, 160, 200, ZEMIN)
-            _yaz(p, "[ETİKET]  ", BASLIK_F, 8.5, True, renk=KIRMIZI)
-            _durum(p, m)
-            _yaz(_p(h, 2, satir=1.0), "[Rakam]", BASLIK_F, 22, True, renk=BORDO)
-            _yaz(_p(h, 0, 4, 1.0), "[rakamın açıklaması]", BASLIK_F, 8.5, renk=GRI)
-            _yaz(_p(h, 0, 3, 1.1), _temiz(m["baslik"]), BASLIK_F, 12.5, True)
-            _metin(_p(h), m.get("metin"), "Metin yazılacak", 11)
-            _not(h, m)
-            _kaynak(_p(h, 5, satir=1.0), m, 8.5)
-    else:
-        _bos(_p(doc), "Haber seçilmedi")
+    for m in L:
+        _haber(doc, m, ["[ETİKET]", "[Rakam]", "[rakamın açıklaması]"], "Metin yazılacak")
+        _kisa_kaynak(doc, m)
+    bos(L)
 
-    bolum("03", GOSTERGELER)
-    t = _tablo(doc, 1, 5, kalinlik=36)
-    for h, g in zip(t.rows[0].cells, [*gostergeler, {}, {}, {}, {}, {}]):
-        h.width = int(en / 5)
-        _yaz(_hucre(h, 120, 110, ZEMIN), _temiz(g.get("deger") or "[Değer]"), BASLIK_F, 14, True, renk=BORDO)
-        _metin(_p(h, 3, 4, 1.05), g.get("ad"), "Gösterge", 10)
-        _yaz(_p(h, satir=1.0), _temiz(g.get("donem") or "[dönem · önceki değer]"), BASLIK_F, 8.5, renk=GRI)
-        _yaz(_p(h, satir=1.0), _temiz(g.get("kaynak") or "[kaynak]"), BASLIK_F, 8.5, True, renk=GRI)
+    doc.add_heading(f"03  {GOSTERGELER}", 1)
+    t = doc.add_table(rows=5, cols=4, style="Table Grid")
+    for satir, g in zip(t.rows, [*gostergeler, {}, {}, {}, {}, {}]):
+        for h, ad, yer in zip(satir.cells, ("deger", "ad", "donem", "kaynak"), ("Değer", "Gösterge", "dönem · önceki değer", "kaynak")):
+            h.text = _temiz(g.get(ad)) or f"[{yer}]"
 
-    bolum("04", BOLUMLER["haberler"]["ad"], "Dönemin toplum açısından önemli gelişmeleri.")
+    doc.add_heading(f"04  {BOLUMLER['haberler']['ad']}", 1)
+    doc.add_paragraph("Dönemin toplum açısından önemli gelişmeleri.")
     L = sec("haberler")
-    for i, m in enumerate(L):
-        p = _p(doc, 14 if i else 4, 3, bagli=True)
-        _etiket(p, "[KONU]")
-        _yaz(p, f"[Ülke]  ·  {_tarih(m['tarih'])}  ", BASLIK_F, 9, renk=GRI)
-        _durum(p, m)
-        _yaz(_p(doc, 0, 6, 1.1, True), _temiz(m["baslik"]), BASLIK_F, 15, True, renk=BORDO)
-        _metin(_p(doc, 0, 8, 1.35, True), m.get("metin"), "Haber metni yazılacak", 12)
-        p = _p(doc, satir=1.3, bagli=True)
-        _kutu(p, KIRMIZI)
-        _yaz(p, "Neden önemli?  ", BASLIK_F, 10.5, True, renk=BORDO)
-        _metin(p, m.get("neden"), "Yazılacak", 11)
+    for m in L:
+        _haber(doc, m, ["[KONU]", "[Ülke]", _tarih(m["tarih"])], "Haber metni yazılacak")
+        doc.add_paragraph(f"Neden önemli? {_temiz(m.get('neden')) or '[Yazılacak]'}")
         _not(doc, m)
-        p = _p(doc, 5, satir=1.05)
         asil = f'"{_temiz(m["asil_baslik"])}", ' if m.get("asil_baslik") else ""
-        _yaz(p, f"Kaynak: {_temiz(m['kaynak'])}, {asil}{_tarih(m['tarih'])}. ", BASLIK_F, 9, renk=GRI)
-        _baglanti(p, m["asil_kaynak"] or m["link"], "Bağlantı")
-    if not L:
-        _bos(_p(doc), "Haber seçilmedi")
+        _kaynak(doc, f"Kaynak: {_temiz(m['kaynak'])}, {asil}{_tarih(m['tarih'])}. ", m, "Bağlantı")
+    bos(L)
 
-    bolum("05", BOLUMLER["kisa_toplum"]["ad"], "Dönemin öteki gelişmeleri, konulara göre.")
+    doc.add_heading(f"05  {BOLUMLER['kisa_egitim']['ad']}", 1)
+    doc.add_paragraph("Dönemin öteki gelişmeleri, konulara göre.")
     kisa = [(x["alt"], sec(b)) for b, x in BOLUMLER.items() if x["alt"] and sec(b)]
-    for i, (baslik, L) in enumerate(kisa):
-        if i:
-            _yaz(_p(doc, satir=1.0), " ", GOVDE_F, 6)
-        t = _tablo(doc, 1 + len(L), 1, dikey=False, renk=ACIK, kalinlik=6)
-        p = _hucre(t.cell(0, 0), 90, 180, BORDO)
-        p.paragraph_format.keep_with_next = True
-        _yaz(p, baslik, BASLIK_F, 12, True, renk="FFFFFF")
-        for j, m in enumerate(L, 1):
-            h = t.cell(j, 0)
-            p = _hucre(h, 80, 180)
-            _etiket(p, "[ÜLKE]")
-            _durum(p, m)
-            _yaz(p, _temiz(m["baslik"]), BASLIK_F, 11.5, True)
-            _metin(_p(h, 3), m.get("metin"), "Metin yazılacak", 11.5)
-            _not(h, m)
-            _kaynak(_p(h, 4, satir=1.0), m)
-    if not kisa:
-        _bos(_p(doc), "Haber seçilmedi")
+    for baslik, L in kisa:
+        doc.add_heading(baslik, 2)
+        for m in L:
+            _haber(doc, m, ["[ÜLKE]"], "Metin yazılacak")
+            _kisa_kaynak(doc, m)
+    bos(kisa)
 
     ham = io.BytesIO()
     doc.save(ham)

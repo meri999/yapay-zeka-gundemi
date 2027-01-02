@@ -20,7 +20,7 @@ import requests
 
 from . import kaynak
 from .config import ONBELLEK
-from .rapor import BOLUMLER, ILK_DONEM, aralik, donem_adi, donem_bul
+from .rapor import BOLUMLER, ESKI_BOLUMLER, ILK_DONEM, aralik, donem_adi, donem_bul
 
 DB = ONBELLEK / "baglanti.db"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; yapay-zeka-gundemi/0.1)", "Accept-Language": "tr,en;q=0.8"}
@@ -184,6 +184,7 @@ def ekle(metin: str, ekleyen: str, donem: str, yol: Path | None = None, bolum: s
     `bolum`: ekleyenin seçtiği rapor bölümü; boşsa bölüm başlığa göre önerilir."""
     yol = yol or DB
     aralik(donem)
+    bolum = "" if bolum in ESKI_BOLUMLER else bolum
     if bolum and bolum not in BOLUMLER:
         raise ValueError(f"Bilinmeyen bölüm: {bolum}")
     tumu = baglantilar(metin)
