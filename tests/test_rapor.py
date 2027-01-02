@@ -99,13 +99,14 @@ class YzRaporTest(unittest.TestCase):
         self.ekle(2, bolum="kisa_duzenleme")  # eski sayfada bekleyen seçim
         yr.guncelle(DONEM, self.maddeler()[0]["id"], bolum="kisa_sirketler", klasor=self.k)
         self.assertTrue(all(m["bolum"] in yr.BOLUMLER for m in self.maddeler()))
+        self.assertEqual(yr.yeni_bolum("basliklar", "x"), "haberler")
 
     def test_guncelle_ve_cikar(self):
         self.ekle(1); self.ekle(2)
         a, b = self.maddeler()
-        yr.guncelle(DONEM, a["id"], bolum="basliklar", notu="n", klasor=self.k)
+        yr.guncelle(DONEM, a["id"], bolum="kisa_egitim", notu="n", klasor=self.k)
         yr.cikar(DONEM, b["id"], self.k)
-        self.assertEqual([(m["bolum"], m["not"]) for m in self.maddeler()], [("basliklar", "n")])
+        self.assertEqual([(m["bolum"], m["not"]) for m in self.maddeler()], [("kisa_egitim", "n")])
 
     def test_dogrula(self):
         self.ekle(1)

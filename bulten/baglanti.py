@@ -184,7 +184,7 @@ def ekle(metin: str, ekleyen: str, donem: str, yol: Path | None = None, bolum: s
     `bolum`: ekleyenin seçtiği rapor bölümü; boşsa bölüm başlığa göre önerilir."""
     yol = yol or DB
     aralik(donem)
-    bolum = "" if bolum in ESKI_BOLUMLER else bolum
+    bolum = "haberler" if bolum == "basliklar" else "" if bolum in ESKI_BOLUMLER else bolum
     if bolum and bolum not in BOLUMLER:
         raise ValueError(f"Bilinmeyen bölüm: {bolum}")
     tumu = baglantilar(metin)

@@ -8,11 +8,11 @@ import pandas as pd
 from . import aciklama, ceviri, dunya, kaynak, onem, rapor, secim, yayin
 from .ortak import olaylar, tr_lower
 
-ONE_CIKAN = 10  # 02 ve 04 için gösterilen aday (raporda 4'er haber var)
+ONE_CIKAN = 10  # öne çıkanlara önerilen aday: 10 genel, 10 toplum açısından
 TEMA_BASINA = 3  # 04'te aynı İngilizce aramadan en çok bu kadar haber
-DIL_BASINA = 2  # 02 ve 04'te aynı yabancı dilden en çok bu kadar haber
+DIL_BASINA = 2  # öne çıkanlarda aynı yabancı dilden en çok bu kadar haber
 KAPAK = 4
-RAPOR_ONERI = 4  # 02'de kurum raporlarına ayrılan yer (kullanıcının 23 Aralık 2026 kararı)
+RAPOR_ONERI = 4  # öne çıkanlarda kurum raporlarına ayrılan yer (kullanıcının 23 Aralık 2026 kararı)
 KARAR_PUANI = 5  # toplumu ilgilendiren, alınmış kamu kararı
 KAYNAK_TAVANI = 4  # kaynak sayısı ikinci planda: 16 kaynaktan sonrası puan getirmez
 KURULUS_PUANI = 4  # 16 kaynakta çıkmış olmaya denk
@@ -131,7 +131,7 @@ def _toplumdan(h: dict) -> bool:
     return _toplum(h) and not h["sirket"]
 
 
-# Raporu "Önemli başlıklar"a önerilen kurumlar; danışmanlık şirketleri burada değildir
+# Raporu öne çıkanlara önerilen kurumlar; danışmanlık şirketleri burada değildir
 _RAPOR_KURUMU = {"OECD", "ILO", "UNICEF", "UNESCO", "Dünya Sağlık Örgütü", "Eurofound", "IMF", "Dünya Bankası", "Dünya Ekonomik Forumu",
                  "Pew Research Center", "Stanford HAI", "Ada Lovelace Institute", "Brookings", "RAND"}
 _RAPOR_KONUSU = re.compile(r"employment|workplace|workforce|skills|learning|young people|digital divide|ethics|human rights", re.I)
@@ -209,7 +209,7 @@ def _ayni_olay(a: dict, b: dict) -> bool:
 
 def _bolumle(liste: list[dict]) -> list[dict]:
     """Haberleri rapor sırasıyla bölümlere dağıtır; her bölümün içi önem sırasıdır. Bir haber tek bölümde görünür.
-    02 dönemin en önemlileri (ilk dördü kapaktır), 04 toplum açısından en önemli gelişmeler, gerisi 05."""
+    Öne çıkanlar dönemin en önemlileri (ilk dördü kapaktır) ve toplum açısından en önemli gelişmelerdir, gerisi kısa kısadadır."""
     L = []
     for h in liste:
         # Kural aramasından gelen ama karar anlatmayan başlık düzenleme sayılmaz
@@ -225,9 +225,8 @@ def _bolumle(liste: list[dict]) -> list[dict]:
     kalan = ONE_CIKAN - len(kapak)
     kapak += _sec(L, kalan, haber, (kalan + 1) // 2, DIL_BASINA, kapak)
     toplum = _sec(L, ONE_CIKAN, _toplumdan, ONE_CIKAN // 2, DIL_BASINA, kapak, TEMA_BASINA)
-    for bolum, secilen in (("basliklar", kapak), ("haberler", toplum)):
-        for h in secilen:
-            h["bolum"] = bolum
+    for h in kapak + toplum:
+        h["bolum"] = "haberler"
     sira = list(rapor.BOLUMLER)
     return sorted(L, key=lambda h: (sira.index(h["bolum"]), not h.get("kapak")))
 

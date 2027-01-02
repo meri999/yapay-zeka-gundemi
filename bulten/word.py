@@ -79,26 +79,19 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "", gostergeler: lis
 
     doc.add_paragraph("ENSTİTÜ SOSYAL · AYLIK BÜLTEN")
     doc.add_paragraph().add_run("Dünyadan: Yapay Zekâ Gündemi").bold = True
-    doc.add_paragraph(f"{donem_adi(donem)}{ARA}Önemli başlıklar, göstergeler ve haberler")
+    doc.add_paragraph(f"{donem_adi(donem)}{ARA}Göstergeler ve öne çıkan haberler")
 
     doc.add_heading("01  Bu dönem ne oldu?", 1)
     for par in [x for x in ozet.split("\n") if x.strip()] or ["[Dönemin özeti yazılacak]"]:
         doc.add_paragraph(_temiz(par))
 
-    doc.add_heading(f"02  {BOLUMLER['basliklar']['ad']}", 1)
-    L = sec("basliklar")
-    for m in L:
-        _haber(doc, m, ["[ETİKET]", "[Rakam]", "[rakamın açıklaması]"], "Metin yazılacak")
-        _kisa_kaynak(doc, m)
-    bos(L)
-
-    doc.add_heading(f"03  {GOSTERGELER}", 1)
+    doc.add_heading(f"02  {GOSTERGELER}", 1)
     t = doc.add_table(rows=5, cols=4, style="Table Grid")
     for satir, g in zip(t.rows, [*gostergeler, {}, {}, {}, {}, {}]):
         for h, ad, yer in zip(satir.cells, ("deger", "ad", "donem", "kaynak"), ("Değer", "Gösterge", "dönem · önceki değer", "kaynak")):
             h.text = _temiz(g.get(ad)) or f"[{yer}]"
 
-    doc.add_heading(f"04  {BOLUMLER['haberler']['ad']}", 1)
+    doc.add_heading(f"03  {BOLUMLER['haberler']['ad']}", 1)
     doc.add_paragraph("Dönemin toplum açısından önemli gelişmeleri.")
     L = sec("haberler")
     for m in L:
@@ -109,7 +102,7 @@ def docx_uret(donem: str, maddeler: list[dict], ozet: str = "", gostergeler: lis
         _kaynak(doc, f"Kaynak: {_temiz(m['kaynak'])}, {asil}{_tarih(m['tarih'])}. ", m, "Bağlantı")
     bos(L)
 
-    doc.add_heading(f"05  {BOLUMLER['kisa_egitim']['ad']}", 1)
+    doc.add_heading(f"04  {BOLUMLER['kisa_egitim']['ad']}", 1)
     doc.add_paragraph("Dönemin öteki gelişmeleri, konulara göre.")
     kisa = [(x["alt"], sec(b)) for b, x in BOLUMLER.items() if x["alt"] and sec(b)]
     for baslik, L in kisa:

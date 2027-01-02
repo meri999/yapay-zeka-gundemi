@@ -11,8 +11,8 @@ from .config import VERI
 
 YOL = VERI / "secim.json"
 SILINEN = VERI / "silinen.json"  # sayfada "Sil" denen haberler: {dönem: [kimlik]}; haberin kendisi veride kalır
-SINIR = {"basliklar": 20, "haberler": 20}  # sayfadaki en çok haber
-KISA_SINIR = 16  # 05'in her alt başlığında
+SINIR = {"haberler": 40}  # sayfadaki en çok haber
+KISA_SINIR = 16  # 04'ün her alt başlığında
 HAVUZ, HAVUZ_TURKCE = 120, 30  # ajanın okuyacağı aday: bölüm başına ilk 120 ve ardından gelen, birden çok kaynaklı 30 Türkçe haber
 
 
@@ -88,7 +88,7 @@ def kaydet(donem: str, secim: list[dict], liste: list[dict], yol=None) -> int:
     rapor.aralik(donem)
     bilinen, hata, say = {b: i for i, h in enumerate(liste) for b in h["basliklar"]}, [], {}
     gorulen = set()
-    secim = [{**s, "bolum": rapor.bolum_oner(s.get("baslik", ""))} if s.get("bolum") in rapor.ESKI_BOLUMLER else s for s in secim]  # kalkan alt başlık adı
+    secim = [{**s, "bolum": rapor.yeni_bolum(s.get("bolum"), s.get("baslik", ""))} for s in secim]  # kalkan bölüm adı
     for s in secim:
         b = s.get("baslik", "")
         if s.get("bolum") not in rapor.BOLUMLER:

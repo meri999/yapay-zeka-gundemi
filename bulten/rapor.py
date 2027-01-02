@@ -27,20 +27,19 @@ KLASOR = VERI / "rapor"
 ILK_DONEM = "2026-11"  # sayfadaki ilk dönem: 15 Kasım-14 Aralık 2026
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
-GOSTERGELER = "Dünyadan göstergeler"  # 03, haber seçimiyle dolmaz
+GOSTERGELER = "Dünyadan göstergeler"  # 02, haber seçimiyle dolmaz
 _KISA = "Kısa Kısa Gelişmeler"
 BOLUMLER = {
-    "basliklar": {"no": "02", "ad": "Önemli başlıklar", "alt": "", "hedef": 4},
-    "haberler": {"no": "04", "ad": "Dönemin haberleri", "alt": "", "hedef": 4},
+    "haberler": {"no": "03", "ad": "Dönemin öne çıkan haberleri", "alt": "", "hedef": 8},
     "kisa_egitim": {"no": "05", "ad": _KISA, "alt": "Çocuk, aile ve eğitim", "hedef": None},
     "kisa_calisma": {"no": "05", "ad": _KISA, "alt": "Çalışma hayatı ve ekonomi", "hedef": None},
     "kisa_kultur": {"no": "05", "ad": _KISA, "alt": "Kültür, medya ve bilgi", "hedef": None},
     "kisa_hukuk": {"no": "05", "ad": _KISA, "alt": "Hukuk ve güvenlik", "hedef": None},
     "kisa_bilim": {"no": "05", "ad": _KISA, "alt": "Bilim, sağlık ve çevre", "hedef": None},
 }
-ESKI_BOLUMLER = {"modeller", "kisa_duzenleme", "kisa_toplum", "kisa_sirketler"}  # 2 Ocak 2027'de kalktı; haberi başlığına göre yeni yerine geçer
+ESKI_BOLUMLER = {"basliklar", "modeller", "kisa_duzenleme", "kisa_toplum", "kisa_sirketler"}  # 2 Ocak 2027'de kalktı (yeni_bolum)
 
-# 05'in alt başlığı "haber kimin hayatına dokunuyor?" sorusuyla bulunur: yasa ve şirket haberi önce konusuna gider,
+# 04'ün alt başlığı "haber kimin hayatına dokunuyor?" sorusuyla bulunur: yasa ve şirket haberi önce konusuna gider,
 # genel nitelikte olan hukuk ve güvenlik haberi "Hukuk ve güvenlik"te kalır. İlk eşleşen kazanır; "konu:" onem.konu etiketidir.
 _KATEGORI = [(b, set(filter(None, k.split("|"))), re.compile(r"(?<!\w)(?:" + d + ")")) for b, k, d in [
     ("kisa_bilim", "", r"scientist|protein|physic|mathemat|theorem|bilim insan|matemati|fizik|teorem|discover|keşfe|nobel|conjecture|sanısı|biyoloji|biolog"),
@@ -57,7 +56,7 @@ _KATEGORI = [(b, set(filter(None, k.split("|"))), re.compile(r"(?<!\w)(?:" + d +
                    r"çalındı|dolandır|güvenlik|güvenli|polis|askeri|askerî|savunma|şifre|meclis|kongre|tasarı|bildirge|insan hakları|human rights|parliament|congress"),
 ]]
 
-# Haberin türü (model duyurusu, piyasa haberi, öteki): 02 ile 04 önerisinde kullanılır, bölüm adı değildir. İlk eşleşen kazanır
+# Haberin türü (model duyurusu, piyasa haberi, öteki): öne çıkan haber önerisinde kullanılır, bölüm adı değildir. İlk eşleşen kazanır
 _ONERI = [(b, d and re.compile(r"(?<!\w)(?:" + d + ")")) for b, d in [
     ("modeller", r"yeni (?:yapay zek[aâ] )?model|new (?:ai )?model|modelini (?:tanıt|duyur|yayım)|"
                  r"(?:launch|release|unveil)\w* (?:\S+ ){0,3}model|"
@@ -127,12 +126,12 @@ def model_haberi(baslik: str, anahtar: str = "") -> bool:
 
 
 def sirket_haberi(baslik: str, anahtar: str = "") -> bool:
-    """Model duyurusu ya da borsa ve yatırım haberi: 04'e önerilmez."""
+    """Model duyurusu ya da borsa ve yatırım haberi: toplum açısından öne çıkanlara önerilmez."""
     return _tur(baslik, anahtar) in ("modeller", "piyasa")
 
 
 def bolum_oner(baslik: str, anahtar: str = "") -> str:
-    """Başlığa göre 05'in alt başlığını önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
+    """Başlığa göre 04'ün alt başlığını önerir; eşleşme yoksa taramanın sorgu anahtarına bakar."""
     if model_haberi(baslik, anahtar):
         return "kisa_calisma"
     t, konu = tr_lower(baslik), onem.konu(baslik)
@@ -142,6 +141,13 @@ def bolum_oner(baslik: str, anahtar: str = "") -> str:
         if konu in konular or desen.search(t) or desen.search(t.replace("ı", "i")):  # İngilizce başlıkta noktasız ı sorunu
             return bolum
     return "kisa_calisma" if sirket_haberi(baslik, anahtar) else _ANAHTAR.get(anahtar, "kisa_kultur")
+
+
+def yeni_bolum(bolum: str, baslik: str) -> str:
+    """Kalkan bölüm adının bugünkü karşılığı; geçerli ad olduğu gibi döner."""
+    if bolum == "basliklar":  # "Önemli başlıklar", "Dönemin haberleri" ile birleşti
+        return "haberler"
+    return bolum_oner(baslik) if bolum in ESKI_BOLUMLER else bolum
 
 
 def kimlik(link: str) -> str:
@@ -174,8 +180,7 @@ def yukle(donem: str, klasor=None) -> dict:
     try:
         veri = json.loads(yol.read_text(encoding="utf-8"))
         for m in veri["maddeler"]:
-            if m["bolum"] in ESKI_BOLUMLER:  # kaldırılan bölümün haberi kaybolmaz
-                m["bolum"] = bolum_oner(m["baslik"])
+            m["bolum"] = yeni_bolum(m["bolum"], m["baslik"])  # kaldırılan bölümün haberi kaybolmaz
         if not all(m["id"] and m["link"] and m["bolum"] in BOLUMLER and _ALANLAR <= m.keys() for m in veri["maddeler"]):
             raise ValueError("eksik alan")
     except (ValueError, KeyError, TypeError) as e:
@@ -222,8 +227,7 @@ def ekle(donem, baslik, link, kaynak, tarih, bolum, notu="", klasor=None, asil_b
     baslik, link = " ".join((baslik or "").split()), _adres(link)
     if not baslik:
         raise ValueError("Başlık boş olamaz.")
-    if bolum in ESKI_BOLUMLER:  # eski sayfada yapılmış, henüz işlenmemiş seçim
-        bolum = bolum_oner(baslik)
+    bolum = yeni_bolum(bolum, baslik)  # eski sayfada yapılmış, henüz işlenmemiş seçim
     if bolum not in BOLUMLER:
         raise ValueError(f"Bilinmeyen bölüm: {bolum}")
     veri = yukle(donem, klasor)
@@ -266,7 +270,7 @@ def guncelle(donem, id, bolum=None, notu=None, klasor=None) -> None:
     veri = yukle(donem, klasor)
     m = _bul(veri, id)
     if bolum is not None:
-        m["bolum"] = bolum_oner(m["baslik"]) if bolum in ESKI_BOLUMLER else bolum
+        m["bolum"] = yeni_bolum(bolum, m["baslik"])
     if notu is not None:
         m["not"] = notu.strip()
     _yaz(donem, veri, klasor)

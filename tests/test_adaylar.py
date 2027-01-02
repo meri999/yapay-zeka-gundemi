@@ -165,7 +165,7 @@ class Adaylar(unittest.TestCase):
                         ("Ministry limits classroom chatbots", "2026-12-02", "A", "egitim"),
                         ("Chipmaker shares slump after weak guidance", "2026-12-03", "A", "isgucu")])
         self.assertEqual([(h["bolum"], h["baslik"].split()[0]) for h in s],
-                         [("basliklar", "Ministry"), ("basliklar", "Researchers"), ("basliklar", "Chipmaker"), ("kisa_calisma", "OpenAI")])
+                         [("haberler", "Ministry"), ("haberler", "Researchers"), ("haberler", "Chipmaker"), ("kisa_calisma", "OpenAI")])
 
     def test_bolum_icinde_tarih_degil_onem_belirler(self):
         s = self.dunya([("Parents worry over chatbot toys", "2026-12-14", "A", "cocuk"),
@@ -206,7 +206,7 @@ class Adaylar(unittest.TestCase):
                      ("Working time and AI", "International Labour Organization")):
             self.assertTrue(adaylar._kurulus(h(b, k)), b)
 
-    # 02'nin on yerini dolduran, birbirine benzemeyen toplumsal kararlar
+    # Öne çıkanların genel on yerini dolduran, birbirine benzemeyen toplumsal kararlar
     KAPAK_DOLDUR = [(f"{u} bans {k} AI for children", "2026-12-06", k_, "kural") for u, k in zip(
         "Kenya Peru Chile Ghana Norway Japan Canada Mexico Ireland Denmark".split(),
         "facial grading dating betting tutoring voice emotion surveillance diary homework".split()) for k_ in "PRST"]
@@ -215,7 +215,7 @@ class Adaylar(unittest.TestCase):
         kelime = "alpha bravo carbon delta fjord gamma hotel india".split()
         s = self.dunya(self.KAPAK_DOLDUR + [(f"UNESCO {k}{k} classroom AI {k[::-1]}{k}", "2026-12-05", "A", "") for k in kelime]
                        + [(f"Parents {k[::-1]}{k[::-1]} chatbot {k}{k[::-1]}", "2026-12-05", "B", "") for k in kelime])
-        L = [h["baslik"].startswith("UNESCO") for h in s if h["bolum"] == "haberler"]
+        L = [h["baslik"].startswith("UNESCO") for h in s if h["bolum"] == "haberler" and " bans " not in h["baslik"]]
         self.assertEqual((len(L), sum(L)), (adaylar.ONE_CIKAN, adaylar.ONE_CIKAN // 2))
 
     def test_haber_derlemesi_geriye_duser(self):
@@ -227,21 +227,22 @@ class Adaylar(unittest.TestCase):
         s = self.dunya([], yayin=[("Full Report: Women and AI in European workplaces", "OECD"), ("Women and AI in European workplaces", "OECD")])
         self.assertEqual((len(s), len(s[0]["linkler"])), (1, 2))
 
-    def test_onemli_kurum_raporu_onemli_basliklara_onerilir(self):
+    def test_onemli_kurum_raporu_one_cikanlara_onerilir(self):
         s = self.dunya([], yayin=[("The employment impact of AI", "OECD"), ("Powering AI", "IMF"), ("AI and workers survey report", "Deloitte")])
-        self.assertEqual({h["kaynak"] for h in s if h["bolum"] == "basliklar"}, {"OECD"})
+        one = {h["kaynak"] for h in s if h["bolum"] == "haberler"}
+        self.assertEqual(("OECD" in one, "IMF" in one), (True, False))
 
     def test_dort_baslik_model_ve_yayin_almaz(self):
         s = self.dunya([("OpenAI releases new model for coding", "2026-12-14", k, "modeller") for k in "ABCDEF"]
                        + [("AI chipmaker shares slump after weak guidance", "2026-12-03", "A", "isgucu")],
                        yayin=[("Giving workers more power to bargain over AI", "Roosevelt Institute")])
-        self.assertEqual([h["baslik"].split()[1] for h in s if h["bolum"] == "basliklar"], ["chipmaker"])
+        self.assertEqual([h["baslik"].split()[1] for h in s if h.get("kapak")], ["chipmaker"])
 
     def test_ayni_olay_one_cikanlarda_bir_kez(self):
         s = self.dunya([("New York bans AI chatbot toys for five years", "2026-12-05", "A", "kural"),
                         ("New York Governor Signs AI Chatbot Toy Bill into Law", "2026-12-12", "B", "kural"),
                         ("Kenya limits exam chatbots", "2026-12-12", "C", "kural")])
-        self.assertEqual([(h["baslik"][:3], h["bolum"][:4]) for h in s], [("New", "basl"), ("Ken", "basl"), ("New", "kisa")])
+        self.assertEqual([(h["baslik"][:3], h["bolum"][:4]) for h in s], [("New", "habe"), ("Ken", "habe"), ("New", "kisa")])
 
     def test_toplum_bolumunu_tek_tema_doldurmaz(self):
         s = self.dunya(self.KAPAK_DOLDUR + [(b, "2026-12-14", k, "isgucu") for b in ("Workers strike over automation plans", "Layoffs hit banking giants again",

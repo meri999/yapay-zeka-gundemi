@@ -13,13 +13,13 @@ def aday(baslik, bolum="kisa_egitim", cevrildi=True, turkce=False, kaynak=1, uye
 class Secim(unittest.TestCase):
     def test_secim_varsa_yalniz_secilenler_secim_sirasiyla(self):
         L = [aday(x) for x in "abc"]
-        secim.isaretle(L, [{"bolum": "basliklar", "baslik": "c"}, {"bolum": "kisa_egitim", "baslik": "a"}])
-        self.assertEqual([(h["asil_baslik"], h["bolum"]) for h in secim.gorunen(L)], [("c", "basliklar"), ("a", "kisa_egitim")])
+        secim.isaretle(L, [{"bolum": "haberler", "baslik": "c"}, {"bolum": "kisa_egitim", "baslik": "a"}])
+        self.assertEqual([(h["asil_baslik"], h["bolum"]) for h in secim.gorunen(L)], [("c", "haberler"), ("a", "kisa_egitim")])
 
     def test_secim_yoksa_bolum_basina_sinirli(self):
-        L = [aday(str(i)) for i in range(30)] + [aday(f"h{i}", "haberler") for i in range(30)]
+        L = [aday(str(i)) for i in range(30)] + [aday(f"h{i}", "haberler") for i in range(50)]
         G = secim.gorunen(L)
-        self.assertEqual((len(G), G[0]["asil_baslik"]), (36, "0"))
+        self.assertEqual((len(G), G[0]["asil_baslik"]), (56, "0"))
 
     def test_cevrilmemis_secilen_gorunmez(self):
         L = [aday("a", cevrildi=False), aday("b")]
