@@ -300,6 +300,12 @@
   "tarih": "2026-12-01T08:00:00+00:00"
  },
  {
+  "kurum": "Dünya Bankası",
+  "baslik": "Beyond Exposure: Predicting AI Adoption Based on Comparative Advantage",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQWU51MXlERkJWZlpsd3A2WElnbVFJNUJpSjN4Q3NtaU1reWNaTlJDQ0M2Z2hQZXNveWFrTnRCRHJpbllEUnA2SXFJRVVINFl1XzgwR1UzNmF3U0p2NS0ydjFXWloxSGI0VHliNzJ6YklrNVVhamdEaVFQcGJsU2RsdDNUN0hhSHFlSEgxTW1oZW50b1N2ZU1wcmRRZUc1cF9kaGtNS0V5UUZ4SDhM?oc=5",
+  "tarih": "2026-12-01T08:00:00+00:00"
+ },
+ {
   "kurum": "Deloitte",
   "baslik": "Artificial Intelligence",
   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1PRkFSWm1KRXVwemRvSE5yUmlaUnR0cWRZNEloZWpZdFU3ZWVoclFUSkNfWF9UYzlQa0lIVzBpUzVXaXZFOVR0UGk3RHljejJOWTA5MTFkWG9sUm5tMlotZHFZOVRKUFktR2h0YUNVUzhacHcyd2YxZkx1Yw?oc=5",
@@ -946,5 +952,17 @@
   "baslik": "Mind the gap: AI adoption in Europe and the US",
   "link": "https://www.brookings.edu/articles/mind-the-gap-ai-adoption-in-europe-and-the-us/",
   "tarih": "2026-12-30T14:00:18+00:00"
+ },
+ {
+  "kurum": "IMF",
+  "baslik": "Pricing Artificial Intelligence: Evidence from U.S. and European Equity Markets, WP/26/271, December 2026",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdEs3dnVpRWduUzBhMHo4Q0k4QTY5dFJSdkRCWnFWWDRTd2lIaXNJNE4zUGtSbkZhN1dfNVNFMkNkazFZWEgwQXN3REVnak9iMzFUUGJmYWRYS0U3OENqQVVwRGpIX05lQzJqclYyaDVYSDk0QkQ0VEZkdGdYV0VfdEZiU0tGVTE3Y3hHOVZ5ZXk?oc=5",
+  "tarih": "2026-12-31T18:45:24+00:00"
+ },
+ {
+  "kurum": "CEPR (VoxEU)",
+  "baslik": "AI at work: Perceived productivity gains and expectations in the euro area",
+  "link": "https://cepr.org/voxeu/columns/ai-work-perceived-productivity-gains-and-expectations-euro-area",
+  "tarih": "2027-01-02T00:00:00+00:00"
  }
 ]
